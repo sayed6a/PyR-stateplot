@@ -1,0 +1,1280 @@
+{
+  "run_at": "2026-12-13T05:41:53+00:00",
+  "tolerances": {
+    "dunnett_p_absolute": 1e-09,
+    "dunnett_critical_absolute": 1e-08,
+    "scipy_dunnett_p_absolute": 0.001,
+    "relative": 1e-12
+  },
+  "PlantGrowth": {
+    "design_validation": "valid",
+    "dunnett": {
+      "analysis": "731d3697-3c3b-4beb-9882-0a52677c1cd2/1",
+      "status": "completed",
+      "result": {
+        "method": "one_way_anova",
+        "sample_information": {
+          "n_total": 30,
+          "experimental_units": 30,
+          "group_count": 3
+        },
+        "test": {
+          "statistic_name": "F",
+          "statistic": 4.846087862380136,
+          "df_numerator": 2,
+          "df_denominator": 27.0,
+          "p_value": 0.015909958325622937,
+          "sum_sq_between": 3.7663399999999996,
+          "sum_sq_within": 10.49209,
+          "mean_sq_between": 1.8831699999999998,
+          "mean_sq_within": 0.3885959259259259,
+          "test_name": "classical_f"
+        },
+        "group_summaries": [
+          {
+            "group": "ctrl",
+            "n": 10,
+            "mean": 5.032,
+            "sd": 0.5830913783924057,
+            "ci_lower": 4.614881555655039,
+            "ci_upper": 5.449118444344961,
+            "conf_level": 0.95,
+            "median": null
+          },
+          {
+            "group": "trt1",
+            "n": 10,
+            "mean": 4.661,
+            "sd": 0.7936756964347034,
+            "ci_lower": 4.093238609454358,
+            "ci_upper": 5.228761390545642,
+            "conf_level": 0.95,
+            "median": null
+          },
+          {
+            "group": "trt2",
+            "n": 10,
+            "mean": 5.526,
+            "sd": 0.44257328332278606,
+            "ci_lower": 5.2094021453769335,
+            "ci_upper": 5.842597854623066,
+            "conf_level": 0.95,
+            "median": null
+          }
+        ],
+        "comparisons": [
+          {
+            "group_a": "ctrl",
+            "group_b": "trt1",
+            "estimate": -0.37100000000000044,
+            "ci_lower": -1.0215122241247987,
+            "ci_upper": 0.2795122241247977,
+            "p_adjusted": 0.3226956857687816,
+            "conf_level": 0.95,
+            "df": 27.0
+          },
+          {
+            "group_a": "ctrl",
+            "group_b": "trt2",
+            "estimate": 0.4939999999999998,
+            "ci_lower": -0.15651222412479837,
+            "ci_upper": 1.144512224124798,
+            "p_adjusted": 0.15348586151512483,
+            "conf_level": 0.95,
+            "df": 27.0
+          }
+        ],
+        "diagnostics": [
+          {
+            "diagnostic_id": "shapiro_wilk_residuals",
+            "label": "Shapiro-Wilk test of the model residuals",
+            "computed": true,
+            "statistic_name": "W",
+            "statistic": 0.9660681188741848,
+            "df": [],
+            "p_value": 0.4378985955062096,
+            "note": "Review information only"
+          },
+          {
+            "diagnostic_id": "brown_forsythe",
+            "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+            "computed": true,
+            "statistic_name": "F",
+            "statistic": 1.1191856948703909,
+            "df": [
+              2.0,
+              27.0
+            ],
+            "p_value": 0.3412266241254738,
+            "note": "Review information only"
+          },
+          {
+            "diagnostic_id": "group_sd_ratio",
+            "label": "Largest / smallest group standard deviation",
+            "computed": true,
+            "statistic_name": "ratio",
+            "statistic": 1.7933203976432635,
+            "df": [],
+            "p_value": null,
+            "note": "Review information only"
+          }
+        ],
+        "warnings": [],
+        "environment": {
+          "engine": "R",
+          "packages": {
+            "jsonlite": "2.0.0",
+            "mvtnorm": "1.5-0",
+            "stats": "4.5.2"
+          },
+          "platform": "aarch64-apple-darwin20",
+          "r_version": "4.5.2",
+          "r_version_string": "R version 4.5.2 (2025-10-31)"
+        },
+        "model": {
+          "centring": 5.073,
+          "conf_level": 0.95,
+          "dunnett": {
+            "alternative": "two_sided",
+            "control": "ctrl",
+            "critical_value": 2.333411546928462,
+            "cross_check": {
+              "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+              "engine": "mvtnorm::pmvt",
+              "max_abs_difference": 1.3322676295501878e-15,
+              "max_error_estimate": 1e-15,
+              "mvtnorm_version": "1.5-0",
+              "seed": 20261213
+            },
+            "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+            "statistics": [
+              -1.3307908011646838,
+              1.7719963767529723
+            ]
+          },
+          "fit": "stats::aov",
+          "formula": "response ~ group",
+          "levels": [
+            "ctrl",
+            "trt1",
+            "trt2"
+          ],
+          "posthoc": "Dunnett",
+          "variance_model": "equal"
+        },
+        "effect_sizes": [
+          {
+            "name": "eta_squared",
+            "value": 0.26414829683211966,
+            "ci_lower": 0.009903968517553645,
+            "ci_upper": 0.46389646704529497,
+            "conf_level": 0.95,
+            "basis": "sums of squares; interval from the noncentral F distribution"
+          },
+          {
+            "name": "omega_squared",
+            "value": 0.2040788459899709,
+            "ci_lower": null,
+            "ci_upper": null,
+            "conf_level": 0.95,
+            "basis": "sums of squares (less biased than eta squared); no interval computed"
+          }
+        ]
+      }
+    },
+    "dunnett_draft_text": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nMean weight was compared across 3 levels of group (ctrl, trt1, trt2) with a one-way analysis of variance (F test assuming equal variances), followed by Dunnett's two-sided comparisons of each group with the control group (ctrl). Confidence intervals and p-values for the differences from ctrl are adjusted for all 2 comparisons (95% family-wise confidence level). The experimental unit was the plant, with one value per unit (n = 30: ctrl 10, trt1 10, trt2 10). No values were transformed or excluded during the analysis. The Shapiro–Wilk and Brown–Forsythe statistics were computed for review; the software does not use them to select a test. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMean (SD) weight: ctrl 5.032 (0.5831), n = 10; trt1 4.661 (0.7937), n = 10; trt2 5.526 (0.4426), n = 10. F(2, 27) = 4.846, p = 0.016; η² = 0.2641 (95% CI 0.009904 to 0.4639), ω² = 0.2041. Differences from ctrl: trt1 − ctrl: −0.371 (95% CI −1.022 to 0.2795), adjusted p = 0.32; trt2 − ctrl: 0.494 (95% CI −0.1565 to 1.145), adjusted p = 0.15.\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available",
+    "kruskal_wallis": {
+      "analysis": "a275f542-07d9-4fed-93f8-a617cdbe3a87/1",
+      "status": "completed",
+      "result": {
+        "family": "kruskal_wallis",
+        "method": "kruskal_wallis",
+        "sample_information": {
+          "n_total": 30,
+          "experimental_units": 30,
+          "group_count": 3
+        },
+        "test": {
+          "statistic": 7.988228749443715,
+          "df": 2,
+          "p_value": 0.01842375573147197,
+          "p_method": "chi_squared_approximation",
+          "tie_correction": 0.9997775305895439,
+          "tied_values": 2,
+          "statistic_name": "H"
+        },
+        "group_summaries": [
+          {
+            "group": "ctrl",
+            "n": 10,
+            "median": 5.154999999999999,
+            "q1": 4.55,
+            "q3": 5.2925,
+            "minimum": 4.17,
+            "maximum": 6.11,
+            "mean_rank": 14.75
+          },
+          {
+            "group": "trt1",
+            "n": 10,
+            "median": 4.550000000000001,
+            "q1": 4.2075,
+            "q3": 4.869999999999999,
+            "minimum": 3.59,
+            "maximum": 6.03,
+            "mean_rank": 10.35
+          },
+          {
+            "group": "trt2",
+            "n": 10,
+            "median": 5.4350000000000005,
+            "q1": 5.2675,
+            "q3": 5.734999999999999,
+            "minimum": 4.92,
+            "maximum": 6.31,
+            "mean_rank": 21.4
+          }
+        ],
+        "comparisons": [
+          {
+            "group_a": "ctrl",
+            "group_b": "trt1",
+            "mean_rank_difference": -4.4,
+            "z": -1.1177254543787873,
+            "p_unadjusted": 0.263684267891386,
+            "p_adjusted": 0.263684267891386
+          },
+          {
+            "group_a": "ctrl",
+            "group_b": "trt2",
+            "mean_rank_difference": 6.649999999999999,
+            "z": 1.6892896071861212,
+            "p_unadjusted": 0.09116394404849984,
+            "p_adjusted": 0.18232788809699968
+          },
+          {
+            "group_a": "trt1",
+            "group_b": "trt2",
+            "mean_rank_difference": 11.049999999999999,
+            "z": 2.8070150615649085,
+            "p_unadjusted": 0.0050002903702577005,
+            "p_adjusted": 0.015000871110773101
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "epsilon_squared",
+            "value": 0.27545616377392124,
+            "basis": "H / (N - 1); descriptive, no interval"
+          }
+        ],
+        "diagnostics": [
+          {
+            "diagnostic_id": "tie_correction",
+            "label": "Tie correction factor 1 − Σ(t³ − t)/(N³ − N)",
+            "computed": true,
+            "statistic_name": "C",
+            "statistic": 0.9997775305895439,
+            "df": [],
+            "p_value": null,
+            "note": "2 of 30 values share their value with another (1 means no ties); H is divided by this factor"
+          },
+          {
+            "diagnostic_id": "smallest_group",
+            "label": "Smallest group size",
+            "computed": true,
+            "statistic_name": "n",
+            "statistic": 10.0,
+            "df": [],
+            "p_value": null,
+            "note": "Review information only"
+          },
+          {
+            "diagnostic_id": "group_iqr_ratio",
+            "label": "Largest / smallest group interquartile range",
+            "computed": true,
+            "statistic_name": "ratio",
+            "statistic": 1.5882352941176505,
+            "df": [],
+            "p_value": null,
+            "note": "Review information only: H reads as a shift in location only if the shapes are alike"
+          }
+        ],
+        "warnings": [],
+        "environment": {
+          "engine": "R",
+          "packages": {
+            "jsonlite": "2.0.0",
+            "stats": "4.5.2"
+          },
+          "platform": "aarch64-apple-darwin20",
+          "r_version": "4.5.2",
+          "r_version_string": "R version 4.5.2 (2025-10-31)"
+        },
+        "model": {
+          "family": "kruskal_wallis",
+          "levels": [
+            "ctrl",
+            "trt1",
+            "trt2"
+          ],
+          "p_adjustment": "holm",
+          "posthoc": "Dunn",
+          "quantile_type": 7,
+          "test": "stats::kruskal.test"
+        }
+      }
+    }
+  },
+  "InsectSprays": {
+    "design_validation": "valid",
+    "kruskal_wallis": {
+      "analysis": "b46ae71f-9304-4119-932e-6c232171105f/1",
+      "status": "completed",
+      "result": {
+        "family": "kruskal_wallis",
+        "method": "kruskal_wallis",
+        "sample_information": {
+          "n_total": 72,
+          "experimental_units": 72,
+          "group_count": 6
+        },
+        "test": {
+          "statistic": 54.691344622371446,
+          "df": 5,
+          "p_value": 1.5108444394185103e-10,
+          "p_method": "chi_squared_approximation",
+          "tie_correction": 0.9960126053122387,
+          "tied_values": 67,
+          "statistic_name": "H"
+        },
+        "group_summaries": [
+          {
+            "group": "A",
+            "n": 12,
+            "median": 14.0,
+            "q1": 11.5,
+            "q3": 17.75,
+            "minimum": 7.0,
+            "maximum": 23.0,
+            "mean_rank": 52.166666666666664
+          },
+          {
+            "group": "B",
+            "n": 12,
+            "median": 16.5,
+            "q1": 12.5,
+            "q3": 17.5,
+            "minimum": 7.0,
+            "maximum": 21.0,
+            "mean_rank": 54.833333333333336
+          },
+          {
+            "group": "C",
+            "n": 12,
+            "median": 1.5,
+            "q1": 1.0,
+            "q3": 3.0,
+            "minimum": 0.0,
+            "maximum": 7.0,
+            "mean_rank": 11.458333333333334
+          },
+          {
+            "group": "D",
+            "n": 12,
+            "median": 5.0,
+            "q1": 3.75,
+            "q3": 5.0,
+            "minimum": 2.0,
+            "maximum": 12.0,
+            "mean_rank": 25.583333333333332
+          },
+          {
+            "group": "E",
+            "n": 12,
+            "median": 3.0,
+            "q1": 2.75,
+            "q3": 5.0,
+            "minimum": 1.0,
+            "maximum": 6.0,
+            "mean_rank": 19.333333333333332
+          },
+          {
+            "group": "F",
+            "n": 12,
+            "median": 15.0,
+            "q1": 12.5,
+            "q3": 22.5,
+            "minimum": 9.0,
+            "maximum": 26.0,
+            "mean_rank": 55.625
+          }
+        ],
+        "comparisons": [
+          {
+            "group_a": "A",
+            "group_b": "B",
+            "mean_rank_difference": 2.6666666666666714,
+            "z": 0.31273384526703646,
+            "p_unadjusted": 0.7544828796055161,
+            "p_adjusted": 1.0
+          },
+          {
+            "group_a": "A",
+            "group_b": "C",
+            "mean_rank_difference": -40.70833333333333,
+            "z": -4.774077606654594,
+            "p_unadjusted": 1.8053276005508887e-06,
+            "p_adjusted": 2.3469258807161552e-05
+          },
+          {
+            "group_a": "A",
+            "group_b": "D",
+            "mean_rank_difference": -26.583333333333332,
+            "z": -3.1175655200057637,
+            "p_unadjusted": 0.00182351409170749,
+            "p_adjusted": 0.012764598641952429
+          },
+          {
+            "group_a": "A",
+            "group_b": "E",
+            "mean_rank_difference": -32.83333333333333,
+            "z": -3.850535469850379,
+            "p_unadjusted": 0.00011785985881994377,
+            "p_adjusted": 0.0011785985881994378
+          },
+          {
+            "group_a": "A",
+            "group_b": "F",
+            "mean_rank_difference": 3.4583333333333357,
+            "z": 0.4055767055806874,
+            "p_unadjusted": 0.6850536475642879,
+            "p_adjusted": 1.0
+          },
+          {
+            "group_a": "B",
+            "group_b": "C",
+            "mean_rank_difference": -43.375,
+            "z": -5.086811451921631,
+            "p_unadjusted": 3.6413351689256215e-07,
+            "p_adjusted": 5.09786923649587e-06
+          },
+          {
+            "group_a": "B",
+            "group_b": "D",
+            "mean_rank_difference": -29.250000000000004,
+            "z": -3.4302993652728,
+            "p_unadjusted": 0.000602915665104735,
+            "p_adjusted": 0.00482332532083788
+          },
+          {
+            "group_a": "B",
+            "group_b": "E",
+            "mean_rank_difference": -35.5,
+            "z": -4.163269315117415,
+            "p_unadjusted": 3.1372296669601e-05,
+            "p_adjusted": 0.00034509526336561096
+          },
+          {
+            "group_a": "B",
+            "group_b": "F",
+            "mean_rank_difference": 0.7916666666666643,
+            "z": 0.09284286031365101,
+            "p_unadjusted": 0.9260284004327134,
+            "p_adjusted": 1.0
+          },
+          {
+            "group_a": "C",
+            "group_b": "D",
+            "mean_rank_difference": 14.124999999999998,
+            "z": 1.6565120866488305,
+            "p_unadjusted": 0.09761815942656282,
+            "p_adjusted": 0.5857089565593769
+          },
+          {
+            "group_a": "C",
+            "group_b": "E",
+            "mean_rank_difference": 7.874999999999998,
+            "z": 0.9235421368042152,
+            "p_unadjusted": 0.3557247521946463,
+            "p_adjusted": 1.0
+          },
+          {
+            "group_a": "C",
+            "group_b": "F",
+            "mean_rank_difference": 44.166666666666664,
+            "z": 5.179654312235281,
+            "p_unadjusted": 2.2229745851851772e-07,
+            "p_adjusted": 3.3344618777777657e-06
+          },
+          {
+            "group_a": "D",
+            "group_b": "E",
+            "mean_rank_difference": -6.25,
+            "z": -0.7329699498446154,
+            "p_unadjusted": 0.4635767576339414,
+            "p_adjusted": 1.0
+          },
+          {
+            "group_a": "D",
+            "group_b": "F",
+            "mean_rank_difference": 30.041666666666668,
+            "z": 3.5231422255864513,
+            "p_unadjusted": 0.00042646244245968636,
+            "p_adjusted": 0.0038381619821371772
+          },
+          {
+            "group_a": "E",
+            "group_b": "F",
+            "mean_rank_difference": 36.29166666666667,
+            "z": 4.256112175431067,
+            "p_unadjusted": 2.0801237074855786e-05,
+            "p_adjusted": 0.0002496148448982694
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "epsilon_squared",
+            "value": 0.7703006284841049,
+            "basis": "H / (N - 1); descriptive, no interval"
+          }
+        ],
+        "diagnostics": [
+          {
+            "diagnostic_id": "tie_correction",
+            "label": "Tie correction factor 1 − Σ(t³ − t)/(N³ − N)",
+            "computed": true,
+            "statistic_name": "C",
+            "statistic": 0.9960126053122387,
+            "df": [],
+            "p_value": null,
+            "note": "67 of 72 values share their value with another (1 means no ties); H is divided by this factor"
+          },
+          {
+            "diagnostic_id": "smallest_group",
+            "label": "Smallest group size",
+            "computed": true,
+            "statistic_name": "n",
+            "statistic": 12.0,
+            "df": [],
+            "p_value": null,
+            "note": "Review information only"
+          },
+          {
+            "diagnostic_id": "group_iqr_ratio",
+            "label": "Largest / smallest group interquartile range",
+            "computed": true,
+            "statistic_name": "ratio",
+            "statistic": 8.0,
+            "df": [],
+            "p_value": null,
+            "note": "Review information only: H reads as a shift in location only if the shapes are alike"
+          }
+        ],
+        "warnings": [],
+        "environment": {
+          "engine": "R",
+          "packages": {
+            "jsonlite": "2.0.0",
+            "stats": "4.5.2"
+          },
+          "platform": "aarch64-apple-darwin20",
+          "r_version": "4.5.2",
+          "r_version_string": "R version 4.5.2 (2025-10-31)"
+        },
+        "model": {
+          "family": "kruskal_wallis",
+          "levels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "p_adjustment": "holm",
+          "posthoc": "Dunn",
+          "quantile_type": 7,
+          "test": "stats::kruskal.test"
+        }
+      }
+    },
+    "kruskal_wallis_draft_text": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nCount was compared across 6 levels of spray (A, B, C, D, E, F) with the Kruskal–Wallis test: all values were ranked together, tied values were given their mean rank and H was corrected for ties; the p-value comes from the chi-squared approximation with 5 degrees of freedom. All pairs of groups were then compared with Dunn's test (mean ranks from the same ranking), with p-values adjusted for all 15 comparisons by Holm's procedure. The test compares the distributions of the groups; a difference reads as a shift in location only if the distributions have a similar shape. The experimental unit was the plot, with one value per unit (n = 72: A 12, B 12, C 12, D 12, E 12, F 12). No values were transformed or excluded during the analysis. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMedian (lower to upper quartile) count: A 14 (11.5 to 17.75), n = 12; B 16.5 (12.5 to 17.5), n = 12; C 1.5 (1 to 3), n = 12; D 5 (3.75 to 5), n = 12; E 3 (2.75 to 5), n = 12; F 15 (12.5 to 22.5), n = 12. H(5) = 54.69, p < 0.001; ε² = 0.7703. Dunn's comparisons: B − A: mean-rank difference 2.667, z = 0.3127, unadjusted p = 0.75, Holm-adjusted p > 0.99; C − A: mean-rank difference −40.71, z = −4.774, unadjusted p < 0.001, Holm-adjusted p < 0.001; D − A: mean-rank difference −26.58, z = −3.118, unadjusted p = 0.0018, Holm-adjusted p = 0.013; E − A: mean-rank difference −32.83, z = −3.851, unadjusted p < 0.001, Holm-adjusted p = 0.0012; F − A: mean-rank difference 3.458, z = 0.4056, unadjusted p = 0.69, Holm-adjusted p > 0.99; C − B: mean-rank difference −43.38, z = −5.087, unadjusted p < 0.001, Holm-adjusted p < 0.001; D − B: mean-rank difference −29.25, z = −3.43, unadjusted p < 0.001, Holm-adjusted p = 0.0048; E − B: mean-rank difference −35.5, z = −4.163, unadjusted p < 0.001, Holm-adjusted p < 0.001; F − B: mean-rank difference 0.7917, z = 0.09284, unadjusted p = 0.93, Holm-adjusted p > 0.99; D − C: mean-rank difference 14.12, z = 1.657, unadjusted p = 0.098, Holm-adjusted p = 0.59; E − C: mean-rank difference 7.875, z = 0.9235, unadjusted p = 0.36, Holm-adjusted p > 0.99; F − C: mean-rank difference 44.17, z = 5.18, unadjusted p < 0.001, Holm-adjusted p < 0.001; E − D: mean-rank difference −6.25, z = −0.733, unadjusted p = 0.46, Holm-adjusted p > 0.99; F − D: mean-rank difference 30.04, z = 3.523, unadjusted p < 0.001, Holm-adjusted p = 0.0038; F − E: mean-rank difference 36.29, z = 4.256, unadjusted p < 0.001, Holm-adjusted p < 0.001.\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available\n- Whether the groups' distributions have a similar shape, if a difference is to be read as a shift in location (median)"
+  },
+  "checks": {
+    "PlantGrowth Dunnett status": {
+      "app": "completed",
+      "independent": "completed"
+    },
+    "PlantGrowth Dunnett pairs": {
+      "app": [
+        [
+          "ctrl",
+          "trt1"
+        ],
+        [
+          "ctrl",
+          "trt2"
+        ]
+      ],
+      "independent": [
+        [
+          "ctrl",
+          "trt1"
+        ],
+        [
+          "ctrl",
+          "trt2"
+        ]
+      ]
+    },
+    "PlantGrowth Dunnett critical value": {
+      "app": 2.333411546928462,
+      "independent": 2.333411546928467,
+      "absolute_tolerance": 1e-08
+    },
+    "PlantGrowth Dunnett df": {
+      "app": 27.0,
+      "independent": 27.0
+    },
+    "PlantGrowth Dunnett trt1 estimate": {
+      "app": -0.37100000000000044,
+      "independent": -0.37100000000000044
+    },
+    "PlantGrowth Dunnett trt1 p": {
+      "app": 0.3226956857687816,
+      "independent": 0.32269568576878094,
+      "absolute_tolerance": 1e-09
+    },
+    "PlantGrowth Dunnett trt1 CI lower": {
+      "app": -1.0215122241247987,
+      "independent": -1.0215122241248,
+      "absolute_tolerance": 2.787816084055496e-09
+    },
+    "PlantGrowth Dunnett trt1 CI upper": {
+      "app": 0.2795122241247977,
+      "independent": 0.27951222412479915,
+      "absolute_tolerance": 2.787816084055496e-09
+    },
+    "PlantGrowth Dunnett trt1 p (SciPy dunnett)": {
+      "app": 0.3226956857687816,
+      "independent": 0.322746992388823,
+      "absolute_tolerance": 0.001
+    },
+    "PlantGrowth Dunnett trt2 estimate": {
+      "app": 0.4939999999999998,
+      "independent": 0.4939999999999998
+    },
+    "PlantGrowth Dunnett trt2 p": {
+      "app": 0.15348586151512483,
+      "independent": 0.1534858615151251,
+      "absolute_tolerance": 1e-09
+    },
+    "PlantGrowth Dunnett trt2 CI lower": {
+      "app": -0.15651222412479837,
+      "independent": -0.15651222412479981,
+      "absolute_tolerance": 2.787816084055496e-09
+    },
+    "PlantGrowth Dunnett trt2 CI upper": {
+      "app": 1.144512224124798,
+      "independent": 1.1445122241247994,
+      "absolute_tolerance": 2.787816084055496e-09
+    },
+    "PlantGrowth Dunnett trt2 p (SciPy dunnett)": {
+      "app": 0.15348586151512483,
+      "independent": 0.1534310563759571,
+      "absolute_tolerance": 0.001
+    },
+    "PlantGrowth Kruskal-Wallis status": {
+      "app": "completed",
+      "independent": "completed"
+    },
+    "PlantGrowth Kruskal-Wallis H": {
+      "app": 7.988228749443715,
+      "independent": 7.988228749443715
+    },
+    "PlantGrowth Kruskal-Wallis p": {
+      "app": 0.01842375573147197,
+      "independent": 0.018423755731471966
+    },
+    "PlantGrowth Kruskal-Wallis df": {
+      "app": 2,
+      "independent": 2
+    },
+    "PlantGrowth Kruskal-Wallis tie correction": {
+      "app": 0.9997775305895439,
+      "independent": 0.9997775305895439
+    },
+    "PlantGrowth Kruskal-Wallis tied values": {
+      "app": 2,
+      "independent": 2
+    },
+    "PlantGrowth Kruskal-Wallis epsilon squared": {
+      "app": 0.27545616377392124,
+      "independent": 0.27545616377392124
+    },
+    "PlantGrowth Kruskal-Wallis pairs": {
+      "app": [
+        [
+          "ctrl",
+          "trt1"
+        ],
+        [
+          "ctrl",
+          "trt2"
+        ],
+        [
+          "trt1",
+          "trt2"
+        ]
+      ],
+      "independent": [
+        [
+          "ctrl",
+          "trt1"
+        ],
+        [
+          "ctrl",
+          "trt2"
+        ],
+        [
+          "trt1",
+          "trt2"
+        ]
+      ]
+    },
+    "PlantGrowth Kruskal-Wallis Dunn z trt1-ctrl": {
+      "app": -1.1177254543787873,
+      "independent": -1.1177254543787873
+    },
+    "PlantGrowth Kruskal-Wallis Dunn p trt1-ctrl": {
+      "app": 0.263684267891386,
+      "independent": 0.263684267891386
+    },
+    "PlantGrowth Kruskal-Wallis Holm p trt1-ctrl": {
+      "app": 0.263684267891386,
+      "independent": 0.263684267891386
+    },
+    "PlantGrowth Kruskal-Wallis Dunn z trt2-ctrl": {
+      "app": 1.6892896071861212,
+      "independent": 1.6892896071861212
+    },
+    "PlantGrowth Kruskal-Wallis Dunn p trt2-ctrl": {
+      "app": 0.09116394404849984,
+      "independent": 0.09116394404849981
+    },
+    "PlantGrowth Kruskal-Wallis Holm p trt2-ctrl": {
+      "app": 0.18232788809699968,
+      "independent": 0.18232788809699962
+    },
+    "PlantGrowth Kruskal-Wallis Dunn z trt2-trt1": {
+      "app": 2.8070150615649085,
+      "independent": 2.8070150615649085
+    },
+    "PlantGrowth Kruskal-Wallis Dunn p trt2-trt1": {
+      "app": 0.0050002903702577005,
+      "independent": 0.005000290370257699
+    },
+    "PlantGrowth Kruskal-Wallis Holm p trt2-trt1": {
+      "app": 0.015000871110773101,
+      "independent": 0.015000871110773096
+    },
+    "PlantGrowth Kruskal-Wallis median ctrl": {
+      "app": 5.154999999999999,
+      "independent": 5.154999999999999
+    },
+    "PlantGrowth Kruskal-Wallis quartiles ctrl": {
+      "app": [
+        4.55,
+        5.2925
+      ],
+      "independent": [
+        4.550000000000001,
+        5.2925
+      ]
+    },
+    "PlantGrowth Kruskal-Wallis mean rank ctrl": {
+      "app": 14.75,
+      "independent": 14.75
+    },
+    "PlantGrowth Kruskal-Wallis median trt1": {
+      "app": 4.550000000000001,
+      "independent": 4.550000000000001
+    },
+    "PlantGrowth Kruskal-Wallis quartiles trt1": {
+      "app": [
+        4.2075,
+        4.869999999999999
+      ],
+      "independent": [
+        4.2075,
+        4.869999999999999
+      ]
+    },
+    "PlantGrowth Kruskal-Wallis mean rank trt1": {
+      "app": 10.35,
+      "independent": 10.35
+    },
+    "PlantGrowth Kruskal-Wallis median trt2": {
+      "app": 5.4350000000000005,
+      "independent": 5.4350000000000005
+    },
+    "PlantGrowth Kruskal-Wallis quartiles trt2": {
+      "app": [
+        5.2675,
+        5.734999999999999
+      ],
+      "independent": [
+        5.2675,
+        5.734999999999999
+      ]
+    },
+    "PlantGrowth Kruskal-Wallis mean rank trt2": {
+      "app": 21.4,
+      "independent": 21.4
+    },
+    "InsectSprays Kruskal-Wallis status": {
+      "app": "completed",
+      "independent": "completed"
+    },
+    "InsectSprays Kruskal-Wallis H": {
+      "app": 54.691344622371446,
+      "independent": 54.691344622371446
+    },
+    "InsectSprays Kruskal-Wallis p": {
+      "app": 1.5108444394185103e-10,
+      "independent": 1.5108444394185113e-10
+    },
+    "InsectSprays Kruskal-Wallis df": {
+      "app": 5,
+      "independent": 5
+    },
+    "InsectSprays Kruskal-Wallis tie correction": {
+      "app": 0.9960126053122387,
+      "independent": 0.9960126053122387
+    },
+    "InsectSprays Kruskal-Wallis tied values": {
+      "app": 67,
+      "independent": 67
+    },
+    "InsectSprays Kruskal-Wallis epsilon squared": {
+      "app": 0.7703006284841049,
+      "independent": 0.7703006284841049
+    },
+    "InsectSprays Kruskal-Wallis pairs": {
+      "app": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "E"
+        ],
+        [
+          "A",
+          "F"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "B",
+          "F"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "C",
+          "F"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "F"
+        ],
+        [
+          "E",
+          "F"
+        ]
+      ],
+      "independent": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "E"
+        ],
+        [
+          "A",
+          "F"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "B",
+          "F"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "C",
+          "F"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "D",
+          "F"
+        ],
+        [
+          "E",
+          "F"
+        ]
+      ]
+    },
+    "InsectSprays Kruskal-Wallis Dunn z B-A": {
+      "app": 0.31273384526703646,
+      "independent": 0.31273384526703646
+    },
+    "InsectSprays Kruskal-Wallis Dunn p B-A": {
+      "app": 0.7544828796055161,
+      "independent": 0.7544828796055161
+    },
+    "InsectSprays Kruskal-Wallis Holm p B-A": {
+      "app": 1.0,
+      "independent": 1.0
+    },
+    "InsectSprays Kruskal-Wallis Dunn z C-A": {
+      "app": -4.774077606654594,
+      "independent": -4.774077606654594
+    },
+    "InsectSprays Kruskal-Wallis Dunn p C-A": {
+      "app": 1.8053276005508887e-06,
+      "independent": 1.8053276005508847e-06
+    },
+    "InsectSprays Kruskal-Wallis Holm p C-A": {
+      "app": 2.3469258807161552e-05,
+      "independent": 2.34692588071615e-05
+    },
+    "InsectSprays Kruskal-Wallis Dunn z D-A": {
+      "app": -3.1175655200057637,
+      "independent": -3.1175655200057637
+    },
+    "InsectSprays Kruskal-Wallis Dunn p D-A": {
+      "app": 0.00182351409170749,
+      "independent": 0.0018235140917074884
+    },
+    "InsectSprays Kruskal-Wallis Holm p D-A": {
+      "app": 0.012764598641952429,
+      "independent": 0.012764598641952419
+    },
+    "InsectSprays Kruskal-Wallis Dunn z E-A": {
+      "app": -3.850535469850379,
+      "independent": -3.850535469850379
+    },
+    "InsectSprays Kruskal-Wallis Dunn p E-A": {
+      "app": 0.00011785985881994377,
+      "independent": 0.00011785985881994379
+    },
+    "InsectSprays Kruskal-Wallis Holm p E-A": {
+      "app": 0.0011785985881994378,
+      "independent": 0.0011785985881994378
+    },
+    "InsectSprays Kruskal-Wallis Dunn z F-A": {
+      "app": 0.4055767055806874,
+      "independent": 0.4055767055806874
+    },
+    "InsectSprays Kruskal-Wallis Dunn p F-A": {
+      "app": 0.6850536475642879,
+      "independent": 0.6850536475642879
+    },
+    "InsectSprays Kruskal-Wallis Holm p F-A": {
+      "app": 1.0,
+      "independent": 1.0
+    },
+    "InsectSprays Kruskal-Wallis Dunn z C-B": {
+      "app": -5.086811451921631,
+      "independent": -5.086811451921631
+    },
+    "InsectSprays Kruskal-Wallis Dunn p C-B": {
+      "app": 3.6413351689256215e-07,
+      "independent": 3.641335168925606e-07
+    },
+    "InsectSprays Kruskal-Wallis Holm p C-B": {
+      "app": 5.09786923649587e-06,
+      "independent": 5.0978692364958486e-06
+    },
+    "InsectSprays Kruskal-Wallis Dunn z D-B": {
+      "app": -3.4302993652728,
+      "independent": -3.4302993652728
+    },
+    "InsectSprays Kruskal-Wallis Dunn p D-B": {
+      "app": 0.000602915665104735,
+      "independent": 0.000602915665104735
+    },
+    "InsectSprays Kruskal-Wallis Holm p D-B": {
+      "app": 0.00482332532083788,
+      "independent": 0.00482332532083788
+    },
+    "InsectSprays Kruskal-Wallis Dunn z E-B": {
+      "app": -4.163269315117415,
+      "independent": -4.163269315117415
+    },
+    "InsectSprays Kruskal-Wallis Dunn p E-B": {
+      "app": 3.1372296669601e-05,
+      "independent": 3.137229666960099e-05
+    },
+    "InsectSprays Kruskal-Wallis Holm p E-B": {
+      "app": 0.00034509526336561096,
+      "independent": 0.0003450952633656109
+    },
+    "InsectSprays Kruskal-Wallis Dunn z F-B": {
+      "app": 0.09284286031365101,
+      "independent": 0.09284286031365101
+    },
+    "InsectSprays Kruskal-Wallis Dunn p F-B": {
+      "app": 0.9260284004327134,
+      "independent": 0.9260284004327134
+    },
+    "InsectSprays Kruskal-Wallis Holm p F-B": {
+      "app": 1.0,
+      "independent": 1.0
+    },
+    "InsectSprays Kruskal-Wallis Dunn z D-C": {
+      "app": 1.6565120866488305,
+      "independent": 1.6565120866488305
+    },
+    "InsectSprays Kruskal-Wallis Dunn p D-C": {
+      "app": 0.09761815942656282,
+      "independent": 0.09761815942656278
+    },
+    "InsectSprays Kruskal-Wallis Holm p D-C": {
+      "app": 0.5857089565593769,
+      "independent": 0.5857089565593767
+    },
+    "InsectSprays Kruskal-Wallis Dunn z E-C": {
+      "app": 0.9235421368042152,
+      "independent": 0.9235421368042152
+    },
+    "InsectSprays Kruskal-Wallis Dunn p E-C": {
+      "app": 0.3557247521946463,
+      "independent": 0.3557247521946463
+    },
+    "InsectSprays Kruskal-Wallis Holm p E-C": {
+      "app": 1.0,
+      "independent": 1.0
+    },
+    "InsectSprays Kruskal-Wallis Dunn z F-C": {
+      "app": 5.179654312235281,
+      "independent": 5.179654312235281
+    },
+    "InsectSprays Kruskal-Wallis Dunn p F-C": {
+      "app": 2.2229745851851772e-07,
+      "independent": 2.2229745851851724e-07
+    },
+    "InsectSprays Kruskal-Wallis Holm p F-C": {
+      "app": 3.3344618777777657e-06,
+      "independent": 3.3344618777777585e-06
+    },
+    "InsectSprays Kruskal-Wallis Dunn z E-D": {
+      "app": -0.7329699498446154,
+      "independent": -0.7329699498446154
+    },
+    "InsectSprays Kruskal-Wallis Dunn p E-D": {
+      "app": 0.4635767576339414,
+      "independent": 0.46357675763394135
+    },
+    "InsectSprays Kruskal-Wallis Holm p E-D": {
+      "app": 1.0,
+      "independent": 1.0
+    },
+    "InsectSprays Kruskal-Wallis Dunn z F-D": {
+      "app": 3.5231422255864513,
+      "independent": 3.5231422255864513
+    },
+    "InsectSprays Kruskal-Wallis Dunn p F-D": {
+      "app": 0.00042646244245968636,
+      "independent": 0.0004264624424596863
+    },
+    "InsectSprays Kruskal-Wallis Holm p F-D": {
+      "app": 0.0038381619821371772,
+      "independent": 0.003838161982137177
+    },
+    "InsectSprays Kruskal-Wallis Dunn z F-E": {
+      "app": 4.256112175431067,
+      "independent": 4.256112175431067
+    },
+    "InsectSprays Kruskal-Wallis Dunn p F-E": {
+      "app": 2.0801237074855786e-05,
+      "independent": 2.0801237074855752e-05
+    },
+    "InsectSprays Kruskal-Wallis Holm p F-E": {
+      "app": 0.0002496148448982694,
+      "independent": 0.000249614844898269
+    },
+    "InsectSprays Kruskal-Wallis median A": {
+      "app": 14.0,
+      "independent": 14.0
+    },
+    "InsectSprays Kruskal-Wallis quartiles A": {
+      "app": [
+        11.5,
+        17.75
+      ],
+      "independent": [
+        11.5,
+        17.75
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank A": {
+      "app": 52.166666666666664,
+      "independent": 52.166666666666664
+    },
+    "InsectSprays Kruskal-Wallis median B": {
+      "app": 16.5,
+      "independent": 16.5
+    },
+    "InsectSprays Kruskal-Wallis quartiles B": {
+      "app": [
+        12.5,
+        17.5
+      ],
+      "independent": [
+        12.5,
+        17.5
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank B": {
+      "app": 54.833333333333336,
+      "independent": 54.833333333333336
+    },
+    "InsectSprays Kruskal-Wallis median C": {
+      "app": 1.5,
+      "independent": 1.5
+    },
+    "InsectSprays Kruskal-Wallis quartiles C": {
+      "app": [
+        1.0,
+        3.0
+      ],
+      "independent": [
+        1.0,
+        3.0
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank C": {
+      "app": 11.458333333333334,
+      "independent": 11.458333333333334
+    },
+    "InsectSprays Kruskal-Wallis median D": {
+      "app": 5.0,
+      "independent": 5.0
+    },
+    "InsectSprays Kruskal-Wallis quartiles D": {
+      "app": [
+        3.75,
+        5.0
+      ],
+      "independent": [
+        3.75,
+        5.0
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank D": {
+      "app": 25.583333333333332,
+      "independent": 25.583333333333332
+    },
+    "InsectSprays Kruskal-Wallis median E": {
+      "app": 3.0,
+      "independent": 3.0
+    },
+    "InsectSprays Kruskal-Wallis quartiles E": {
+      "app": [
+        2.75,
+        5.0
+      ],
+      "independent": [
+        2.75,
+        5.0
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank E": {
+      "app": 19.333333333333332,
+      "independent": 19.333333333333332
+    },
+    "InsectSprays Kruskal-Wallis median F": {
+      "app": 15.0,
+      "independent": 15.0
+    },
+    "InsectSprays Kruskal-Wallis quartiles F": {
+      "app": [
+        12.5,
+        22.5
+      ],
+      "independent": [
+        12.5,
+        22.5
+      ]
+    },
+    "InsectSprays Kruskal-Wallis mean rank F": {
+      "app": 55.625,
+      "independent": 55.625
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,2001 @@
+{
+  "run_at": "2026-12-18T15:15:39+00:00",
+  "tolerances": {
+    "relative": 1e-08,
+    "p_relative": 1e-06,
+    "leave_one_out": 1e-07,
+    "as89_absolute": 0.0012
+  },
+  "design_validation": {
+    "concrete": "valid",
+    "wine": "valid",
+    "sleep": "valid",
+    "orange": "valid"
+  },
+  "results": {
+    "concrete: strength on Cement": {
+      "family": "linear_regression",
+      "method": "linear_regression",
+      "n_units": 1030,
+      "excluded_units": [],
+      "coefficients": [
+        {
+          "term": "(Intercept)",
+          "estimate": 13.442528112399916,
+          "standard_error": 1.2969481134909908,
+          "t": 10.364738552428832,
+          "df": 1028,
+          "p_value": 5.204498279349611e-24,
+          "conf_level": 0.95,
+          "ci_lower": 10.897560141965625,
+          "ci_upper": 15.987496082834207,
+          "vif": null
+        },
+        {
+          "term": "Cement",
+          "estimate": 0.07958033584687198,
+          "standard_error": 0.004323968927173382,
+          "t": 18.404465246445323,
+          "df": 1028,
+          "p_value": 1.3241833072268114e-65,
+          "conf_level": 0.95,
+          "ci_lower": 0.07109552268407784,
+          "ci_upper": 0.08806514900966611,
+          "vif": null
+        }
+      ],
+      "fit": {
+        "r_squared": 0.24783661989797473,
+        "adjusted_r_squared": 0.24710494345818668,
+        "residual_standard_error": 14.495493041158236,
+        "f_statistic": 338.72434100761404,
+        "df_model": 1,
+        "df_residual": 1028,
+        "p_value": 1.3241833072265837e-65
+      },
+      "influence": [
+        {
+          "name": "max_abs_studentized_residual",
+          "value": 2.996131440828763,
+          "unit_id": "concrete-382",
+          "note": "The unit furthest from the fit made without it, in standard errors"
+        },
+        {
+          "name": "max_leverage",
+          "value": 0.006932099108987987,
+          "unit_id": "concrete-1",
+          "note": "The unit with the most unusual predictor values; the mean leverage is 0.00194"
+        },
+        {
+          "name": "max_cooks_distance",
+          "value": 0.020731055927312086,
+          "unit_id": "concrete-747",
+          "note": "The unit whose removal would move the fitted values most"
+        }
+      ],
+      "variable_summaries": [
+        {
+          "variable": "Concrete compressive strength",
+          "n": 1030,
+          "mean": 35.817961165048544,
+          "sd": 16.705741961912512,
+          "median": 34.445,
+          "minimum": 2.33,
+          "maximum": 82.6,
+          "tied_values": 326
+        },
+        {
+          "variable": "Cement",
+          "n": 1030,
+          "mean": 281.1678640776698,
+          "sd": 104.50636449481546,
+          "median": 272.9,
+          "minimum": 102.0,
+          "maximum": 540.0,
+          "tied_values": 937
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_residuals",
+          "label": "Shapiro–Wilk test of the residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9908085787053417,
+          "df": [],
+          "p_value": 4.847164552526509e-06,
+          "note": "Review information only: it does not check linearity, equal variance or independence"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "family": "linear_regression",
+        "fit": "stats::lm",
+        "intercept": true,
+        "multiplicity_adjustment": "none",
+        "predictors": [
+          "Cement"
+        ],
+        "response": "Concrete compressive strength"
+      }
+    },
+    "concrete: strength on all eight": {
+      "family": "linear_regression",
+      "method": "linear_regression",
+      "n_units": 1030,
+      "excluded_units": [],
+      "coefficients": [
+        {
+          "term": "(Intercept)",
+          "estimate": -23.33121358490309,
+          "standard_error": 26.585503970272534,
+          "t": -0.8775915480478257,
+          "df": 1021,
+          "p_value": 0.38037187238283177,
+          "conf_level": 0.95,
+          "ci_lower": -75.49968676250258,
+          "ci_upper": 28.837259592696398,
+          "vif": null
+        },
+        {
+          "term": "Cement",
+          "estimate": 0.11980433449716316,
+          "standard_error": 0.00848901680479311,
+          "t": 14.112863391849885,
+          "df": 1021,
+          "p_value": 1.8979890044161106e-41,
+          "conf_level": 0.95,
+          "ci_lower": 0.1031464202450866,
+          "ci_upper": 0.1364622487492397,
+          "vif": 7.488943791050514
+        },
+        {
+          "term": "Blast Furnace Slag",
+          "estimate": 0.10386580889910425,
+          "standard_error": 0.01013580183554289,
+          "t": 10.247419058143123,
+          "df": 1021,
+          "p_value": 1.598993037385112e-23,
+          "conf_level": 0.95,
+          "ci_lower": 0.08397642456460963,
+          "ci_upper": 0.12375519323359888,
+          "vif": 7.276963098742604
+        },
+        {
+          "term": "Fly Ash",
+          "estimate": 0.08793432154201229,
+          "standard_error": 0.012583316165116855,
+          "t": 6.98816753772599,
+          "df": 1021,
+          "p_value": 5.019647542698552e-12,
+          "conf_level": 0.95,
+          "ci_lower": 0.06324220389101019,
+          "ci_upper": 0.11262643919301439,
+          "vif": 6.170634315398886
+        },
+        {
+          "term": "Water",
+          "estimate": -0.14991841906740405,
+          "standard_error": 0.04017703568069507,
+          "t": -3.7314455018252963,
+          "df": 1021,
+          "p_value": 0.000200879818510545,
+          "conf_level": 0.95,
+          "ci_lower": -0.22875742135253968,
+          "ci_upper": -0.07107941678226844,
+          "vif": 7.00395670395535
+        },
+        {
+          "term": "Superplasticizer",
+          "estimate": 0.29222459510555804,
+          "standard_error": 0.09342408007146237,
+          "t": 3.127936554280527,
+          "df": 1021,
+          "p_value": 0.0018102408777256728,
+          "conf_level": 0.95,
+          "ci_lower": 0.10889944088618406,
+          "ci_upper": 0.475549749324932,
+          "vif": 2.9637757487001637
+        },
+        {
+          "term": "Coarse Aggregate",
+          "estimate": 0.0180862148274432,
+          "standard_error": 0.009392236065036499,
+          "t": 1.9256559036852654,
+          "df": 1021,
+          "p_value": 0.05442481343761554,
+          "conf_level": 0.95,
+          "ci_lower": -0.0003440777028178403,
+          "ci_upper": 0.036516507357704245,
+          "vif": 5.074616997481186
+        },
+        {
+          "term": "Fine Aggregate",
+          "estimate": 0.020190351053014425,
+          "standard_error": 0.010701684995614476,
+          "t": 1.8866515937712969,
+          "df": 1021,
+          "p_value": 0.05949075462416459,
+          "conf_level": 0.95,
+          "ci_lower": -0.0008094602453948066,
+          "ci_upper": 0.041190162351423656,
+          "vif": 7.005081407516027
+        },
+        {
+          "term": "Age",
+          "estimate": 0.11422206828938213,
+          "standard_error": 0.0054271479147382715,
+          "t": 21.046426241524426,
+          "df": 1021,
+          "p_value": 5.782491236613062e-82,
+          "conf_level": 0.95,
+          "ci_lower": 0.10357242927040866,
+          "ci_upper": 0.12487170730835559,
+          "vif": 1.1183665239005676
+        }
+      ],
+      "fit": {
+        "r_squared": 0.6155198704142721,
+        "adjusted_r_squared": 0.6125072934929343,
+        "residual_standard_error": 10.399142639503244,
+        "f_statistic": 204.31673165077274,
+        "df_model": 8,
+        "df_residual": 1021,
+        "p_value": 6.285977820305739e-206
+      },
+      "influence": [
+        {
+          "name": "max_abs_studentized_residual",
+          "value": 3.3463721283120673,
+          "unit_id": "concrete-382",
+          "note": "The unit furthest from the fit made without it, in standard errors"
+        },
+        {
+          "name": "max_leverage",
+          "value": 0.041074582668910606,
+          "unit_id": "concrete-67",
+          "note": "The unit with the most unusual predictor values; the mean leverage is 0.00874"
+        },
+        {
+          "name": "max_cooks_distance",
+          "value": 0.02699697888134213,
+          "unit_id": "concrete-611",
+          "note": "The unit whose removal would move the fitted values most"
+        }
+      ],
+      "variable_summaries": [
+        {
+          "variable": "Concrete compressive strength",
+          "n": 1030,
+          "mean": 35.817961165048544,
+          "sd": 16.705741961912512,
+          "median": 34.445,
+          "minimum": 2.33,
+          "maximum": 82.6,
+          "tied_values": 326
+        },
+        {
+          "variable": "Cement",
+          "n": 1030,
+          "mean": 281.1678640776698,
+          "sd": 104.50636449481546,
+          "median": 272.9,
+          "minimum": 102.0,
+          "maximum": 540.0,
+          "tied_values": 937
+        },
+        {
+          "variable": "Blast Furnace Slag",
+          "n": 1030,
+          "mean": 73.89582524271853,
+          "sd": 86.27934174810548,
+          "median": 22.0,
+          "minimum": 0.0,
+          "maximum": 359.4,
+          "tied_values": 945
+        },
+        {
+          "variable": "Fly Ash",
+          "n": 1030,
+          "mean": 54.188349514563164,
+          "sd": 63.99700415268813,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 200.1,
+          "tied_values": 938
+        },
+        {
+          "variable": "Water",
+          "n": 1030,
+          "mean": 181.56728155339803,
+          "sd": 21.354218565032525,
+          "median": 185.0,
+          "minimum": 121.8,
+          "maximum": 247.0,
+          "tied_values": 954
+        },
+        {
+          "variable": "Superplasticizer",
+          "n": 1030,
+          "mean": 6.204660194174754,
+          "sd": 5.973841392485506,
+          "median": 6.4,
+          "minimum": 0.0,
+          "maximum": 32.2,
+          "tied_values": 999
+        },
+        {
+          "variable": "Coarse Aggregate",
+          "n": 1030,
+          "mean": 972.918932038835,
+          "sd": 77.75395396672087,
+          "median": 968.0,
+          "minimum": 801.0,
+          "maximum": 1145.0,
+          "tied_values": 916
+        },
+        {
+          "variable": "Fine Aggregate",
+          "n": 1030,
+          "mean": 773.5804854368932,
+          "sd": 80.17598014240431,
+          "median": 779.5,
+          "minimum": 594.0,
+          "maximum": 992.6,
+          "tied_values": 905
+        },
+        {
+          "variable": "Age",
+          "n": 1030,
+          "mean": 45.6621359223302,
+          "sd": 63.16991158103313,
+          "median": 28.0,
+          "minimum": 1.0,
+          "maximum": 365.0,
+          "tied_values": 1030
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_residuals",
+          "label": "Shapiro–Wilk test of the residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9953233250676132,
+          "df": [],
+          "p_value": 0.002992594364856807,
+          "note": "Review information only: it does not check linearity, equal variance or independence"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "family": "linear_regression",
+        "fit": "stats::lm",
+        "intercept": true,
+        "multiplicity_adjustment": "none",
+        "predictors": [
+          "Cement",
+          "Blast Furnace Slag",
+          "Fly Ash",
+          "Water",
+          "Superplasticizer",
+          "Coarse Aggregate",
+          "Fine Aggregate",
+          "Age"
+        ],
+        "response": "Concrete compressive strength"
+      }
+    },
+    "wine pearson: alcohol, density": {
+      "family": "correlation",
+      "method": "pearson",
+      "n_units": 1599,
+      "excluded_units": [],
+      "estimate": {
+        "name": "r",
+        "value": -0.4961797702417019,
+        "conf_level": 0.95,
+        "ci_lower": -0.5322547198982787,
+        "ci_upper": -0.4583061474310669,
+        "ci_method": "fisher_z"
+      },
+      "test": {
+        "statistic_name": "t",
+        "statistic": -22.838197363846557,
+        "df": 1597,
+        "p_value": 3.9388353399874464e-100,
+        "p_method": "t_distribution",
+        "exact_orderings": null,
+        "p_less_than": null
+      },
+      "r_squared": 0.2461943643971081,
+      "variable_summaries": [
+        {
+          "variable": "alcohol",
+          "n": 1599,
+          "mean": 10.422983114446529,
+          "sd": 1.0656675818473955,
+          "median": 10.2,
+          "minimum": 8.4,
+          "maximum": 14.9,
+          "tied_values": 1586
+        },
+        {
+          "variable": "density",
+          "n": 1599,
+          "mean": 0.996746679174484,
+          "sd": 0.001887333953842555,
+          "median": 0.99675,
+          "minimum": 0.99007,
+          "maximum": 1.00369,
+          "tied_values": 1432
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_x",
+          "label": "Shapiro–Wilk test of alcohol",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9288390812321441,
+          "df": [],
+          "p_value": 6.64405672007326e-27,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        },
+        {
+          "diagnostic_id": "shapiro_y",
+          "label": "Shapiro–Wilk test of density",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.990865516881229,
+          "df": [],
+          "p_value": 1.9360528288592108e-08,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "pearson",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "wine spearman: alcohol, quality": {
+      "family": "correlation",
+      "method": "spearman",
+      "n_units": 1599,
+      "excluded_units": [],
+      "estimate": {
+        "name": "rho",
+        "value": 0.47853168747024344,
+        "conf_level": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "ci_method": null
+      },
+      "test": {
+        "statistic_name": "S",
+        "statistic": 355321833.3633757,
+        "df": null,
+        "p_value": 2.7268377398474533e-92,
+        "p_method": "t_approximation",
+        "exact_orderings": null,
+        "p_less_than": 0.001
+      },
+      "r_squared": null,
+      "variable_summaries": [
+        {
+          "variable": "alcohol",
+          "n": 1599,
+          "mean": 10.422983114446529,
+          "sd": 1.0656675818473955,
+          "median": 10.2,
+          "minimum": 8.4,
+          "maximum": 14.9,
+          "tied_values": 1586
+        },
+        {
+          "variable": "quality",
+          "n": 1599,
+          "mean": 5.6360225140712945,
+          "sd": 0.8075694397347023,
+          "median": 6.0,
+          "minimum": 3.0,
+          "maximum": 8.0,
+          "tied_values": 1599
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tied_values",
+          "label": "Tied values (x, y)",
+          "computed": true,
+          "statistic_name": "ties",
+          "statistic": 3185.0,
+          "df": [],
+          "p_value": null,
+          "note": "1586 of 1599 values of alcohol and 1599 of 1599 values of quality share their value with another; tied values get their mean rank"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "spearman",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "wine pearson: alcohol, quality": {
+      "family": "correlation",
+      "method": "pearson",
+      "n_units": 1599,
+      "excluded_units": [],
+      "estimate": {
+        "name": "r",
+        "value": 0.47616632400113784,
+        "conf_level": 0.95,
+        "ci_lower": 0.4373539956534496,
+        "ci_upper": 0.5132080506201512,
+        "ci_method": "fisher_z"
+      },
+      "test": {
+        "statistic_name": "t",
+        "statistic": 21.639478058447853,
+        "df": 1597,
+        "p_value": 2.831476974771162e-91,
+        "p_method": "t_distribution",
+        "exact_orderings": null,
+        "p_less_than": null
+      },
+      "r_squared": 0.22673436811275657,
+      "variable_summaries": [
+        {
+          "variable": "alcohol",
+          "n": 1599,
+          "mean": 10.422983114446529,
+          "sd": 1.0656675818473955,
+          "median": 10.2,
+          "minimum": 8.4,
+          "maximum": 14.9,
+          "tied_values": 1586
+        },
+        {
+          "variable": "quality",
+          "n": 1599,
+          "mean": 5.6360225140712945,
+          "sd": 0.8075694397347023,
+          "median": 6.0,
+          "minimum": 3.0,
+          "maximum": 8.0,
+          "tied_values": 1599
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_x",
+          "label": "Shapiro–Wilk test of alcohol",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9288390812321441,
+          "df": [],
+          "p_value": 6.64405672007326e-27,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        },
+        {
+          "diagnostic_id": "shapiro_y",
+          "label": "Shapiro–Wilk test of quality",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.8575895019131072,
+          "df": [],
+          "p_value": 9.515085383644544e-36,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "pearson",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "sleep pearson: drug_1, drug_2": {
+      "family": "correlation",
+      "method": "pearson",
+      "n_units": 10,
+      "excluded_units": [],
+      "estimate": {
+        "name": "r",
+        "value": 0.7951702058335778,
+        "conf_level": 0.95,
+        "ci_lower": 0.33152547416433736,
+        "ci_upper": 0.9494465336113634,
+        "ci_method": "fisher_z"
+      },
+      "test": {
+        "statistic_name": "t",
+        "statistic": 3.7089904278041077,
+        "df": 8,
+        "p_value": 0.005964995796918457,
+        "p_method": "t_distribution",
+        "exact_orderings": null,
+        "p_less_than": null
+      },
+      "r_squared": 0.6322956562454145,
+      "variable_summaries": [
+        {
+          "variable": "drug_1",
+          "n": 10,
+          "mean": 0.75,
+          "sd": 1.7890096577591625,
+          "median": 0.35,
+          "minimum": -1.6,
+          "maximum": 3.7,
+          "tied_values": 0
+        },
+        {
+          "variable": "drug_2",
+          "n": 10,
+          "mean": 2.33,
+          "sd": 2.002248735796829,
+          "median": 1.75,
+          "minimum": -0.1,
+          "maximum": 5.5,
+          "tied_values": 0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_x",
+          "label": "Shapiro–Wilk test of drug_1",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9258060289366405,
+          "df": [],
+          "p_value": 0.40792879642998914,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        },
+        {
+          "diagnostic_id": "shapiro_y",
+          "label": "Shapiro–Wilk test of drug_2",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9192977012814971,
+          "df": [],
+          "p_value": 0.35113468540764975,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "pearson",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "sleep spearman: drug_1, drug_2": {
+      "family": "correlation",
+      "method": "spearman",
+      "n_units": 10,
+      "excluded_units": [],
+      "estimate": {
+        "name": "rho",
+        "value": 0.7818181818181817,
+        "conf_level": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "ci_method": null
+      },
+      "test": {
+        "statistic_name": "S",
+        "statistic": 36.000000000000014,
+        "df": null,
+        "p_value": 0.01165126752984741,
+        "p_method": "edgeworth_as89",
+        "exact_orderings": null,
+        "p_less_than": null
+      },
+      "r_squared": null,
+      "variable_summaries": [
+        {
+          "variable": "drug_1",
+          "n": 10,
+          "mean": 0.75,
+          "sd": 1.7890096577591625,
+          "median": 0.35,
+          "minimum": -1.6,
+          "maximum": 3.7,
+          "tied_values": 0
+        },
+        {
+          "variable": "drug_2",
+          "n": 10,
+          "mean": 2.33,
+          "sd": 2.002248735796829,
+          "median": 1.75,
+          "minimum": -0.1,
+          "maximum": 5.5,
+          "tied_values": 0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tied_values",
+          "label": "Tied values (x, y)",
+          "computed": true,
+          "statistic_name": "ties",
+          "statistic": 0.0,
+          "df": [],
+          "p_value": null,
+          "note": "0 of 10 values of drug_1 and 0 of 10 values of drug_2 share their value with another; tied values get their mean rank"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "spearman",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "orange pearson: mm_at_118_days, mm_at_1582_days": {
+      "family": "correlation",
+      "method": "pearson",
+      "n_units": 5,
+      "excluded_units": [],
+      "estimate": {
+        "name": "r",
+        "value": 0.83921071435778,
+        "conf_level": 0.95,
+        "ci_lower": -0.16585880167169495,
+        "ci_upper": 0.9891230657267293,
+        "ci_method": "fisher_z"
+      },
+      "test": {
+        "statistic_name": "t",
+        "statistic": 2.6729285531592186,
+        "df": 3,
+        "p_value": 0.07550183449365978,
+        "p_method": "t_distribution",
+        "exact_orderings": null,
+        "p_less_than": null
+      },
+      "r_squared": 0.7042746230928955,
+      "variable_summaries": [
+        {
+          "variable": "mm_at_118_days",
+          "n": 5,
+          "mean": 31.0,
+          "sd": 1.4142135623730951,
+          "median": 30.0,
+          "minimum": 30.0,
+          "maximum": 33.0,
+          "tied_values": 3
+        },
+        {
+          "variable": "mm_at_1582_days",
+          "n": 5,
+          "mean": 175.8,
+          "sd": 33.28212733585399,
+          "median": 177.0,
+          "minimum": 140.0,
+          "maximum": 214.0,
+          "tied_values": 0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_x",
+          "label": "Shapiro–Wilk test of mm_at_118_days",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.7667168474974758,
+          "df": [],
+          "p_value": 0.04219865518986812,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        },
+        {
+          "diagnostic_id": "shapiro_y",
+          "label": "Shapiro–Wilk test of mm_at_1582_days",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9009633915206869,
+          "df": [],
+          "p_value": 0.41523311099552895,
+          "note": "Review information only: normal margins are necessary, not sufficient, for the bivariate normality Pearson's test assumes"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "pearson",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    },
+    "orange spearman: mm_at_118_days, mm_at_1582_days": {
+      "family": "correlation",
+      "method": "spearman",
+      "n_units": 5,
+      "excluded_units": [],
+      "estimate": {
+        "name": "rho",
+        "value": 0.7826237921249264,
+        "conf_level": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "ci_method": null
+      },
+      "test": {
+        "statistic_name": "S",
+        "statistic": 4.347524157501472,
+        "df": null,
+        "p_value": 0.2,
+        "p_method": "exact_permutation",
+        "exact_orderings": 120,
+        "p_less_than": null
+      },
+      "r_squared": null,
+      "variable_summaries": [
+        {
+          "variable": "mm_at_118_days",
+          "n": 5,
+          "mean": 31.0,
+          "sd": 1.4142135623730951,
+          "median": 30.0,
+          "minimum": 30.0,
+          "maximum": 33.0,
+          "tied_values": 3
+        },
+        {
+          "variable": "mm_at_1582_days",
+          "n": 5,
+          "mean": 175.8,
+          "sd": 33.28212733585399,
+          "median": 177.0,
+          "minimum": 140.0,
+          "maximum": 214.0,
+          "tied_values": 0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tied_values",
+          "label": "Tied values (x, y)",
+          "computed": true,
+          "statistic_name": "ties",
+          "statistic": 3.0,
+          "df": [],
+          "p_value": null,
+          "note": "3 of 5 values of mm_at_118_days and 0 of 5 values of mm_at_1582_days share their value with another; tied values get their mean rank"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "cross_check": null,
+        "family": "correlation",
+        "method": "spearman",
+        "spearman_exact_max_n": 9,
+        "test": "stats::cor.test"
+      }
+    }
+  },
+  "draft_text_concrete": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nConcrete compressive strength was regressed on Cement, Blast Furnace Slag, Fly Ash, Water, Superplasticizer, Coarse Aggregate, Fine Aggregate and Age by ordinary least squares with an intercept, all predictors entered together. Coefficients are given with 95% confidence intervals and two-sided t tests on 1021 residual degrees of freedom, not adjusted for the number of coefficients; the overall F test is of all slopes being zero. The tests and intervals assume independent units, a linear relation and normal errors of equal variance. The experimental unit was the mixture row, with one value of each variable per unit (n = 1030). No values were transformed or excluded during the analysis. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nCoefficients for Concrete compressive strength: Cement 0.1198 (95% CI 0.1031 to 0.1365), t(1021) = 14.11, p < 0.001; Blast Furnace Slag 0.1039 (95% CI 0.08398 to 0.1238), t(1021) = 10.25, p < 0.001; Fly Ash 0.08793 (95% CI 0.06324 to 0.1126), t(1021) = 6.988, p < 0.001; Water −0.1499 (95% CI −0.2288 to −0.07108), t(1021) = −3.731, p < 0.001; Superplasticizer 0.2922 (95% CI 0.1089 to 0.4755), t(1021) = 3.128, p = 0.0018; Coarse Aggregate 0.01809 (95% CI −0.0003441 to 0.03652), t(1021) = 1.926, p = 0.054; Fine Aggregate 0.02019 (95% CI −0.0008095 to 0.04119), t(1021) = 1.887, p = 0.059; Age 0.1142 (95% CI 0.1036 to 0.1249), t(1021) = 21.05, p < 0.001; intercept −23.33 (95% CI −75.5 to 28.84), t(1021) = −0.8776, p = 0.38. R² = 0.6155 (adjusted 0.6125), residual standard error 10.4; overall F(8, 1021) = 204.3, p < 0.001. A regression slope describes association in these data; it is not by itself evidence that changing the predictor changes the response. With several predictors each slope is the difference per unit of that predictor with the others held fixed.\n\nTo complete before submission\n- How the units were selected, and the population they represent\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether these variables and this analysis were chosen before the data were seen\n- Whether other variables or analyses were tried and are not reported here\n- Units of measurement for every variable, and where the data are available\n- Whether plots of the residuals support a linear relation and equal variance, and any influential units",
+  "checks": {
+    "concrete: strength on Cement status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) estimate": {
+      "app": 13.442528112399916,
+      "independent": 13.442528112399927,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) SE": {
+      "app": 1.2969481134909908,
+      "independent": 1.2969481134909915,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) t": {
+      "app": 10.364738552428832,
+      "independent": 10.364738552428834,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) p": {
+      "app": 5.204498279349611e-24,
+      "independent": 5.2044982793495626e-24,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) CI lower": {
+      "app": 10.897560141965625,
+      "independent": 10.897560141965634,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) CI upper": {
+      "app": 15.987496082834207,
+      "independent": 15.98749608283422,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement (Intercept) VIF": {
+      "app": null,
+      "independent": null,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement estimate": {
+      "app": 0.07958033584687198,
+      "independent": 0.07958033584687195,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement SE": {
+      "app": 0.004323968927173382,
+      "independent": 0.004323968927173383,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement t": {
+      "app": 18.404465246445323,
+      "independent": 18.404465246445312,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement p": {
+      "app": 1.3241833072268114e-65,
+      "independent": 1.324183307226988e-65,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement CI lower": {
+      "app": 0.07109552268407784,
+      "independent": 0.07109552268407782,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement CI upper": {
+      "app": 0.08806514900966611,
+      "independent": 0.08806514900966608,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement Cement VIF": {
+      "app": null,
+      "independent": null,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement residual df": {
+      "app": 1028,
+      "independent": 1028,
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement R squared": {
+      "app": 0.24783661989797473,
+      "independent": 0.24783661989797434,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement adjusted R squared": {
+      "app": 0.24710494345818668,
+      "independent": 0.24710494345818634,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement residual SE": {
+      "app": 14.495493041158236,
+      "independent": 14.495493041158241,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement F": {
+      "app": 338.72434100761404,
+      "independent": 338.7243410076133,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement F p": {
+      "app": 1.3241833072265837e-65,
+      "independent": 1.324183307226988e-65,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_abs_studentized_residual": {
+      "app": 2.996131440828763,
+      "independent": 2.996131440828762,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_abs_studentized_residual unit": {
+      "app": 2.996131440828762,
+      "independent": 2.996131440828762,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_leverage": {
+      "app": 0.006932099108987987,
+      "independent": 0.006932099108987979,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_leverage unit": {
+      "app": 0.006932099108987955,
+      "independent": 0.006932099108987979,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_cooks_distance": {
+      "app": 0.020731055927312086,
+      "independent": 0.02073105592731217,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement max_cooks_distance unit": {
+      "app": 0.02073105592731217,
+      "independent": 0.02073105592731217,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement residual Shapiro W": {
+      "app": 0.9908085787053417,
+      "independent": 0.9908085787053413,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on Cement residual Shapiro p": {
+      "app": 4.847164552526509e-06,
+      "independent": 4.847164552524605e-06,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "concrete: strength on all eight status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) estimate": {
+      "app": -23.33121358490309,
+      "independent": -23.331213584903615,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) SE": {
+      "app": 26.585503970272534,
+      "independent": 26.585503970272004,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) t": {
+      "app": -0.8775915480478257,
+      "independent": -0.877591548047863,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) p": {
+      "app": 0.38037187238283177,
+      "independent": 0.3803718723828111,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) CI lower": {
+      "app": -75.49968676250258,
+      "independent": -75.49968676250208,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) CI upper": {
+      "app": 28.837259592696398,
+      "independent": 28.837259592694842,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight (Intercept) VIF": {
+      "app": null,
+      "independent": null,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement estimate": {
+      "app": 0.11980433449716316,
+      "independent": 0.11980433449716332,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement SE": {
+      "app": 0.00848901680479311,
+      "independent": 0.008489016804792948,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement t": {
+      "app": 14.112863391849885,
+      "independent": 14.112863391850173,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement p": {
+      "app": 1.8979890044161106e-41,
+      "independent": 1.897989004409644e-41,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement CI lower": {
+      "app": 0.1031464202450866,
+      "independent": 0.10314642024508708,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement CI upper": {
+      "app": 0.1364622487492397,
+      "independent": 0.13646224874923957,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Cement VIF": {
+      "app": 7.488943791050514,
+      "independent": 7.488943791050205,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag estimate": {
+      "app": 0.10386580889910425,
+      "independent": 0.10386580889910445,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag SE": {
+      "app": 0.01013580183554289,
+      "independent": 0.01013580183554263,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag t": {
+      "app": 10.247419058143123,
+      "independent": 10.247419058143405,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag p": {
+      "app": 1.598993037385112e-23,
+      "independent": 1.5989930373808836e-23,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag CI lower": {
+      "app": 0.08397642456460963,
+      "independent": 0.08397642456461034,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag CI upper": {
+      "app": 0.12375519323359888,
+      "independent": 0.12375519323359856,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Blast Furnace Slag VIF": {
+      "app": 7.276963098742604,
+      "independent": 7.2769630987424385,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash estimate": {
+      "app": 0.08793432154201229,
+      "independent": 0.08793432154201249,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash SE": {
+      "app": 0.012583316165116855,
+      "independent": 0.012583316165116645,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash t": {
+      "app": 6.98816753772599,
+      "independent": 6.988167537726121,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash p": {
+      "app": 5.019647542698552e-12,
+      "independent": 5.019647542694069e-12,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash CI lower": {
+      "app": 0.06324220389101019,
+      "independent": 0.0632422038910108,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash CI upper": {
+      "app": 0.11262643919301439,
+      "independent": 0.11262643919301417,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fly Ash VIF": {
+      "app": 6.170634315398886,
+      "independent": 6.170634315398524,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water estimate": {
+      "app": -0.14991841906740405,
+      "independent": -0.1499184190674032,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water SE": {
+      "app": 0.04017703568069507,
+      "independent": 0.040177035680694466,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water t": {
+      "app": -3.7314455018252963,
+      "independent": -3.731445501825331,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water p": {
+      "app": 0.000200879818510545,
+      "independent": 0.00020087981851051753,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water CI lower": {
+      "app": -0.22875742135253968,
+      "independent": -0.22875742135253763,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water CI upper": {
+      "app": -0.07107941678226844,
+      "independent": -0.07107941678226874,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Water VIF": {
+      "app": 7.00395670395535,
+      "independent": 7.003956703955164,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer estimate": {
+      "app": 0.29222459510555804,
+      "independent": 0.2922245951055601,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer SE": {
+      "app": 0.09342408007146237,
+      "independent": 0.09342408007146082,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer t": {
+      "app": 3.127936554280527,
+      "independent": 3.127936554280601,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer p": {
+      "app": 0.0018102408777256728,
+      "independent": 0.0018102408777252207,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer CI lower": {
+      "app": 0.10889944088618406,
+      "independent": 0.10889944088618914,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer CI upper": {
+      "app": 0.475549749324932,
+      "independent": 0.47554974932493105,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Superplasticizer VIF": {
+      "app": 2.9637757487001637,
+      "independent": 2.9637757487002094,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate estimate": {
+      "app": 0.0180862148274432,
+      "independent": 0.018086214827443412,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate SE": {
+      "app": 0.009392236065036499,
+      "independent": 0.00939223606503635,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate t": {
+      "app": 1.9256559036852654,
+      "independent": 1.9256559036853185,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate p": {
+      "app": 0.05442481343761554,
+      "independent": 0.054424813437608945,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate CI lower": {
+      "app": -0.0003440777028178403,
+      "independent": -0.00034407770281733724,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate CI upper": {
+      "app": 0.036516507357704245,
+      "independent": 0.03651650735770416,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Coarse Aggregate VIF": {
+      "app": 5.074616997481186,
+      "independent": 5.074616997481041,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate estimate": {
+      "app": 0.020190351053014425,
+      "independent": 0.020190351053014616,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate SE": {
+      "app": 0.010701684995614476,
+      "independent": 0.010701684995614268,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate t": {
+      "app": 1.8866515937712969,
+      "independent": 1.8866515937713515,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate p": {
+      "app": 0.05949075462416459,
+      "independent": 0.059490754624157226,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate CI lower": {
+      "app": -0.0008094602453948066,
+      "independent": -0.0008094602453942099,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate CI upper": {
+      "app": 0.041190162351423656,
+      "independent": 0.04119016235142344,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Fine Aggregate VIF": {
+      "app": 7.005081407516027,
+      "independent": 7.005081407515824,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age estimate": {
+      "app": 0.11422206828938213,
+      "independent": 0.1142220682893821,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age SE": {
+      "app": 0.0054271479147382715,
+      "independent": 0.005427147914738188,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age t": {
+      "app": 21.046426241524426,
+      "independent": 21.046426241524745,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age p": {
+      "app": 5.782491236613062e-82,
+      "independent": 5.782491236586166e-82,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age CI lower": {
+      "app": 0.10357242927040866,
+      "independent": 0.10357242927040879,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age CI upper": {
+      "app": 0.12487170730835559,
+      "independent": 0.12487170730835541,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight Age VIF": {
+      "app": 1.1183665239005676,
+      "independent": 1.1183665239005396,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight residual df": {
+      "app": 1021,
+      "independent": 1021,
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight R squared": {
+      "app": 0.6155198704142721,
+      "independent": 0.6155198704142721,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight adjusted R squared": {
+      "app": 0.6125072934929343,
+      "independent": 0.6125072934929343,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight residual SE": {
+      "app": 10.399142639503244,
+      "independent": 10.399142639503248,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight F": {
+      "app": 204.31673165077274,
+      "independent": 204.31673165077268,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight F p": {
+      "app": 6.285977820305739e-206,
+      "independent": 6.285977820305721e-206,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_abs_studentized_residual": {
+      "app": 3.3463721283120673,
+      "independent": 3.3463721283120598,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_abs_studentized_residual unit": {
+      "app": 3.3463721283120598,
+      "independent": 3.3463721283120598,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_leverage": {
+      "app": 0.041074582668910606,
+      "independent": 0.04107458266891063,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_leverage unit": {
+      "app": 0.04107458266891063,
+      "independent": 0.04107458266891063,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_cooks_distance": {
+      "app": 0.02699697888134213,
+      "independent": 0.02699697888134067,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight max_cooks_distance unit": {
+      "app": 0.02699697888134067,
+      "independent": 0.02699697888134067,
+      "relative_tolerance": 1e-07,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight residual Shapiro W": {
+      "app": 0.9953233250676132,
+      "independent": 0.9953233250676111,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "concrete: strength on all eight residual Shapiro p": {
+      "app": 0.002992594364856807,
+      "independent": 0.0029925943648466927,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "wine pearson status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson r": {
+      "app": 0.47616632400113784,
+      "independent": 0.476166324001136,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson p": {
+      "app": 2.831476974771162e-91,
+      "independent": 2.8314769747761676e-91,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson CI lower": {
+      "app": 0.4373539956534496,
+      "independent": 0.4373539956534477,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson CI upper": {
+      "app": 0.5132080506201512,
+      "independent": 0.5132080506201495,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of alcohol W": {
+      "app": 0.9288390812321441,
+      "independent": 0.9288390812321564,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of alcohol p": {
+      "app": 6.64405672007326e-27,
+      "independent": 6.644056720104599e-27,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of density W": {
+      "app": 0.990865516881229,
+      "independent": 0.9908655168812275,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of density p": {
+      "app": 1.9360528288592108e-08,
+      "independent": 1.9360528288546027e-08,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "wine spearman status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine spearman rho": {
+      "app": 0.47853168747024344,
+      "independent": 0.47853168747024344,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine spearman p": {
+      "app": 2.7268377398474533e-92,
+      "independent": 2.726837739847405e-92,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of quality W": {
+      "app": 0.8575895019131072,
+      "independent": 0.8575895019131133,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "wine pearson Shapiro–Wilk test of quality p": {
+      "app": 9.515085383644544e-36,
+      "independent": 9.515085383657865e-36,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "sleep pearson status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson r": {
+      "app": 0.7951702058335778,
+      "independent": 0.7951702058335779,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson p": {
+      "app": 0.005964995796918457,
+      "independent": 0.005964995796918453,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson CI lower": {
+      "app": 0.33152547416433736,
+      "independent": 0.33152547416433736,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson CI upper": {
+      "app": 0.9494465336113634,
+      "independent": 0.9494465336113636,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson Shapiro–Wilk test of drug_1 W": {
+      "app": 0.9258060289366405,
+      "independent": 0.9258060289366404,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson Shapiro–Wilk test of drug_1 p": {
+      "app": 0.40792879642998914,
+      "independent": 0.40792879642998686,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "sleep pearson Shapiro–Wilk test of drug_2 W": {
+      "app": 0.9192977012814971,
+      "independent": 0.9192977012814967,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep pearson Shapiro–Wilk test of drug_2 p": {
+      "app": 0.35113468540764975,
+      "independent": 0.35113468540764603,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "sleep spearman status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep spearman rho": {
+      "app": 0.7818181818181817,
+      "independent": 0.7818181818181817,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "sleep spearman p": {
+      "app": 0.01165126752984741,
+      "independent": 0.010530753968253969,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0012,
+      "agrees": true
+    },
+    "orange pearson status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson r": {
+      "app": 0.83921071435778,
+      "independent": 0.8392107143577797,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson p": {
+      "app": 0.07550183449365978,
+      "independent": 0.07550183449366007,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson CI lower": {
+      "app": -0.16585880167169495,
+      "independent": -0.16585880167169667,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson CI upper": {
+      "app": 0.9891230657267293,
+      "independent": 0.9891230657267293,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson Shapiro–Wilk test of mm_at_118_days W": {
+      "app": 0.7667168474974758,
+      "independent": 0.7667168474974756,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson Shapiro–Wilk test of mm_at_118_days p": {
+      "app": 0.04219865518986812,
+      "independent": 0.04219865518986786,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "orange pearson Shapiro–Wilk test of mm_at_1582_days W": {
+      "app": 0.9009633915206869,
+      "independent": 0.9009633915206866,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange pearson Shapiro–Wilk test of mm_at_1582_days p": {
+      "app": 0.41523311099552895,
+      "independent": 0.41523311099552723,
+      "relative_tolerance": 0.0001,
+      "absolute_tolerance": 1e-15,
+      "agrees": true
+    },
+    "orange spearman status": {
+      "app": "completed",
+      "independent": "completed",
+      "relative_tolerance": 0.0,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange spearman rho": {
+      "app": 0.7826237921249264,
+      "independent": 0.7826237921249264,
+      "relative_tolerance": 1e-08,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    },
+    "orange spearman p": {
+      "app": 0.2,
+      "independent": 0.2,
+      "relative_tolerance": 1e-06,
+      "absolute_tolerance": 0.0,
+      "agrees": true
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,39 @@
+{
+  "fixture_id": "reference-groups-v1",
+  "purpose": "Deterministic software integration and numerical regression test only; not empirical research data.",
+  "source": "docs/product/PRD_v1.1_Prototype_Implementation_Specification.md, section 12.2",
+  "analysis": {
+    "method": "one-way ANOVA",
+    "engine": "R stats::aov",
+    "posthoc": "R stats::TukeyHSD",
+    "confidence_level": 0.95
+  },
+  "dataset": {
+    "row_count": 18,
+    "independent_unit_count": 18,
+    "group_count": 3,
+    "columns": ["unit_id", "group", "response"]
+  },
+  "group_summaries": [
+    {"group": "Control", "n": 6, "mean": 10.0, "sample_sd": 1.4142135623730951},
+    {"group": "Treatment_A", "n": 6, "mean": 15.0, "sample_sd": 1.4142135623730951},
+    {"group": "Treatment_B", "n": 6, "mean": 19.0, "sample_sd": 1.4142135623730951}
+  ],
+  "anova": {
+    "df_between": 2,
+    "df_within": 15,
+    "f_statistic": 61.0,
+    "p_value": 6.2413737382227e-08,
+    "within_group_mean_square": 2.0
+  },
+  "tukey_hsd": [
+    {"group_a": "Control", "group_b": "Treatment_A", "mean_difference": 5.0, "adjusted_p_value": 0.00005472174281},
+    {"group_a": "Control", "group_b": "Treatment_B", "mean_difference": 9.0, "adjusted_p_value": 0.00000003926658232},
+    {"group_a": "Treatment_A", "group_b": "Treatment_B", "mean_difference": 4.0, "adjusted_p_value": 0.0005321828248}
+  ],
+  "tolerances": {
+    "note": "Set explicit absolute and relative tolerances in tests; do not compare formatted strings. Confirm contrast direction/order and method defaults before comparison.",
+    "p_value_absolute": 1e-12,
+    "estimate_absolute": 1e-10
+  }
+}

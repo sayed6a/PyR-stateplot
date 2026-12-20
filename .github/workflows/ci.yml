@@ -1,0 +1,65 @@
+# Tests on macOS and Windows (ADR-001 condition 1), on every push to GitHub.
+# Actions are pinned to commit SHAs (tags noted) so that a moved tag cannot change the build.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.16"
+          python-version: "3.13.15"
+
+      - name: Install the locked Python environment
+        run: uv sync --locked
+
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          r-version: "4.5.2"
+
+      - name: Install the locked R packages (r-runtime/renv.lock)
+        shell: Rscript {0}
+        run: |
+          install.packages("renv", repos = "https://cloud.r-project.org")
+          renv::restore(lockfile = "r-runtime/renv.lock", library = .libPaths()[1], prompt = FALSE)
+          cat("jsonlite", as.character(packageVersion("jsonlite")), "\n")
+
+      - name: Environment
+        run: uv run pyr-stateplot --check-environment
+
+      - name: Tests
+        run: >-
+          uv run python -W error::ResourceWarning -m pytest -p no:cacheprovider
+          -W error::pytest.PytestUnraisableExceptionWarning --cov
+
+      - name: Lint and format
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv lock --check

@@ -1,0 +1,182 @@
+# PyR stateplot User Guide
+
+For researchers who want to go from a data file to a checked analysis, a figure and a report without writing code.
+
+Names in **bold** are what you see in the window. Keys are given for Windows; on a Mac, use Command instead of Ctrl.
+
+## Before you start
+
+You need **R**, version 4.5 or later, from https://cran.r-project.org. PyR stateplot runs every statistical test in R, as a separate program. Open R once and install the two packages it needs:
+
+`install.packages(c("jsonlite", "mvtnorm"))`
+
+The second one is used only for Dunnett's comparisons.
+
+The line at the bottom of the window says whether R was found. If it was not, open **File › Settings** (on a Mac, the menu with the program's name), click **Browse** and choose `Rscript`, then click **Check**.
+
+You can import data, describe designs and draw some graphs without R. Analyses need it.
+
+## The window
+
+- **Left:** the sections of your project: **Datasets**, **Experiments**, **Analyses**, **Graphs**, **Figures** and **Reports**.
+- **Middle:** the list for that section, and below it the item you selected.
+- **Right:** the **Inspector**, which shows where the selected item came from.
+
+The toolbar follows the order of the work, from left to right. Everything in it is also in the menus.
+
+## A first analysis, step by step
+
+1. **File › New Project**. Choose a name and a folder. A project is an ordinary folder that holds your data, results and figures.
+2. **Data › Import Data**. Choose a CSV or other text file, or an Excel workbook (.xlsx). Check the type of each column and say what each column is for, then click **Import**. Your original file is copied into the project and never changed.
+3. **Experiment › New Design from Dataset**. Choose the column that identifies each experimental unit, the group column and the outcome column. Confirm how the units were assigned and measured.
+4. **Analysis › Choose a Method**. Answer three questions. The program names a suitable method, its reasons and its limits. **Open this method** takes you to it.
+5. Click **Run in R**. The result appears with effect sizes, intervals, checks for you to review, and a draft text for your manuscript.
+6. **Graph › New from Selected Analysis**. Choose a type. The p-values on the graph are those of the stored result.
+7. **Figure › New Two-panel Figure**. Arrange saved graphs on a page with its real size.
+8. **Report › New from Selected Analysis**, then **Report › Export PDF**.
+
+## Your data
+
+### One row for each measurement
+
+The simplest table has one row for each experimental unit, a column that identifies the unit, a column for the group, and a column for the measured value:
+
+| unit_id | group | response |
+|---|---|---|
+| U01 | Control | 10 |
+| U02 | Control | 11 |
+| U07 | Treatment_A | 15 |
+
+If your groups stand side by side in columns, import the file as it is and use **Data › Reshape** with **Wide to long: several columns become rows**.
+
+### Importing
+
+- Nothing is guessed silently. You confirm the type of every column, the decimal separator, and the order of day and month in dates.
+- Write the codes that mean "no value", such as `NA`, in **Missing-value tokens**.
+- A value that does not fit its column stops the import. The message shows the first such values with their row numbers.
+- Untick a column to leave it out. The preserved original still holds it.
+
+### Changing data
+
+Data are never overwritten. You can type into the latest version, paste from a spreadsheet, or use the **Data** menu. Each change makes a new version when you save it, and the earlier versions stay.
+
+- **Edit Column Details**: names, roles, units, levels and detection limits.
+- **Change Column Type**, **Calculate New Column**, **Filter Rows**, **Reshape**.
+- **Check Data Quality** lists missing values, repeated identifiers, categories spelt in two ways and similar findings. It changes nothing.
+- **Reproduce This Version** repeats the recorded steps and compares the result.
+
+Removing rows needs a reason, which is kept with the new version.
+
+## Describing the experiment
+
+A design tells the program what counts as one independent unit. This decides which tests are valid, so it comes before any analysis.
+
+| Choose | When |
+|---|---|
+| **Independent groups** | Each unit belongs to one group and was measured once |
+| **Paired: each unit measured under both conditions** | For example before and after |
+| **Paired: matched units, one per condition** | Two different units were matched beforehand |
+| **Two crossed factors** | Two factors, with units in each combination |
+| **Measured variables (for correlation and regression)** | Each unit has two or more measured values and no groups |
+
+**An experimental unit is what was assigned to a condition on its own.** Three readings of one sample are one unit, not three. If ten animals shared two cages, and the cages received the treatment, there are two units. The program counts units and never rows, and stops when a unit appears twice.
+
+Designs with repeated measurements at more than two times, nested samples or blocks are not supported yet. Calculating one value for each unit first, for example its mean, is often a valid way out. Ask a statistician if you are unsure.
+
+## Analyses
+
+| Question | Command | What it offers |
+|---|---|---|
+| What do the data look like? | **Describe the Data** | n, mean, SD, median, quartiles and an interval of the mean. No test |
+| Do two groups or conditions differ? | **Compare Two Groups** | Welch's or Student's t-test, Mann–Whitney; paired t-test or Wilcoxon for pairs |
+| Do three or more groups differ? | **Run One-way ANOVA** | Welch with Games–Howell, or classical with Tukey HSD or Dunnett |
+| The same, by ranks | **Run Kruskal–Wallis Test** | Dunn's comparisons with Holm's adjustment |
+| Do two factors act, alone or together? | **Run Two-way ANOVA** | Both effects and their interaction, Type II or III |
+| Do two variables go together? | **Run Correlation** | Pearson or Spearman |
+| How does a response change with other variables? | **Run Linear Regression** | One or more numeric predictors |
+
+Please keep in mind:
+
+- **Decide the method before you look at the results.** **Choose a Method** uses only your design and your answers. It never looks at the measured values.
+- Missing values stop a test. **Describe the Data** counts them instead. Where a test may leave units out, you choose this before the run, and the units are listed with the result.
+- The checks below a result, such as Shapiro–Wilk, are for you to review. They never change the method.
+- **A completed run is not a reviewed result.** Each result stays marked as not reviewed.
+- **Run Again** makes a new revision. Earlier revisions stay.
+
+## Graphs
+
+A graph of an analysis is linked to one stored result. It never calculates a test itself. If the analysis has been run again, the graph says so and offers the newer revision.
+
+- From an analysis: **Individual values**, **Box plot**, **Means with error bars**, **Bar graph of means**, **Paired values** or **Scatter plot**. Only the types that suit the analysis are offered.
+- From a dataset, with **Graph › New from Dataset**: also **Line graph**, **Histogram** and **Heatmap**, without statistics.
+
+Some graphs are refused on purpose: bars that do not start at zero, means after a Kruskal–Wallis test, and lines that would join several values at one position. The message says what to use instead. Means after a Mann–Whitney test are drawn with a note that the test compared ranks.
+
+The draft legend states what the points, lines and bars mean, and how many units there are. A graph of a dataset counts rows instead, which are not necessarily independent units.
+
+**Graph › Export Graph** writes PDF, SVG, PNG or TIFF. A description file beside each export says which data and which result it shows.
+
+## Figures
+
+A figure is a page measured in millimetres. Add graphs, images, text, panel labels and shapes. Drag them, or type their position and size.
+
+- Hold Shift to select several objects. Then **Align**, **Distribute** or **Group** them.
+- Text keeps the size that you set, so set the page to the width your journal asks for.
+- A line on an image is not a calibrated scale bar. Use one from your microscope's software.
+
+## Reports
+
+A report is a list of blocks: your own text, and methods, results, tables, graphs and figures linked to stored results. No number is copied, so none can go out of date unnoticed.
+
+- Methods and results start as drafts, and the PDF says so. Type in one to make it your own text.
+- **Only you can add** lists what the program cannot know, such as ethics approval or how the sample size was chosen.
+- Warnings must be accepted before the export. They are listed in the file written beside the PDF and, if the report has a **Reproducibility** block, printed there.
+
+Reports are exported as PDF only.
+
+## Sharing and keeping a project
+
+- **File › Export Archive** writes the whole project into one checked ZIP file. It contains your original data and is **not encrypted**, so share it only with people who may see the data.
+- **File › Import Archive** checks an archive completely before opening it, and never overwrites a project.
+- **File › Check Project** finds missing or changed files and can repair an interrupted save.
+- Keep projects on a local disk and not in a folder that a cloud service synchronises while you work.
+- A project can be open in only one window at a time.
+
+Earlier versions of the program cannot open a project that a newer version has upgraded. A backup is made first.
+
+## Using the keyboard
+
+| Keys | Use |
+|---|---|
+| Tab, Shift+Tab | Next or previous control; a blue ring shows which one |
+| Arrow keys | Move inside a table, a list or a bar between panes |
+| Space, Return or F2 | Use the box or button in a table cell |
+| Ctrl+1 to Ctrl+6 | Go to a section |
+| F6, Shift+F6 | Next or previous pane |
+| Ctrl+S | Save the graph, figure or report in front |
+| Ctrl+Z | Undo in the data table, figure or report in front |
+| Ctrl+Down, Ctrl+Up | Next or previous object of a figure; with Shift, add it to the selection |
+
+## When something does not work
+
+| What you see | What to do |
+|---|---|
+| R was not found | Open **File › Settings** and choose `Rscript` |
+| A package is missing in R | Run the `install.packages` line from the start of this guide in R |
+| A group needs at least two units | The group has too few independent units for a test. This cannot be repaired by counting repeated readings |
+| The project is open elsewhere | Close the other window. After a crash, the project is free again |
+| The program says that a file was changed or is missing | **File › Check Project**, then **Find Files in Folder** |
+| A project cannot be opened | Import your latest archive as a new project |
+
+The program keeps a log without data values or names. On a Mac it is in your Library folder, under `Application Support/PyR stateplot/logs`; on Windows under `AppData\Roaming\PyR stateplot\logs`.
+
+## What to report in a publication
+
+Name the version of PyR stateplot and of R, the method, what one experimental unit was, and how many there were in each group. The report's **Reproducibility** block lists versions, revisions and checksums. How to cite the program is in its file `CITATION.cff`.
+
+## Limits you should know
+
+- The methods were compared with independent implementations, published examples and certified values where these were available. **They have not yet had an independent scientific review.**
+- The program cannot know whether your design was sound, whether units were really independent, or whether a difference matters in your field.
+- It does not yet offer mixed models, repeated measures beyond pairs, survival analysis, tests for counts or categories, or sample-size planning.
+- It connects to no network and sends nothing. Web addresses in this guide open in your browser only if you click them.

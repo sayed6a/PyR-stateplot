@@ -1,0 +1,2080 @@
+{
+ "prepared_on": "2026-11-13",
+ "purpose": "Link index for Claude-assisted research; no article full text is copied into this repository.",
+ "access_policy": "Entries in 'references' are open-access papers. On 2026-11-13 their metadata and licences were checked against Crossref and Europe PMC and the legal full texts were retrieved. Each entry states whether the full text has been reviewed; rely only on entries whose review_status says so.",
+ "excluded_sources": {
+  "papers": "Do not use the entries in PAPERS_FOR_USER_ACCESS_CHECK.md as source evidence until the user supplies a copy or access is independently verified.",
+  "external_datasets": "No external empirical data are bundled because dataset-specific license and reuse terms have not been verified."
+ },
+ "references": [
+  {
+   "id": "lazic-2010",
+   "citation": "Lazic SE (2010), The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?",
+   "doi": "10.1186/1471-2202-11-5",
+   "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817684/",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC2817684)",
+   "full_text_reviewed": "partial",
+   "reuse_license_verified": true,
+   "journal": "BMC Neuroscience 11:5",
+   "pmid": "20074371",
+   "pmcid": "PMC2817684",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 2.0 (stated in the article)",
+   "review_status": "reviewed from the abstract through Table 2 (degrees of freedom for common tests); the closing section after Table 2 and Additional File 1 were not read",
+   "evidence_type": "peer-reviewed research article (methodological review with a one-issue case study)",
+   "relevance": [
+    "P3 experimental design",
+    "P4 result validation and reporting",
+    "P5 error bars",
+    "MVP mixed models"
+   ],
+   "summary": "Defines pseudoreplication as treating non-independent observations as independent, and separates experimental unit (smallest entity that can be randomly assigned to a treatment), sample size n (number of experimental units), observations (data points), biological replicates (independent) and technical replicates (not independent). Describes four sources: repeated measures, hierarchical or nested sampling, correlation in space, correlation in time. In one issue of Nature Neuroscience, 17 of 19 papers used inferential statistics, only 3 gave enough information to assess, 2 of those appeared pseudoreplicated and 5 more were suspected. Remedies: average per unit, summary-measure analysis, or mixed models (preferred). Asks that reports give n and the number of observations separately, the test statistic, degrees of freedom and exact p-value, and that error bars use the number of independent units.",
+   "implication_for_product": "Direct basis for the design model: the dataset must carry an experimental-unit identifier separate from the row, n must be computed from units, and the stored ANOVA result must include both degrees of freedom so that df = G-1 and n-G can be checked against the declared units. Error bars on graphs must use the same n as the analysis."
+  },
+  {
+   "id": "lord-2020-superplots",
+   "citation": "Lord SJ et al. (2020), SuperPlots: Communicating reproducibility and variability in cell biology.",
+   "doi": "10.1083/jcb.202001064",
+   "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7265319/",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC7265319)",
+   "full_text_reviewed": true,
+   "reuse_license_verified": true,
+   "journal": "Journal of Cell Biology 219(6):e202001064",
+   "pmid": "32346721",
+   "pmcid": "PMC7265319",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY-NC-SA 4.0 (stated in the article; non-commercial and share-alike, so do not reuse its text, figures or tutorial code in the product)",
+   "review_status": "full text reviewed, including figure captions; Table S1 and Data S1 not opened",
+   "evidence_type": "peer-reviewed viewpoint/tutorial (illustrated with simulated data, not an empirical study)",
+   "relevance": [
+    "P3 experimental design",
+    "P5 graph types and annotations",
+    "MVP SuperPlot graph type"
+   ],
+   "summary": "Argues that p-values and standard errors should be computed from biological replicates (independent experiments), not from individual cells, and proposes SuperPlots: all cell-level points shown, colour-coded by replicate, with per-replicate means overlaid and statistics computed on those means. Simulated examples show that identical cell-level data give the same misleading result when cells are used as n, whatever the run-to-run pattern. Pooling to replicate means allows ordinary t-tests or ANOVA but may lose power; paired tests use the linkage between runs. The caption should state the number of independent experiments and how statistics were calculated.",
+   "implication_for_product": "Supports a graph type that draws observation-level points and replicate-level summaries together while the annotation refers to the stored replicate-level analysis. The P5 graph for the reference fixture has one row per unit, so this applies from the MVP onward."
+  },
+  {
+   "id": "weissgerber-2015",
+   "citation": "Weissgerber TL et al. (2015), Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm.",
+   "doi": "10.1371/journal.pbio.1002128",
+   "full_text_url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002128",
+   "access": "legal open full text retrieved 2026-11-14 from Europe PMC (PMC4406565)",
+   "full_text_reviewed": true,
+   "reuse_license_verified": true,
+   "journal": "PLOS Biology 13(4):e1002128",
+   "pmid": "25901488",
+   "pmcid": "PMC4406565",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+   "review_status": "main text and figure legends reviewed; the supplementary methods and results (S1 Text) and the Excel/Prism templates were not reviewed",
+   "reviewed_on": "2026-11-14",
+   "evidence_type": "peer-reviewed research article (systematic review of 703 physiology articles, with illustrative figures)",
+   "relevance": [
+    "P5 default graph types",
+    "MVP graph library, paired-data plots and summary choices"
+   ],
+   "summary": "Systematic review of all original research articles in the top quarter of physiology journals over three months of 2014 (n = 703). 85.6% used at least one bar graph, mostly mean plus or minus SE; only 13.4% used a univariate scatterplot, 5.3% a box plot and 8.0% a histogram. Typical group sizes were tiny (median smallest group 4, interquartile range 3-6). Many different distributions give the same bar graph; mean plus or minus SE hides outliers, skew, bimodality and unequal group sizes, and visually exaggerates differences compared with SD; bar graphs of paired data wrongly suggest independent groups and hide whether changes are consistent across individuals. Recommends showing the full data for small samples (univariate scatterplots, with lines linking paired measurements and a plot of the paired differences), reporting medians when nonparametric tests are used, and the median difference for paired nonparametric analyses.",
+   "implication_for_product": "Supports making individual data points the default for continuous outcomes with small groups, offering bar-plus-SE only as an explicit choice, drawing paired or repeated designs with linked points and an optional difference panel, and matching the summary statistic shown to the analysis (median with rank tests). The graph defaults can be driven by the stored design (independent versus paired) and group sizes. Physiology-based evidence; the authors argue it likely generalises but did not test other fields."
+  },
+  {
+   "id": "rougier-2014",
+   "citation": "Rougier NP, Droettboom M, Bourne PE (2014), Ten Simple Rules for Better Figures.",
+   "doi": "10.1371/journal.pcbi.1003833",
+   "full_text_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC4161295)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "PLOS Computational Biology 10(9):e1003833",
+   "pmid": "25210732",
+   "pmcid": "PMC4161295",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC0 1.0 (Crossref and Europe PMC)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "wickham-2014-tidy-data",
+   "citation": "Wickham H (2014), Tidy Data.",
+   "doi": "10.18637/jss.v059.i10",
+   "full_text_url": "https://www.jstatsoft.org/article/view/v059i10",
+   "access": "legal open full text retrieved 2026-11-13 from the journal site",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Journal of Statistical Software 59(10)",
+   "pmid": null,
+   "pmcid": null,
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref",
+   "license_status": "CC BY 3.0 link shown on the journal article page; not indexed in Europe PMC",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "sandve-2013",
+   "citation": "Sandve GK et al. (2013), Ten Simple Rules for Reproducible Computational Research.",
+   "doi": "10.1371/journal.pcbi.1003285",
+   "full_text_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC3812051)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "PLOS Computational Biology 9(10):e1003285",
+   "pmid": "24204232",
+   "pmcid": "PMC3812051",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY (Crossref lists CC BY 4.0)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "wilson-2017",
+   "citation": "Wilson G et al. (2017), Good enough practices in scientific computing.",
+   "doi": "10.1371/journal.pcbi.1005510",
+   "full_text_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC5480810)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "PLOS Computational Biology 13(6):e1005510",
+   "pmid": "28640806",
+   "pmcid": "PMC5480810",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "wilkinson-2016-fair",
+   "citation": "Wilkinson MD et al. (2016), The FAIR Guiding Principles for scientific data management and stewardship.",
+   "doi": "10.1038/sdata.2016.18",
+   "full_text_url": "https://www.nature.com/articles/sdata201618",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC4792175)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Scientific Data 3:160018",
+   "pmid": "26978244",
+   "pmcid": "PMC4792175",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "halchenko-2021-datalad",
+   "citation": "Halchenko Y et al. (2021), DataLad: distributed system for joint management of code, data, and their relationship.",
+   "doi": "10.21105/joss.03262",
+   "full_text_url": "https://joss.theoj.org/papers/10.21105/joss.03262",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC11514317)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Journal of Open Source Software 6(63):3262",
+   "pmid": "39469147",
+   "pmcid": "PMC11514317",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "virtanen-2020-scipy",
+   "citation": "Virtanen P et al. (2020), SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python.",
+   "doi": "10.1038/s41592-019-0686-2",
+   "full_text_url": "https://www.nature.com/articles/s41592-019-0686-2",
+   "access": "legal open full text retrieved 2026-11-13 from Europe PMC (PMC7056644)",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Nature Methods 17(3):261-272",
+   "pmid": "32015543",
+   "pmcid": "PMC7056644",
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref and Europe PMC",
+   "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "waskom-2021-seaborn",
+   "citation": "Waskom ML (2021), seaborn: statistical data visualization.",
+   "doi": "10.21105/joss.03021",
+   "full_text_url": "https://joss.theoj.org/papers/10.21105/joss.03021",
+   "access": "legal open full text retrieved 2026-11-13 from the journal site",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Journal of Open Source Software 6(60):3021",
+   "pmid": null,
+   "pmcid": null,
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref",
+   "license_status": "CC BY 4.0 (Crossref); not indexed in Europe PMC",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "love-2019-jasp",
+   "citation": "Love J et al. (2019), JASP: Graphical Statistical Software for Common Statistical Designs.",
+   "doi": "10.18637/jss.v088.i02",
+   "full_text_url": "https://www.jstatsoft.org/article/view/v088i02",
+   "access": "legal open full text retrieved 2026-11-13 from the journal site",
+   "full_text_reviewed": false,
+   "reuse_license_verified": true,
+   "journal": "Journal of Statistical Software 88(2)",
+   "pmid": null,
+   "pmcid": null,
+   "metadata_verified": "2026-11-13: title, authors, year and journal matched against Crossref",
+   "license_status": "CC BY 3.0 link shown on the journal article page; not indexed in Europe PMC",
+   "review_status": "full text retrieved, not yet reviewed"
+  },
+  {
+   "id": "delacre-2017-welch-default",
+   "citation": "Delacre M, Lakens D, Leys C (2017), Why Psychologists Should by Default Use Welch's t-test Instead of Student's t-test. International Review of Social Psychology 30(1):92-101.",
+   "doi": "10.5334/irsp.82",
+   "full_text_url": "https://rips-irsp.com/articles/10.5334/irsp.82",
+   "journal": "International Review of Social Psychology 30(1):92-101",
+   "pmid": null,
+   "pmcid": null,
+   "access": "legal open full text retrieved 2026-11-14 from the journal site (publisher PDF sha256 07c8f98977a035cf07e9a330ad35f20bb8dcac2bcb1dbb99a1b46878d057a092)",
+   "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+   "reuse_license_verified": true,
+   "license_status": "CC BY 4.0 (stated in the article)",
+   "full_text_reviewed": true,
+   "evidence_type": "peer-reviewed research article (simulation study plus a small literature survey)",
+   "review_status": "main text reviewed (PDF pages 1-8, through the Conclusion); endnotes, references, the additional file with the full simulation tables, and Figures 1-3 were not reviewed. The journal has published a correction (doi:10.5334/irsp.661) which has NOT been read; check it before relying on specific numbers.",
+   "relevance": [
+    "P4 diagnostics",
+    "MVP default two-group test and method recommendation"
+   ],
+   "summary": "Argues that Welch's t-test should be the default for two independent groups. Equal variances are often implausible, both for pre-existing groups and after a treatment. Choosing the test from a Levene pre-test is unreliable because Levene's test has low power at realistic sample sizes (about 50 per group needed for 80% power at a standard-deviation ratio of 2, about 120 at a ratio of 1.5) and makes error rates depend on the pre-test. In simulations with groups of 40 and 60 and a standard-deviation ratio of 2, Student's t rejected a true null 2.8% of the time when the larger group had the larger variance and 8.3% in the reverse case; Welch stayed at 5%. Welch lost at most about 5 percentage points of power in the cases examined. Rank tests assume equal distributions, and Yuen's trimmed test showed inflated type I error for some shapes. A survey of one journal year found homogeneity of variance discussed in 2 of 97 studies using a t-test.",
+   "implication_for_product": "Independent support for Rasch et al. 2011: make Welch the default two-group test, state which test was used in the result, and present variance and normality checks as information rather than as an automatic switch. Also notes that software defaults differ in how Levene's test is centred (median versus mean), so the stored diagnostic must record the variant. Psychology-focused and two-group only."
+  },
+  {
+   "id": "cumming-fidler-vaux-2007-error-bars",
+   "citation": "Cumming G, Fidler F, Vaux DL (2007), Error bars in experimental biology. Journal of Cell Biology 177(1):7-11.",
+   "doi": "10.1083/jcb.200611141",
+   "journal": "Journal of Cell Biology 177(1):7-11",
+   "pmcid": "PMC2064100",
+   "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2064100/",
+   "access": "legal open full text retrieved 2026-11-14 from Europe PMC (PMC2064100)",
+   "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+   "reuse_license_verified": true,
+   "license_status": "CC BY-NC-SA 4.0 after six months, as stated in the article: ideas only; do not reuse its text, rules wording or figures in the product.",
+   "full_text_reviewed": true,
+   "reviewed_on": "2026-11-14",
+   "evidence_type": "peer-reviewed tutorial/commentary (illustrative, not an empirical study)",
+   "review_status": "full text reviewed, including Table I and figure legends",
+   "relevance": [
+    "P5 error bars and figure captions",
+    "P3/P4 definition of n",
+    "MVP graph annotations"
+   ],
+   "summary": "Distinguishes descriptive error bars (range, SD) from inferential ones (SE, confidence interval) and gives eight rules: state in the legend what the bars are; state n, meaning independent samples or experiments, not technical replicates; show error bars and statistics only for independently repeated experiments, never for replicates, and not for a single 'representative' experiment; for comparisons inferential bars are usually appropriate, but with very small n (about 3) plot the individual points instead; a 95% CI is about 2 SE only when n is 10 or more and about 4 SE when n = 3; rough overlap rules relate bar gaps to p-values for independent means; and error bars on group means cannot be used to judge within-group changes in repeated measurements, which need paired differences.",
+   "implication_for_product": "Concrete rules the graph layer can enforce from stored metadata: an error-bar type field that is always printed in the caption; n in the caption computed from experimental units; no error bars when n = 1 or the points are technical replicates; individual points shown when n is very small; and for repeated or paired designs, no implication that between-time error bars test within-subject change. Its wording on 'significant' predates the 2016/2019 ASA papers; follow those for result wording."
+  },
+  {
+   "id": "percie-du-sert-2020-arrive2",
+   "citation": "Percie du Sert N et al. (2020), The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research. PLOS Biology 18(7):e3000410.",
+   "doi": "10.1371/journal.pbio.3000410",
+   "journal": "PLOS Biology 18(7):e3000410",
+   "pmcid": "PMC7360023",
+   "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7360023/",
+   "access": "legal open full text retrieved 2026-11-14 from Europe PMC (PMC7360023)",
+   "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+   "reuse_license_verified": true,
+   "license_status": "CC0 1.0 public domain dedication (stated in the article): may be reused, including the checklist wording, with citation as good practice.",
+   "full_text_reviewed": true,
+   "reviewed_on": "2026-11-14",
+   "evidence_type": "reporting guideline (expert consensus via a Delphi exercise with panellists from 19 countries, plus road testing)",
+   "review_status": "full text reviewed, including both item tables; the separate Explanation and Elaboration document and the supplements (Delphi data, road testing) were not reviewed",
+   "relevance": [
+    "P3 experimental design metadata",
+    "P4 result schema",
+    "MVP reports (animal studies)"
+   ],
+   "summary": "Update of the 2010 ARRIVE checklist for in vivo research, split into an 'Essential 10' minimum and a 'Recommended Set' of 11. Cites evidence that after 10 years and over a thousand journal endorsements, randomisation was reported in only 30-40% of papers, blinding in about 20% and sample-size justification in under 10%, and that merely asking for a completed checklist at submission did not improve reporting in a randomised trial at one journal. Essential items relevant to analysis software: the experimental unit (animal, litter or cage) for each experiment; the exact number of experimental units per group and in total, and how sample size was decided; inclusion and exclusion criteria for units and data points, whether set in advance, every exclusion with reason, and the exact n in each group for each analysis; randomisation method and control of confounders such as order and cage location; blinding at each stage; outcome measures with the primary outcome identified; statistical methods with software, and how assumptions were checked and what was done if they failed; and for each experiment descriptive statistics with variability and, where applicable, an effect size with a confidence interval. New in 2.0: a priori exclusion criteria, protocol registration and data access.",
+   "implication_for_product": "The Essential 10 items 1-3, 7 and 10 map almost one-to-one onto data the design and analysis model should capture: experimental-unit type per experiment, units per group, sample-size rationale, exclusions with reasons and whether pre-specified, per-analysis n, assumption checks and the response to them, descriptive statistics and effect sizes with intervals. Because the text is CC0, a generated reporting checklist can quote the item wording. Written for animal research; the design-related items generalise, the animal-specific ones do not."
+  },
+  {
+   "id": "makin-2019-ten-mistakes",
+   "citation": "Makin TR, Orban de Xivry J-J (2019), Ten common statistical mistakes to watch out for when writing or reviewing a manuscript. eLife 8:e48175.",
+   "doi": "10.7554/eLife.48175",
+   "journal": "eLife 8:e48175",
+   "pmcid": "PMC6785265",
+   "full_text_url": "https://elifesciences.org/articles/48175",
+   "access": "legal open full text retrieved 2026-11-14 from Europe PMC (PMC6785265)",
+   "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+   "reuse_license_verified": true,
+   "license_status": "CC BY 4.0 (stated in the article)",
+   "full_text_reviewed": true,
+   "reviewed_on": "2026-11-14",
+   "evidence_type": "peer-reviewed feature article (expert guidance with simulated illustrations; neuroscience and psychology origin)",
+   "review_status": "all ten mistakes reviewed; the final remarks only skimmed; the linked simulation code and figures not inspected",
+   "relevance": [
+    "P3 design validation",
+    "MVP design-aware warnings and method recommendation",
+    "MVP result wording"
+   ],
+   "summary": "Lists ten common statistical mistakes with how to detect and fix each: no adequate control group or condition for change over time; concluding that two effects differ because one is significant and the other is not, instead of testing the difference directly; inflating the unit of analysis by treating repeated observations within subjects as independent (with a worked example where pooling pre and post values raises df from 8 to 18); spurious correlations from single outliers or pooled subgroups; small samples, which inflate observed effect sizes and make normality untestable; circular analysis (selecting or binning data by a criterion related to the outcome, then testing on the same data); analysis flexibility or p-hacking; not correcting for multiple comparisons in exploratory analyses; reading a non-significant result as evidence of no effect; and causal language for correlational evidence. Remedies include mixed-effects models for repeated observations, robust correlation methods, pre-specified analyses, separating planned from exploratory analyses, and reporting effect sizes with p-values.",
+   "implication_for_product": "Several items can become checks driven by the stored design and analysis history: warn when an analysis uses more observations than experimental units; warn when a correlation pools declared groups or has an influential point, and always pair correlations with a scatterplot; prompt for a direct between-group test when a user compares two within-group results; flag subgroups or exclusions defined after looking at the outcome; record the number of tests run in a project and the multiplicity adjustment used; and avoid generated text that turns p > 0.05 into 'no effect' or correlation into causation. The paper itself is guidance, not evidence that such software checks improve outcomes."
+  }
+ ],
+ "user_supplied_full_text": {
+  "reviewed_on": "2026-11-13",
+  "note": "PDFs supplied by the user from their own legal access and read locally from ~/Downloads. The PDFs are NOT stored in this repository. sha256 identifies the exact file reviewed. Findings are brief paraphrases; verify against the paper before quoting. Text was extracted with macOS PDFKit (and Vision OCR for the one scanned PDF); figures were not inspected unless stated.",
+  "references": [
+   {
+    "id": "jensen-2018-blocking",
+    "citation": "Jensen SM, Schaarschmidt F, Onofri A, Ritz C (2018), Experimental design matters for statistical analysis: how to handle blocking. Pest Management Science 74(3):523-534 (online 2017).",
+    "doi": "10.1002/ps.4773",
+    "evidence_type": "peer-reviewed research article (re-analysis of two field data sets plus simulation)",
+    "access_status": "user-supplied full text",
+    "review_status": "full text reviewed (12 of 12 pages; table layout garbled in text extraction, supplementary tables S1-S3 not available)",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Not open-licensed: do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "Pest Management Science - 2017 - Jensen - Experimental design matters for statistical analysis  how to handle blocking.pdf",
+    "sha256": "fdd724de3929db6b03a9e9dcf152a82d964f2f7420ce1857ec3cd79482d70879",
+    "relevance": [
+     "P3 experimental design",
+     "P4 R statistics",
+     "MVP mixed models"
+    ],
+    "summary": "Defines observational units (sub-samples) versus experimental units and the treatment design versus error-control design. Shows that t-tests and ordinary one-way ANOVA that treat sub-samples as independent replicates give confidence intervals that are too narrow and inflated type 1 error (roughly 0.2-0.6 in the simulated balanced designs, against about 0.05 for the mixed model with random block and plot fitted by REML). Analysing plot means with a random block effect matches the full mixed model only for balanced data. Analyses used R with lme4, multcomp and lmerTest.",
+    "implication_for_product": "The design step must record which column identifies the experimental unit, and a one-way ANOVA must not be offered on raw rows when sub-samples or blocks are declared. Supports storing design metadata with every analysis result."
+   },
+   {
+    "id": "wasserstein-lazar-2016-asa",
+    "citation": "Wasserstein RL, Lazar NA (2016), The ASA's Statement on p-Values: Context, Process, and Purpose. The American Statistician 70(2):129-133. Includes the ASA Statement on Statistical Significance and P-Values.",
+    "doi": "10.1080/00031305.2016.1154108",
+    "evidence_type": "professional-society policy statement with editorial (not a research study)",
+    "access_status": "user-supplied full text",
+    "review_status": "full text reviewed (6 of 6 pages; online supplementary commentaries not reviewed)",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Not open-licensed: do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "The ASA Statement on p-Values  Context  Process  and Purpose.pdf",
+    "sha256": "7a048eb26367fdf6e624f98e1f756f4a6e2766c901c564271db32a881052fbbb",
+    "relevance": [
+     "P4 result reporting",
+     "MVP result presentation and reports"
+    ],
+    "summary": "States six principles: a p-value indicates incompatibility of data with a specified model; it is not the probability that a hypothesis is true or that chance produced the data; conclusions should not rest only on a threshold such as 0.05; inference needs full reporting of all analyses run; a p-value does not measure effect size or importance; alone it is not a good measure of evidence.",
+    "implication_for_product": "Result views should show estimates, intervals and exact p-values rather than only a significant/not-significant flag, and the project should keep every analysis run, not only the ones the user exports."
+   },
+   {
+    "id": "greenland-2016-misinterpretations",
+    "citation": "Greenland S, Senn SJ, Rothman KJ, Carlin JB, Poole C, Goodman SN, Altman DG (2016), Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. European Journal of Epidemiology 31:337-350.",
+    "doi": "10.1007/s10654-016-0149-3",
+    "pmid": "27209009",
+    "evidence_type": "peer-reviewed essay (methodological guidance)",
+    "access_status": "user-supplied full text; article states it is open access",
+    "review_status": "full text reviewed (body pages 1-12; reference list not checked)",
+    "license_status": "CC BY 4.0 as stated in the article. Reuse with attribution is permitted; still paraphrase rather than copy.",
+    "user_file": "s10654-016-0149-3.pdf",
+    "sha256": "5481b7073a9dc5d47061c98e38619374444985cf754e0a7bd6de6af2772e067d",
+    "relevance": [
+     "P4 result reporting",
+     "MVP result wording, help text and reports"
+    ],
+    "summary": "Explains that a p-value tests the whole statistical model, including assumptions about data collection and analysis selection, not only the null hypothesis. Lists 25 common misinterpretations of p-values, confidence intervals and power, for example that non-significance shows no effect, that overlapping intervals imply no difference, or that a 95% interval has a 95% chance of containing the true value. Recommends reporting effect estimates, interval limits and precise p-values, and describing the full sequence of analysis decisions.",
+    "implication_for_product": "Use as the checklist for any automatically generated interpretation text. Diagnostics and assumption checks belong in the stored result because the p-value depends on them."
+   },
+   {
+    "id": "lang-altman-2015-sampl",
+    "citation": "Lang TA, Altman DG (2015), Basic statistical reporting for articles published in biomedical journals: the 'Statistical Analyses and Methods in the Published Literature' or the SAMPL Guidelines. International Journal of Nursing Studies 52(1):5-9. Republication of a chapter in Science Editors' Handbook (EASE, 2013).",
+    "doi": "10.1016/j.ijnurstu.2014.09.006",
+    "evidence_type": "reporting guideline (the authors state it was not produced by a formal consensus process)",
+    "access_status": "user-supplied full text",
+    "review_status": "full text reviewed (5 of 5 pages)",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Not open-licensed: do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "1-s2.0-S0020748914002545-main.pdf",
+    "sha256": "9e64ce8e677a45c0cf9744ddd7d7f2ace85dea30e1a72587f741f7753c3505eb",
+    "relevance": [
+     "P4 result schema",
+     "MVP reports and export"
+    ],
+    "summary": "Checklist-style guidance for reporting basic statistics: name the test and software, state one- or two-tailed and the alpha level, confirm assumptions, report any data modification, outlier and missing-data handling and multiplicity adjustment, give group sizes, report mean (SD) or median with range limits, do not use the standard error to describe variability, prefer confidence intervals and exact p-values. Has specific item lists for hypothesis tests, association, correlation, regression, ANOVA/ANCOVA, survival and Bayesian analyses. Biomedical in origin.",
+    "implication_for_product": "Candidate field list for the stored analysis result envelope and for a generated methods paragraph. The ANOVA list maps directly to the P4 one-way ANOVA result."
+   },
+   {
+    "id": "cleveland-mcgill-1984",
+    "citation": "Cleveland WS, McGill R (1984), Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. Journal of the American Statistical Association 79(387):531-554.",
+    "doi": "10.1080/01621459.1984.10478080",
+    "evidence_type": "peer-reviewed research article (theory plus two perception experiments)",
+    "access_status": "user-supplied full text (scanned JSTOR copy, image-only)",
+    "review_status": "PARTIALLY reviewed by OCR: sections 1-5.2 (PDF pages 1-18 of 25). Section 5.3 onward, the summary and references were not reviewed. OCR interleaves the two columns, so wording and some numbers may be misread; figures not inspected.",
+    "license_status": "Copyrighted; JSTOR copy for personal, non-commercial use. Do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "cleveland84.pdf",
+    "sha256": "989c7643e9f6c16ffc1ce47c5f1dc510f9513b81cce29d86afd6e1939e934718",
+    "relevance": [
+     "P5 graph defaults",
+     "MVP graph type library and guidance"
+    ],
+    "summary": "Proposes ten elementary perceptual tasks and orders them by expected accuracy: position on a common scale, position on non-aligned scales, then length/direction/angle, area, volume/curvature, shading/colour saturation. Two experiments with 51 usable subjects each found position judgments more accurate than length judgments by factors of about 1.4-2.5 and about twice as accurate as angle judgments. Recommends dot charts or bar charts instead of pie and divided bar charts, and plotting differences between curves directly.",
+    "implication_for_product": "Supports position-based encodings as the default graph types and showing individual data points along a common scale. The experiments cover bar and pie charts only; the rest of the ordering is the authors' hypothesis."
+   },
+   {
+    "id": "yale-roundtable-2010-reproducible-research",
+    "citation": "Yale Law School Roundtable on Data and Code Sharing (writing group: Stodden V, Donoho D, Fomel S, Friedlander MP, Gerstein M, LeVeque R, Mitchell I, Ouellette LL, Wiggins C) (2010), Reproducible Research: Addressing the Need for Data and Code Sharing in Computational Science. Computing in Science & Engineering 12(5):8-12.",
+    "doi": "10.1109/MCSE.2010.113",
+    "evidence_type": "magazine news article with consensus recommendations (not a research study)",
+    "access_status": "user-supplied full text",
+    "review_status": "full text reviewed (5 of 5 content pages)",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Not open-licensed: do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "Reproducible_Research.pdf",
+    "sha256": "eb68737482141d7a3da66c85c4902dcd49dd5b48dd66b13ef8cd77f7740253ad",
+    "relevance": [
+     "P1 project manifest",
+     "P4 engine/runtime recording",
+     "P6 archive",
+     "MVP reproducibility"
+    ],
+    "summary": "Recommends that published computational results link to the exact code and data versions, that each released version carries a unique identifier, that the computing environment and software versions are stated, that open licences and non-proprietary long-lived formats are used, and that provenance and workflow tools, test suites and data version control are developed. Notes that archived code can stop working as dependencies change.",
+    "implication_for_product": "Supports recording dataset version, checksums, engine and package versions with every result and using open formats (SQLite, Parquet) in the project archive. The earlier list attributed this to Stodden alone; the byline is the Roundtable."
+   },
+   {
+    "id": "hunter-2007-matplotlib",
+    "citation": "Hunter JD (2007), Matplotlib: A 2D Graphics Environment. Computing in Science & Engineering 9(3):90-95.",
+    "doi": "10.1109/MCSE.2007.55",
+    "evidence_type": "software description article (magazine department; descriptive, not a validation study)",
+    "access_status": "user-supplied full text",
+    "review_status": "full text reviewed (pages 90-95; figures not inspected)",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Not open-licensed: do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "Matplotlib_A_2D_Graphics_Environment.pdf",
+    "sha256": "052482b30a261184d75abd1991a0e82cc6877cf50da826329405f132280bc6c8",
+    "relevance": [
+     "P5 graph and figure rendering",
+     "P8 renderer evidence"
+    ],
+    "summary": "Describes Matplotlib's design goals (embeddable in GUI toolkits including Qt, cross-platform, publication-quality raster and vector output) and its architecture: a Figure made of Artist objects drawn through a backend-specific renderer and canvas, so the same figure can be written to PNG via Agg or to PostScript, SVG or PDF by changing the backend.",
+    "implication_for_product": "The figure/backend separation is the property P5 relies on for one stored graph specification producing both PDF and raster exports. The article describes the 2007 API (pylab); check current Matplotlib documentation for anything implementation-specific."
+   },
+   {
+    "id": "peirce-2019-psychopy2",
+    "citation": "Peirce J, Gray JR, Simpson S, MacAskill M, Hoechenberger R, Sogo H, Kastman E, Lindelov JK (2019), PsychoPy2: Experiments in behavior made easy. Behavior Research Methods 51:195-203.",
+    "doi": "10.3758/s13428-018-01193-y",
+    "evidence_type": "peer-reviewed software paper",
+    "access_status": "user-supplied full text; article states it is open access",
+    "review_status": "full text reviewed (9 of 9 pages; code snippet figures not inspected)",
+    "license_status": "CC BY 4.0 as stated in the article. Reuse with attribution is permitted; still paraphrase rather than copy.",
+    "user_file": "s13428-018-01193-y.pdf",
+    "sha256": "4b86022c5897bffb28454ba7530e11c1923638932c25f3b97f1ca6a549def473",
+    "relevance": [
+     "MVP GUI-first workflow",
+     "P5 rendering tests",
+     "P7/P8 desktop architecture comparison"
+    ],
+    "summary": "Describes a long-lived cross-platform Python desktop application whose graphical Builder stores an experiment in an open XML format and generates a readable Python script from it (one-way). Reports a run-time setting that pins the library version an experiment runs with, a separate process for hardware polling so the main process is not disturbed, HDF5 output, and an automated pytest suite that compares rendered stimuli with reference images.",
+    "implication_for_product": "Precedent for a GUI that stores an open, versioned specification and can emit code, for per-project version pinning, for isolating work in a separate process, and for image-comparison tests of rendered output. Usage figures are self-reported by the developers."
+   },
+   {
+    "id": "cumming-2014-new-statistics",
+    "citation": "Cumming G (2014), The New Statistics: Why and How. Psychological Science 25(1):7-29 (online 2013).",
+    "doi": "10.1177/0956797613504966",
+    "evidence_type": "peer-reviewed general article (methodological guidance with simulated illustrations; psychology-focused)",
+    "access_status": "user-supplied full text",
+    "review_status": "PARTIALLY reviewed: PDF pages 1-10 of 23 (research integrity, why estimation, the eight-step strategy, effect sizes and Cohen's d) and the full table of 25 guidelines. Pages 11-23 (interpreting confidence intervals in detail, meta-analysis, planning and precision, references) were not reviewed.",
+    "license_status": "Copyrighted (c The Author(s) 2013, SAGE); read from a copy the user obtained through their own access. Do not copy text or figures into the repository or redistribute the PDF.",
+    "user_file": "cumming-2013-the-new-statistics.pdf",
+    "sha256": "05a93901141cfb487c7b6e6364a9901318042a603f8c05f38a8f8a2fb8c7a6e7",
+    "reviewed_on": "2026-11-13",
+    "relevance": [
+     "P4 result content",
+     "P5 error bars",
+     "MVP result presentation, effect sizes and reports"
+    ],
+    "summary": "Argues for estimation (effect sizes, confidence intervals, meta-analysis) in place of reliance on significance testing, and for complete, prespecified and transparent reporting. Gives 25 guidelines, including: report 95% confidence intervals and prefer them to standard-error bars in figures; when the effect of interest is a difference, interpret the interval on that difference; state how any standardised effect size such as Cohen's d was calculated, because the choice of standardiser changes its value, and prefer the bias-adjusted version; label exploratory results as such. A simulation of 25 replications (two groups of 32, power about 0.5) shows p-values ranging from below .001 to .75 while the intervals stay informative. Notes that an interval from a very small sample is a poor estimate of precision.",
+    "implication_for_product": "Supports making the estimate and its 95% interval the primary stored and displayed result for each comparison (Tukey differences already have this form), recording the effect-size formula and standardiser in the result, offering 95% CI error bars with the bar type stated in the caption, and letting the user mark an analysis as planned or exploratory. The author's advice to omit p-values entirely is a position, not a consensus; the ASA statement and Greenland et al. keep p-values with fuller reporting."
+   },
+   {
+    "id": "rasch-2011",
+    "citation": "Rasch D, Kubinger KD, Moder K (2011), The two-sample t test: pre-testing its assumptions does not pay off. Statistical Papers 52(1):219-231.",
+    "doi": "10.1007/s00362-009-0224-x",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "s00362-009-0224-x.pdf",
+      "sha256": "7aa4b1bc0693e96cbbf3fc7e85fabd49d8e6f9d5afb96bf74842c568f4746655",
+      "pages_chars": "13 31532"
+     },
+     {
+      "name": "Ra-Ku-Mo_StatisticalPapers.doc",
+      "sha256": "5f147fa924ded98f594ee38d5fddc63d25efefae4d3e302e2a826f3d7a9e084d",
+      "pages_chars": null
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "list_entry": "G8",
+    "evidence_type": "peer-reviewed research article (simulation study, 100,000 sample pairs per condition)",
+    "review_status": "full text reviewed from the published PDF (13 pages), including Table 2; Figures 1-3 not inspected; the author-manuscript .doc was not compared",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy text, tables or figures into the repository or redistribute the PDF.",
+    "relevance": [
+     "P4 diagnostics",
+     "MVP method recommendation and default two-group test"
+    ],
+    "summary": "Compares three two-group tests (Student's t, Welch, Wilcoxon-Mann-Whitney U) with and without a preliminary Kolmogorov-Smirnov normality test and Levene variance test run on the same data. Pre-testing did not reduce wrong decisions and makes the overall error rates unknown. With normal data, a standard-deviation ratio of 2 and group sizes 30 and 10, Student's t rejected a true null about 15.5% of the time at nominal 5% when the larger group had the larger variance and under 1% in the reverse case, while Welch stayed near 5%. The U test's type I error rose far above nominal when variances or shapes differed (about 47% in one skewed, unequal-variance case with n = 30 per group). Welch lost little power under equal variances and only misbehaved for extreme skewness (3) or very small samples. The authors recommend no pre-tests, Welch as the standard test, and not using the U test for comparing means.",
+    "implication_for_product": "Evidence against a workflow that automatically runs normality and variance tests and then switches test. Diagnostics should be shown and stored as information, not used as an automatic gate, and Welch's test is a defensible default for two independent groups. Scope: two groups only, simulated distributions; it does not by itself settle the choice for one-way ANOVA in P4 (Welch 1951 is still missing)."
+   },
+   {
+    "id": "leys-2013",
+    "citation": "Leys C, Ley C, Klein O, Bernard P, Licata L (2013), Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology 49(4):764-766.",
+    "doi": "10.1016/j.jesp.2013.03.013",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "1-s2.0-S0022103113000668-main.pdf",
+      "sha256": "eacbe38247a5e1a96f5aa50b9b01aa64c63198094be4960a095803b58ebcb92e",
+      "pages_chars": "3 17139"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "list_entry": "G14",
+    "evidence_type": "peer-reviewed short report (literature survey of 127 articles plus worked examples)",
+    "review_status": "full text reviewed (3 of 3 pages); figures not inspected",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy text, tables or figures into the repository or redistribute the PDF.",
+    "relevance": [
+     "MVP outlier flagging and exclusion records",
+     "P4 diagnostics"
+    ],
+    "summary": "A survey of 127 articles in two psychology journals (2010-2012) found that outliers were mostly handled with mean plus or minus 2-3 standard deviations or with no stated method. That rule is weak because the mean and SD are themselves distorted by outliers and it rarely flags anything in small samples (in an 8-value example it fails to flag 1000). Recommends the median plus or minus a multiple of the median absolute deviation (scaled by 1.4826 under normality), suggests 2.5 as a default threshold while stating that the threshold is a subjective choice that must be justified, and asks authors to report how many values were removed and what they were.",
+    "implication_for_product": "Supports offering a MAD-based outlier flag with a user-set, recorded threshold; never removing flagged values automatically; and storing the rule, threshold, count and identity of excluded observations with the analysis. Univariate only, and from psychology; treat 2.5 as the authors' suggestion, not a standard."
+   },
+   {
+    "id": "welch-1947",
+    "citation": "Welch BL (1947), The generalization of 'Student's' problem when several different population variances are involved. Biometrika 34(1-2):28-35.",
+    "doi": "10.1093/biomet/34.1-2.28",
+    "list_entry": "G4",
+    "evidence_type": "peer-reviewed method paper (mathematical derivation; no data or simulation)",
+    "access_status": "user-supplied full text (scanned JSTOR copy, image-only)",
+    "user_files": [
+     {
+      "name": "welch-1947.pdf",
+      "sha256": "4fdd6ccde7956852b59eefc282cdff7b6d3a09b8cc305f57b62cbea770d0ed5e",
+      "pages_chars": "9 144"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "full text read by OCR (8 article pages). The prose was legible; most formulas were garbled by OCR, so equations (21), (26)-(29) were NOT verified symbol by symbol and must be checked against the scan or a textbook before being implemented or quoted.",
+    "license_status": "Copyrighted (Biometrika Trust); JSTOR copy for personal, non-commercial use. Do not copy text or formulas' typeset images into the repository or redistribute the PDF.",
+    "relevance": [
+     "P4/MVP Welch's t-test (primary source)",
+     "method registry citation"
+    ],
+    "summary": "Treats an estimate whose variance is a known linear combination of several unknown variances, each estimated independently; the comparison of two means with unequal variances is the main case. Derives an exact series solution for the critical value, then shows that a simpler approximation is adequate: refer the difference divided by the square root of the summed variance estimates to Student's t with 'effective degrees of freedom' computed from the sample variances and their degrees of freedom, which are generally fractional. The approximation agrees with the exact series to first order and in part of the second-order term. Normal populations are assumed. Also gives the corresponding interval estimate and contrasts the approach with the Behrens-Fisher solution.",
+    "implication_for_product": "Primary citation for the Welch test and its fractional degrees of freedom. The result envelope must store non-integer degrees of freedom without rounding, and the method record should state that the p-value comes from an approximation to the t distribution under a normality assumption."
+   },
+   {
+    "id": "bolker-2009-glmm",
+    "citation": "Bolker BM et al. (2009), Generalized linear mixed models: a practical guide for ecology and evolution. Trends in Ecology & Evolution 24(3):127-135.",
+    "doi": "10.1016/j.tree.2008.10.008",
+    "list_entry": "G17",
+    "evidence_type": "peer-reviewed review article (methods guidance with a literature survey and one worked example; ecology and evolution)",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "PIIS0169534709000196.pdf",
+      "sha256": "c0fffb2bed1699f26a865e19a63d7ff5352005c2d2b8f8706f143e2cead8efbe",
+      "pages_chars": "9 52395"
+     },
+     {
+      "name": "mmc1.pdf",
+      "sha256": "17d897f47339d2482252a264e8a9cbf7d83fa693592b63cc5d3d0970ee1e56cf",
+      "pages_chars": "33 57965"
+     },
+     {
+      "name": "mmc2.pdf",
+      "sha256": "61e8a68a1ab56723b96281368a913aaf0d64bf8f7cf512c0b1565158a3d27968",
+      "pages_chars": "14 23464"
+     },
+     {
+      "name": "mmc3.zip",
+      "sha256": "865a82c29612a32c68b8268423a61bb950d425852efdb12e0a6a9b035bf3014c",
+      "pages_chars": null
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "main article reviewed (8 text pages, boxes and tables included; Figure 1 decision tree and Figure I not inspected; some table cells were scrambled in text extraction). The supplements mmc1.pdf and mmc2.pdf (worked example, revised 2011) and the R script in mmc3.zip were NOT read or run.",
+    "license_status": "Copyrighted (Elsevier); read from a copy the user obtained through their own access. Do not copy text, tables or figures into the repository or redistribute the PDF.",
+    "relevance": [
+     "MVP mixed and generalized models",
+     "P4 result schema (estimation method, df method, diagnostics)",
+     "non-biomedical coverage"
+    ],
+    "summary": "Explains generalized linear mixed models for non-normal responses (counts, proportions, binary) with random effects, and warns against shortcuts such as transforming to normality, switching to rank tests, ignoring random effects or treating them as fixed. In a survey of 537 published GLMM analyses in ecology and evolution, 58% used the tools inappropriately in some way. Compares estimation methods (penalized quasi-likelihood is biased for small counts or binary data; Laplace and Gauss-Hermite are more accurate; MCMC is flexible but demanding) and inference methods (Wald tests, likelihood-ratio tests, information criteria, Bayesian), noting that degrees of freedom for random effects are hard to define and that software packages compute them differently, and that tests of variance components sit on a boundary. Gives a stepwise procedure: specify fixed and random effects from the design, choose distribution and link, check graphically, fit, then re-check residuals and overdispersion. Rules of thumb: more than 5-6 levels per random effect.",
+    "implication_for_product": "For any mixed or generalized model the stored result must name the estimation method (ML or REML, and the likelihood approximation), the degrees-of-freedom method, and overdispersion and convergence diagnostics, because results differ between methods and packages. The interface should build the random-effect structure from the declared design rather than ask users to pick a test. Convergence warnings and zero variance estimates must be surfaced, not hidden. Software capabilities described are those of 2008-2009 and are out of date."
+   },
+   {
+    "id": "wasserstein-2019",
+    "citation": "Wasserstein RL, Schirm AL, Lazar NA (2019), Moving to a World Beyond 'p < 0.05'. The American Statistician 73(sup1):1-19.",
+    "doi": "10.1080/00031305.2019.1583913",
+    "list_entry": "G12",
+    "evidence_type": "editorial introducing a 43-paper special issue. The article states it reflects the three editors' own views and is not an endorsed position of the American Statistical Association.",
+    "access_status": "user-supplied full text; the article states it is open access",
+    "user_files": [
+     {
+      "name": "Moving to a World Beyond  p   0.05 .pdf",
+      "sha256": "21607b8e8647d1d2e02ebd9e66e106d2106bd0315cb015ad1986dfc16a1799f1",
+      "pages_chars": "20 113481"
+     },
+     {
+      "name": "Moving_to_a_World_Beyond_p_005.pdf",
+      "sha256": "2d08ff24d313482a2175f5dce56c3515ded7c9fe5040fc8b6b3ceb7cb274bb6a",
+      "pages_chars": "20 113310"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "PARTIALLY reviewed: sections 1 to 3.3.1 (PDF pages 2-6 of 20). Not reviewed: the rest of section 3 (openness in reporting, modesty), sections 4-6, the authors' lists of recommendations in section 7, and the references.",
+    "license_status": "CC BY-NC-ND 4.0 as stated in the article: non-commercial, no derivatives. Cite and paraphrase only; do not adapt or embed its text in the product.",
+    "relevance": [
+     "P4 result presentation",
+     "P5 annotations",
+     "MVP result wording and reports"
+    ],
+    "summary": "Goes one step beyond the 2016 ASA statement: recommends abandoning the phrase 'statistically significant' and its variants, including asterisks in tables and threshold labels, and not sorting results into categories by any p-value threshold or by whether an interval excludes the null. It does not recommend abandoning p-values: where used they should be reported as continuous values and interpreted in context. Recommends accompanying every point estimate with a measure of uncertainty, stating a meaningful effect size before data collection, separating exploratory from planned analyses, and documenting modelling choices so others can replicate. Summarises supplements proposed in the special issue (for example s-values, second-generation p-values, false positive risk, Bayes factor bounds) while stating that there is no single replacement and that the issue's authors disagree among themselves.",
+    "implication_for_product": "Bears directly on the PRD's annotation options (stars, exact or adjusted p-values, brackets). Exact p-values, estimates and intervals should be the default annotation, with significance stars an explicit opt-in rather than the default, and no automatic 'significant / not significant' wording in generated text. This is the editors' position, stronger than the 2016 statement and contested; the product should support it by default without forbidding journal-required conventions."
+   },
+   {
+    "id": "appelbaum-2018",
+    "citation": "Appelbaum M et al. (2018), Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report. American Psychologist 73(1):3-25.",
+    "doi": "10.1037/amp0000191",
+    "list_entry": "G11",
+    "evidence_type": "reporting standard (task-force report adopted by the APA Publications and Communications Board; psychology and behavioural sciences)",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "amp-amp0000191.pdf",
+      "sha256": "65b882cef33b08cb440f6972564c421b990546f910aedffbe1b7321075eeb950",
+      "pages_chars": "23 110278"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "PARTIALLY reviewed: PDF pages 1-8 of 23, covering the introduction, the structure of the standards, the whole of Table 1 (the master table that applies to every quantitative study) and the discussion of its changes. Not reviewed: Tables 2-9 and their text (experimental manipulations, clinical trials, non-experimental, longitudinal, N-of-1, replication, structural equation modelling, Bayesian analysis, meta-analysis).",
+    "license_status": "Copyrighted (American Psychological Association); read from a copy the user obtained through their own access. Do not reproduce the tables or redistribute the PDF.",
+    "relevance": [
+     "P4 result schema",
+     "MVP reports and methods text",
+     "MVP data-modification provenance"
+    ],
+    "summary": "Defines what a quantitative research report should contain, as tables selected by study design, with one master table for all studies. Items bearing on analysis software: intended and achieved sample size and how it was determined; planned data diagnostics (exclusion criteria, handling of missing data and imputation, definition and processing of outliers, distribution checks, transformations); analytic strategy and protection against experiment-wise error, split into primary, secondary and exploratory hypotheses; frequency of and reasons for missing data; per-group counts, means and standard deviations; results of all inferential tests with exact p-values and the minimum statistics needed to reconstruct them (degrees of freedom, mean squares); effect sizes with confidence intervals; the statistical software used; estimation problems such as non-convergence; and any problems with assumptions. If data are modified after analysis has begun, the report should say so, give a rationale, retain the unmodified data set, and describe results for both versions.",
+    "implication_for_product": "A second, independent field list for the stored result and generated methods text, consistent with SAMPL. It adds three requirements the product can enforce structurally: label each analysis primary, secondary or exploratory; keep the unmodified dataset version whenever exclusions or transformations are applied and allow the analysis to be run on both; and record convergence or estimation problems with the result. Written for psychology journals, so journal-specific items do not transfer."
+   },
+   {
+    "id": "mann-whitney-1947",
+    "citation": "Mann HB, Whitney DR (1947), On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other. Annals of Mathematical Statistics 18(1):50-60.",
+    "doi": "10.1214/aoms/1177730491",
+    "list_entry": "G6",
+    "evidence_type": "peer-reviewed method paper (mathematical derivation with exact probability tables)",
+    "access_status": "user-supplied full text (scanned JSTOR copy, image-only)",
+    "user_files": [
+     {
+      "name": "Download.pdf",
+      "sha256": "7647e2a29f7d11a12ecafa31e7474cb48349a8e71f140effdf24e014b80e0788",
+      "pages_chars": "11 341"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "full text read by OCR (11 pages). Prose, the mean and the variance result were legible; the moment derivations and the exact probability tables (Table I) were badly garbled, so no table value or higher-moment formula was verified.",
+    "license_status": "Copyrighted; JSTOR copy for personal, non-commercial use. Do not copy the tables or text into the repository or redistribute the PDF.",
+    "relevance": [
+     "MVP rank-based two-group test (primary source)",
+     "method registry citation and assumption text"
+    ],
+    "summary": "Defines the U statistic for two independent samples as the number of times an observation from one sample precedes one from the other in the combined ordering, equivalent to Wilcoxon's rank-sum statistic. The null hypothesis is that the two continuous distributions are identical; the alternative considered is that one variable is stochastically larger than the other. Gives a recurrence for the exact null distribution, tabulated for both sample sizes up to 8, the null mean nm/2 and variance nm(n+m+1)/12, a proof that the null distribution tends to normal as both samples grow, and a proof of consistency against the stochastic-ordering alternative. Continuity (no ties) is assumed throughout.",
+    "implication_for_product": "The method record for this test must state what it actually tests: identical distributions against stochastic ordering, not a difference in means or medians. That matches the warnings in Rasch 2011 and Delacre 2017 that it is not a safe substitute for a t-test when variances or shapes differ. The paper does not cover ties, so the tie correction and the choice between exact and normal-approximation p-values come from the engine and must be recorded with the result."
+   },
+   {
+    "id": "kruskal-wallis-1952",
+    "citation": "Kruskal WH, Wallis WA (1952), Use of Ranks in One-Criterion Variance Analysis. JASA 47(260):583-621.",
+    "doi": "10.1080/01621459.1952.10483441",
+    "list_entry": "G5",
+    "evidence_type": "peer-reviewed method paper (derivation, worked examples and exact small-sample tables)",
+    "access_status": "user-supplied full text (scanned copy, image-only)",
+    "user_files": [
+     {
+      "name": "Kruskal and Wallis 1952.pdf",
+      "sha256": "601b43c59ae1d01a89cb31e3a56cd27999b57d09a3047af07f0949a8567f79af",
+      "pages_chars": "39 654"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "2026-12-13 (owner permission): pages 586-590 (sections 1.4 to 3.1) re-read as rendered page images for the published check; equations 1.2-1.4 (H, the tie correction and their ratio) confirmed against the scan; Tables 2.1 and 2.2 transcribed outside the repository. Earlier: PARTIALLY reviewed by OCR: sections 1-2 (problem, assumptions, the H statistic, tie correction, two worked examples), the start of section 3, and section 4 (interpretation), about 12 of 39 pages. Not reviewed: most of section 3 (justification), section 5 beyond its first page (related tests), section 6 (exact tables and small-sample approximations) and the references. Formulas were partly garbled by OCR; the H statistic and tie correction must be checked against the scan or a textbook before implementation.",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy tables or text into the repository or redistribute the PDF.",
+    "relevance": [
+     "MVP rank-based alternative to one-way ANOVA (primary source)",
+     "P4 comparison case for the reference fixture",
+     "method registry assumption text"
+    ],
+    "summary": "Introduces the H test: rank all observations together, sum the ranks per group, and compute H, which under the null hypothesis that all samples come from the same population is approximately chi-square with (number of groups - 1) degrees of freedom unless samples are small, for which exact tables (three groups, each of size 5 or less) and better approximations are given. Tied values get the mean of their ranks and H is divided by a correction factor; the authors note the correction usually changes little, and that small-sample tables are no longer exact with ties. Stated assumptions: independent observations, each sample from a single population, and populations of approximately the same form. The interpretation section is explicit that H tests identity of populations: a significant result shows the populations differ, not necessarily that the means differ, and if variability differs one cannot strictly conclude that means differ; relations among ranks need not match relations among the raw values. In an artificial three-group example the exact probability was 0.049, the chi-square approximation 0.059 and ordinary ANOVA 0.051.",
+    "implication_for_product": "The method record must describe the hypothesis as identical distributions (with the same-shape assumption needed to read it as a location test), store whether the tie correction was applied and whether the p-value is exact or a chi-square approximation, and warn when groups are very small. As with Mann-Whitney, it requires independent observations, so it does not rescue a design with sub-samples or repeated measures."
+   },
+   {
+    "id": "welch-1951",
+    "citation": "Welch BL (1951), On the comparison of several mean values: an alternative approach. Biometrika 38(3-4):330-336.",
+    "doi": "10.1093/biomet/38.3-4.330",
+    "list_entry": "original list 8",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "biomet%2F38.3-4.330.pdf",
+      "sha256": "d727fc4845f143549de1c74ea1c1a4d8a78ed230a333ae0f952585595959770d",
+      "pages_chars": "7 15252"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy text, tables or formulas' typeset images into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed method paper (mathematical derivation with one worked example; no simulation)",
+    "review_status": "full text reviewed (7 pages). The argument, the test procedure and the worked example were legible; several displayed equations, including the defining formulas (27), (29) and (30), were garbled in text extraction and were NOT verified symbol by symbol.",
+    "relevance": [
+     "P4/MVP one-way ANOVA without the equal-variance assumption (primary source)",
+     "method registry citation"
+    ],
+    "summary": "Extends the 1947 two-group result to several groups: tests whether k normal populations have the same mean without assuming equal variances. Each group mean is weighted by the reciprocal of its estimated variance of the mean; the weighted between-group sum of squares, suitably scaled, is referred to the F distribution with k-1 numerator degrees of freedom and a denominator degrees of freedom computed from the weights and group sizes, generally fractional. The approximation is correct to first order in the reciprocals of the within-group degrees of freedom and is shown to be equivalent to James's chi-square-based procedure to that order. Worked example with three treatments (n = 20, 10, 10; variances 60.1, 6.3, 15.4): statistic 3.35 on 2 and about 22.6 degrees of freedom, just below the 5% point of 3.43. The paper notes the approximation needs group sizes that are not too small and gives no numerical study of its accuracy.",
+    "implication_for_product": "Primary citation for Welch's one-way ANOVA, the unequal-variance counterpart of the P4 analysis. The worked example is a small, published check case for the R engine (R's oneway.test with var.equal = FALSE should reproduce about F = 3.35 on 2 and 22.6 df), subject to confirming the numbers against the scan. The result envelope must store fractional denominator degrees of freedom. The paper itself gives no evidence on small-sample accuracy, and it does not cover post-hoc comparisons, so Tukey HSD after a Welch ANOVA needs a separate source.",
+    "worked_example_confirmed": "2026-11-16: section 6 inputs and result (F = 3.35 on 2 and 22.6 df) read from the scan and reproduced by R (tests/integration/test_r_welch.py)"
+   },
+   {
+    "id": "brown-forsythe-1974",
+    "citation": "Brown MB, Forsythe AB (1974), Robust Tests for the Equality of Variances. JASA 69(346):364-367.",
+    "doi": "10.1080/01621459.1974.10482955",
+    "list_entry": "G3",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "01621459.1974.10482955.pdf",
+      "sha256": "f4165ac60b3be70caffae34972c2a62ebff0ff828c4c58955bdde10fe07d2b84",
+      "pages_chars": "5 17054"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy text, tables or formulas' typeset images into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed research article (simulation study, 1,000 trials per condition)",
+    "review_status": "full text reviewed (4 article pages). The results table was scrambled in text extraction, so individual table cells were not verified; the figures quoted in the text were read directly.",
+    "relevance": [
+     "P4 variance-homogeneity diagnostic (primary source for the median-centred Levene test)",
+     "method registry citation"
+    ],
+    "summary": "Compares tests of equal variances for two groups under normal, heavy-tailed (t with 4 df, Cauchy) and skewed (chi-square with 4 df) data, with group sizes from 10 to 40. Levene's test is a one-way ANOVA on absolute deviations from each group's centre; the authors replace the group mean with the median (W50) or the 10% trimmed mean (W10). The classical F-ratio and Bartlett tests reject far too often under non-normality (60-80% at a nominal 5% for Cauchy data); mean-centred Levene reached 15-21% for Cauchy data and was not robust for skewed data. The median-centred version kept its size near or below 5% in all cases but was conservative for small normal samples; the trimmed-mean version was best for heavy tails. Power loss from the robust versions was small. The study is limited to two groups.",
+    "implication_for_product": "Supports using the median-centred (Brown-Forsythe) form as the default variance check, never the F-ratio or Bartlett test by default, and storing which centring was used, since packages differ (noted also by Delacre 2017). Combined with Rasch 2011 and Delacre 2017, the check should be reported as a diagnostic, not used to choose the test automatically."
+   },
+   {
+    "id": "tukey-1949",
+    "citation": "Tukey JW (1949), Comparing individual means in the analysis of variance. Biometrics 5(2):99-114.",
+    "doi": "10.2307/3001913",
+    "list_entry": "original list 9",
+    "evidence_type": "peer-reviewed method paper (proposed procedure, worked examples, sampling experiments)",
+    "access_status": "user-supplied full text (JSTOR copy)",
+    "user_files": [
+     {
+      "name": "tukeys.pdf",
+      "sha256": "4f32e904a8f027052537ab84da5573406894efeea8537b779925efccd180801f",
+      "pages_chars": "17 30960"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "full text reviewed (16 article pages). A few formulas were garbled in text extraction.",
+    "license_status": "Copyrighted; JSTOR copy for personal, non-commercial use. Do not copy text or tables into the repository or redistribute the PDF.",
+    "relevance": [
+     "P4 post-hoc comparisons (historical background only)",
+     "method registry citation accuracy"
+    ],
+    "summary": "Proposes a sequential procedure for sorting treatment means into distinguishable groups after an analysis of variance: (1) split the ordered means wherever the gap between adjacent means exceeds the ordinary two-group least significant difference; (2) within each group of three or more, test the most extreme mean against the group mean with a studentized extreme-deviate test and split it off if significant; (3) apply an F-test for excess variability within the remaining groups. The author conjectures that the overall false-positive rate is 1.2 to 1.6 times the nominal level (6-8% at a nominal 5%). Illustrated on two Latin-square potato experiments and supported by sampling experiments on the largest gap. The author cautions that comparisons chosen after seeing the data are not valid as planned contrasts.",
+    "implication_for_product": "IMPORTANT: this paper does NOT describe the 'Tukey HSD' test that PRD v1.1 specifies for P4 and that R's TukeyHSD() computes. That test compares every pair of means against the studentized range distribution and controls the family-wise error rate; the 1949 procedure is a different, multi-step method that by the author's own estimate does not hold the nominal rate. Citing Tukey 1949 as the source of Tukey HSD would be a citation error. The method registry needs the correct sources for the studentized-range test and for its unequal-sample-size (Tukey-Kramer) form; candidates from memory, NOT verified: Tukey's 1953 unpublished memorandum 'The problem of multiple comparisons' (reprinted in his Collected Works), Kramer (1956, Biometrics 12:307-310), and Hayter (1984, Annals of Statistics) for the proof that the unequal-n form is conservative."
+   },
+   {
+    "id": "shapiro-wilk-1965",
+    "citation": "Shapiro SS, Wilk MB (1965), An analysis of variance test for normality (complete samples). Biometrika 52(3-4):591-611.",
+    "doi": "10.1093/biomet/52.3-4.591",
+    "list_entry": "original list 10",
+    "evidence_type": "peer-reviewed method paper (derivation, coefficient and percentage-point tables, examples, a sampling comparison with other tests)",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "biomet%2F52.3-4.591.pdf",
+      "sha256": "10c571e5fe0850aefdd081ae8a69e64d14f2931ae97747cb069209ef80b0857c",
+      "pages_chars": "21 51203"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "PARTIALLY reviewed: the introduction and motivation (section 1 and the start of 2), the operational summary (section 3, text only), the opening and closing of the comparison study (section 5) and the concluding remarks (section 6). Not reviewed: the derivation and properties in section 2, the coefficient and percentage-point tables, the worked examples in section 4, and the power table.",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy the tables or text into the repository or redistribute the PDF.",
+    "relevance": [
+     "P4 normality diagnostic (primary source)",
+     "method registry citation and limits"
+    ],
+    "summary": "Introduces the W statistic for testing whether a complete sample is normal: the squared value of a weighted combination of the ordered observations divided by the usual sum of squares about the mean. It does not depend on location or scale, so the mean and variance need not be specified in advance; small values indicate non-normality. Coefficients and percentage points are tabulated for sample sizes up to 50, the percentage points coming from smoothed sampling results rather than exact theory. In the authors' sampling comparison at n = 20 (200 samples per alternative, described as indicative only), W was more sensitive than the chi-square, Kolmogorov-Smirnov and other tests against skewed and long-tailed alternatives. The authors state that W is sensitive to outliers, that tabulating coefficients is awkward for large samples, and that the test is meant as a supplement to normal probability plotting and not a substitute for it.",
+    "implication_for_product": "Primary citation for the Shapiro-Wilk diagnostic. Three design points follow: show a normal probability (Q-Q) plot of residuals alongside the statistic, as the authors intended; record the algorithm actually used, because the original tables stop at n = 50 and R's shapiro.test uses a later extension (Royston's, not verified here) with its own sample-size limits; and treat a low W as possibly reflecting outliers. Taken with Rasch 2011, the result is a stored diagnostic, not a gate that switches the analysis."
+   },
+   {
+    "id": "dunnett-1955",
+    "citation": "Dunnett CW (1955), A Multiple Comparison Procedure for Comparing Several Treatments with a Control. JASA 50(272):1096-1121.",
+    "doi": "10.1080/01621459.1955.10501294",
+    "list_entry": "G1",
+    "evidence_type": "peer-reviewed method paper (procedure, worked examples, theory, tables)",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "01621459.1955.10501294.pdf",
+      "sha256": "c8b55c9a123b455c4897b3f624631939d5a413c2cc7efa08b307f42c8e6c9d16",
+      "pages_chars": "28 48061"
+     }
+    ],
+    "reviewed_on": "2026-11-14",
+    "review_status": "2026-12-13 (owner permission): section II worked examples re-read (text layer, and the blood-count table as a rendered page image) for the published check; data transcribed outside the repository. Earlier: PARTIALLY reviewed: introduction, both worked examples (section II), the opening of the theory (section III) and the allocation section (section V), about 7 of 26 article pages. Not reviewed: most of section III, table construction (IV), the bioassay application (VI), the comparison with Paulson's decision procedure (VII) and the tables. Some formulas were garbled in text extraction.",
+    "license_status": "Copyrighted; read from a copy the user obtained through their own access. Do not copy the tables or text into the repository or redistribute the PDF.",
+    "relevance": [
+     "MVP Dunnett comparisons against a control (primary source)",
+     "P3 design guidance on control-group size",
+     "method registry citation"
+    ],
+    "summary": "Gives simultaneous confidence limits for the differences between each of p treatment means and a control mean, such that all p statements hold jointly with a stated probability (95% or 99%). Assumes independent, normally distributed observations with a common variance estimated from all groups. Because every comparison shares the control mean the comparisons are correlated, and the critical values come from a multivariate t distribution; the limits are narrower than Tukey's or Scheffe's when only comparisons with the control are wanted. Tables cover up to nine treatments with equal group sizes; with unequal sizes the stated probability is only approximate, and the two-sided tables are slightly conservative. Worked examples: fabric strength with three processes against a standard (3 per group, pooled variance 19 on 8 df) and blood counts with unequal groups (6, 4, 5). The allocation section concludes that, for joint confidence near 95% or higher, the control group should have about the square root of p times as many observations as each treatment group.",
+    "implication_for_product": "Primary citation for Dunnett comparisons, stored as differences with simultaneous intervals, one- or two-sided as chosen and recorded. The two worked examples are small published check cases for the R engine, subject to confirming the numbers against the PDF; note that modern software computes exact multivariate-t values for unequal group sizes, so its results will differ slightly from the paper's table-based approximations. The control-group allocation rule is usable design guidance in the P3/MVP design step. The method assumes a common variance, so it inherits the equal-variance question raised by Welch 1951."
+   },
+   {
+    "id": "kramer-1956",
+    "citation": "Kramer CY (1956), Extension of Multiple Range Tests to Group Means with Unequal Numbers of Replications. Biometrics 12(3):307-310.",
+    "doi": "10.2307/3001469",
+    "list_entry": "G18",
+    "access_status": "user-supplied full text (JSTOR copy)",
+    "user_files": [
+     {
+      "name": "https-:doi.org:10.2307:3001469.pdf",
+      "sha256": "2a9b19ffa005ff8666253faaf19949688028fc7fbdb2fbb0a7104bfd426fc2a8"
+     }
+    ],
+    "reviewed_on": "2026-11-15",
+    "license_status": "Copyrighted; JSTOR copy obtained through the user's own access, for personal non-commercial use. Do not copy text or tables into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed method note (proposal plus one worked example; no error-rate study)",
+    "review_status": "full text reviewed (4 article pages). Several formulas were garbled in text extraction; the adjustment was read from the worked example.",
+    "relevance": [
+     "P4 Tukey-Kramer comparisons with unequal group sizes (source of the adjustment)",
+     "method registry citation"
+    ],
+    "summary": "Extends multiple range tests from equal to unequal group sizes. For two means with group sizes n_i and n_j, the standard error of a single mean in the range test is replaced by one based on both sizes, equivalently scaling the observed difference by the square root of 2 n_i n_j / (n_i + n_j) before comparing it with the tabled significant range times the pooled error standard deviation. The worked example uses Duncan's new multiple range test (six treatments, n from 2 to 5, error df 16), and the author states the extension applies equally to the Newman-Keuls and Tukey tests by substituting their tables. With two means it reduces to the t-test. A referee is quoted that the extension is conservative; the paper does not evaluate error rates and notes that very unequal group sizes increase the chance of real differences within groups declared homogeneous.",
+    "implication_for_product": "Source of the unequal-n adjustment used by the Tukey-Kramer form of Tukey HSD, which R's TukeyHSD() applies when groups are unbalanced. It is not the source of Tukey's studentized-range test itself (still G20) and its own example is Duncan's procedure, which does not control the family-wise error rate; cite it only for the adjustment. Its conservativeness is established by Hayter 1984, not by this paper."
+   },
+   {
+    "id": "holm-1979",
+    "citation": "Holm S (1979), A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics 6(2):65-70. JSTOR stable URL https://www.jstor.org/stable/4615733 (no DOI).",
+    "doi": null,
+    "list_entry": "G2",
+    "access_status": "user-supplied full text (JSTOR copy)",
+    "user_files": [
+     {
+      "name": "holms.pdf",
+      "sha256": "db65ed2a26823b0603ca5dc2907fa82aa4b416a864383ea616dec262246c1b7f"
+     }
+    ],
+    "reviewed_on": "2026-11-15",
+    "license_status": "Copyrighted; JSTOR copy obtained through the user's own access, for personal non-commercial use. Do not copy text or tables into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed method paper (proof plus illustrative power examples)",
+    "review_status": "full text reviewed (6 article pages); some formulas garbled in extraction. The bibliographic details, previously recorded from memory, are now confirmed from the paper itself.",
+    "relevance": [
+     "P4/MVP multiplicity adjustment of p-values",
+     "method registry citation"
+    ],
+    "summary": "Defines the sequentially rejective Bonferroni procedure: order the n p-values, compare the smallest with alpha/n, the next with alpha/(n-1), and so on, stopping at the first that is not small enough. Proves it controls the probability of rejecting any true hypothesis at alpha for every combination of true hypotheses (strong family-wise control), using only the Boole inequality, so it applies to any test statistics and any dependence between them. It always rejects at least as much as the classical Bonferroni procedure, with a power gain that can be large when several hypotheses are clearly false (example: 0.565 versus 0.439). It does not give narrower simultaneous confidence intervals than Bonferroni. Also gives a weighted version for hypotheses of unequal importance, and compares it with Dunnett's procedure (slightly less powerful, but easy with unequal group sizes and one-sided comparisons).",
+    "implication_for_product": "Holm is a defensible general-purpose default for adjusting a family of p-values when no specialised procedure (Tukey, Dunnett) applies, and should replace plain Bonferroni. The result must record the family of hypotheses, the adjustment method and both raw and adjusted p-values. Because Holm gives no better simultaneous intervals than Bonferroni, intervals shown alongside Holm-adjusted p-values must be labelled as Bonferroni (or unadjusted) intervals, not as Holm intervals."
+   },
+   {
+    "id": "benjamini-hochberg-1995",
+    "citation": "Benjamini Y, Hochberg Y (1995), Controlling the False Discovery Rate: a Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B 57(1):289-300.",
+    "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+    "list_entry": "original list 7",
+    "access_status": "user-supplied full text (publisher copy via Oxford Academic)",
+    "user_files": [
+     {
+      "name": "Benjamini & Hochberg (1995), false discovery rate.pdf",
+      "sha256": "455a4440d68b6f574c7a1f1755fd088d7776109c50e10046068e0e889af3f49a"
+     }
+    ],
+    "reviewed_on": "2026-11-15",
+    "license_status": "Copyrighted (Royal Statistical Society); read from the user's own access. Do not copy text or figures into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed method paper (definition, proof, worked example, simulation study)",
+    "review_status": "full text reviewed (12 pages, including the appendix proof); Figure 1 not inspected and some formulas garbled in extraction.",
+    "relevance": [
+     "MVP multiplicity adjustment for many outcomes or screening",
+     "P4 result schema (error-rate type)"
+    ],
+    "summary": "Defines the false discovery rate (FDR): the expected proportion of rejected null hypotheses that are actually true, taken as 0 when nothing is rejected. When all nulls are true it equals the family-wise error rate (FWER), so controlling FDR gives FWER control only in that weak sense; otherwise FDR is no larger than FWER and its control allows more rejections. Procedure: order the m p-values and reject the k smallest, where k is the largest i with p(i) <= i q / m. Proved to control FDR at q for independent test statistics (the proof needs independence only among the true-null p-values). It is always at least as powerful as Hochberg's and Holm's FWER procedures. Worked example: 15 secondary end points of a 421-patient trial, where Bonferroni and Hochberg reject three hypotheses and FDR control at 0.05 rejects four, including mortality. Simulation with up to 64 independent z-tests showed large power gains (for example 0.42 versus 0.65 for 32 hypotheses all non-null). The authors position FDR for multiple end points, subgroups and screening, and FWER where any single false rejection would mislead the overall conclusion.",
+    "implication_for_product": "The adjustment choice is scientific, not cosmetic: the result must record which error rate is controlled (FWER strong, FWER weak, or FDR), the family, q or alpha, and raw and adjusted p-values, and the interface should explain when FDR is appropriate rather than offering it as a more powerful default. The paper's guarantee assumes independent tests; dependence (for example correlated outcomes in one study) needs a source for later variants, which is not yet in the evidence base. It provides no confidence intervals."
+   },
+   {
+    "id": "zimmerman-2004",
+    "citation": "Zimmerman DW (2004), A note on preliminary tests of equality of variances. British Journal of Mathematical and Statistical Psychology 57(1):173-181.",
+    "doi": "10.1348/000711004849222",
+    "list_entry": "G7",
+    "access_status": "user-supplied full text",
+    "user_files": [
+     {
+      "name": "https-:doi.org:10.1348:000711004849222.pdf",
+      "sha256": "52f788b2b5bf60cc0be13bcb5039aa100e4109e8cefe5fff5c073ac02222d10c"
+     }
+    ],
+    "reviewed_on": "2026-11-15",
+    "license_status": "Copyrighted (British Psychological Society); read from the user's own access. Do not copy tables or text into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed research article (simulation study, 50,000-200,000 replications per condition, normal data)",
+    "review_status": "full text reviewed (9 pages, all three tables); Figure 1 not inspected.",
+    "relevance": [
+     "P4 diagnostics",
+     "MVP method recommendation"
+    ],
+    "summary": "Treats 'run Levene's test, then Student's t if variances look equal, otherwise Welch's t' as one compound test and simulates its type I error with normal data, total n of 30 or 60, group-size ratios from 0.2 to 5 and standard-deviation ratios from 1 to 3. The compound procedure always fell between Student's t and Welch's t and was most distorted when the variance difference was slight rather than extreme (for example n = 10 and 50 with a standard-deviation ratio of 1.5 at alpha 0.05: Student 0.133, compound 0.088, Welch 0.051). Running Student's t only when Levene's test did not reject did not fix its error rate, and running Welch only when Levene rejected spoiled Welch's good behaviour. Making the pre-test more stringent made things worse; the inflation disappeared only with the pre-test at alpha 0.20. Concludes that unequal group sizes, not observed variance differences, are the warning sign, and that a separate-variances test should be used unconditionally when sample sizes are unequal.",
+    "implication_for_product": "Third independent simulation (with Rasch 2011 and Delacre 2017) against automatic test switching from a variance pre-test. The design step should flag unequal group sizes prominently, and the default two-group comparison should not depend on a Levene result. Normal data only and two groups only."
+   },
+   {
+    "id": "hayter-1984",
+    "citation": "Hayter AJ (1984), A Proof of the Conjecture that the Tukey-Kramer Multiple Comparisons Procedure is Conservative. Annals of Statistics 12(1):61-75.",
+    "doi": "10.1214/aos/1176346392",
+    "list_entry": "G19",
+    "access_status": "user-supplied full text (scanned JSTOR copy; also free to read on Project Euclid)",
+    "user_files": [
+     {
+      "name": "10.1214:aos:1176346392.pdf",
+      "sha256": "755a1cd250fd50e13f444d00a630e356c0dd679daeaebc0554b62782e49d98b4"
+     }
+    ],
+    "reviewed_on": "2026-11-15",
+    "license_status": "Copyrighted (Institute of Mathematical Statistics); free to read but no reuse licence. Do not copy text into the repository or redistribute the PDF.",
+    "evidence_type": "peer-reviewed mathematical proof",
+    "review_status": "PARTIALLY reviewed by OCR: section 1 (problem and history), the statement of the main theorem, and section 3 (extensions). The lemma-by-lemma proof in section 2 and the appendix were only skimmed; formulas were garbled by OCR.",
+    "relevance": [
+     "P4 Tukey-Kramer comparisons with unequal group sizes (validity)",
+     "MVP post-hoc comparisons after covariate or multi-factor models"
+    ],
+    "summary": "Proves the long-standing conjecture that the Tukey-Kramer procedure is conservative: for the one-way fixed-effects ANOVA with normal errors, a common variance and independent group means, simultaneous intervals for all pairwise differences that use the studentized range with the standard error based on (1/n_i + 1/n_j)/2 have joint coverage at least 1 - alpha for any unequal group sizes, and exactly 1 - alpha when sizes are equal. The introduction attributes the test and the unequal-n modification to Tukey's 1953 memorandum, with Kramer (1956) proposing the same modification independently for multiple range tests, and records that before this proof Miller (1966) had advised against the procedure. Section 3 notes that the extension to all contrasts follows, but that conservativeness of the analogous procedure for correlated means (for example adjusted means from analysis of covariance) remained unproved, with only the three-group case and the equal-variance-of-differences case settled.",
+    "implication_for_product": "Establishes that Tukey-Kramer intervals for the one-way design used in P4 do not exceed the nominal family-wise error rate when groups are unbalanced, under normality and equal variances. It does not cover unequal variances (Welch-type settings) or comparisons of correlated adjusted means from more complex models, which the MVP will offer through engines such as emmeans; for those the method registry must cite other sources or record the gap. Confirms Tukey 1953 (G20) as the origin of the test."
+   }
+  ]
+ },
+ "gap_candidates_open_access": {
+  "note": "Identified on 2026-11-13 to fill gaps in the evidence base. Existence, DOI and licence were checked; none has been read. Do not cite as evidence until reviewed.",
+  "references": [
+   {
+    "id": "crameri-2020-colour",
+    "citation": "Crameri F, Shephard GE, Heron PJ (2020), The misuse of colour in science communication. Nature Communications 11:5444.",
+    "doi": "10.1038/s41467-020-19160-7",
+    "pmcid": "PMC7595127",
+    "license_status": "CC BY 4.0 (Crossref and Europe PMC)",
+    "access_status": "legal open full text located, not retrieved",
+    "review_status": "NOT reviewed; metadata only",
+    "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+    "fills_gap": "colour and accessibility in figures",
+    "relevance": [
+     "P5",
+     "MVP palettes"
+    ]
+   },
+   {
+    "id": "soiland-reyes-2022-ro-crate",
+    "citation": "Soiland-Reyes S et al. (2022), Packaging research artefacts with RO-Crate. Data Science 5(2):97-138.",
+    "doi": "10.3233/DS-210053",
+    "pmcid": null,
+    "license_status": "CC BY 4.0 (Crossref)",
+    "access_status": "legal open full text located, not retrieved",
+    "review_status": "NOT reviewed; metadata only",
+    "metadata_verified": "2026-11-13: DOI resolves in Crossref to this title, authors and journal",
+    "fills_gap": "provenance and archive packaging",
+    "relevance": [
+     "P1 manifest",
+     "P6 archive"
+    ]
+   }
+  ]
+ },
+ "gap_candidates_standards": {
+  "note": "Standards and specifications to read. Only that each page responded (HTTP 200) on 2026-11-13 was checked; content, current version and licence were not.",
+  "items": [
+   {
+    "name": "W3C PROV-DM provenance data model",
+    "url": "https://www.w3.org/TR/prov-dm/",
+    "relevance": [
+     "P1",
+     "P6",
+     "MVP lineage"
+    ]
+   },
+   {
+    "name": "RO-Crate specification",
+    "url": "https://www.researchobject.org/ro-crate/specification",
+    "relevance": [
+     "P6 archive"
+    ]
+   },
+   {
+    "name": "UCUM, Unified Code for Units of Measure",
+    "url": "https://ucum.org/ucum",
+    "relevance": [
+     "MVP units (PRD v1.0 section 6.6)"
+    ]
+   },
+   {
+    "name": "Apache Parquet file format",
+    "url": "https://parquet.apache.org/docs/file-format/",
+    "relevance": [
+     "P2 storage"
+    ]
+   },
+   {
+    "name": "JCGM publications, including the GUM (JCGM 100) on measurement uncertainty",
+    "url": "https://www.bipm.org/en/committees/jc/jcgm/publications",
+    "relevance": [
+     "MVP uncertainty metadata",
+     "physical-science coverage"
+    ]
+   },
+   {
+    "name": "APA Journal Article Reporting Standards",
+    "url": "https://apastyle.apa.org/jars",
+    "relevance": [
+     "MVP reports"
+    ]
+   },
+   {
+    "name": "ARRIVE guidelines site",
+    "url": "https://arriveguidelines.org/arrive-guidelines",
+    "relevance": [
+     "P3",
+     "MVP reports"
+    ]
+   }
+  ]
+ },
+ "recent_broader_literature": {
+  "note": "Additional literature for broader methods and graphics coverage. Metadata and access routes were checked on 2026-11-13; these entries are not full-text reviews. Crameri et al. (2020) and Makin & Orban de Xivry (2019) remain in gap_candidates_open_access.",
+  "items": [
+   {
+    "id": "sterne-2009-multiple-imputation",
+    "citation": "Sterne JAC et al. (2009), Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. BMJ 338:b2393.",
+    "doi": "10.1136/bmj.b2393",
+    "full_text_url": "https://www.bmj.com/content/338/bmj.b2393",
+    "pmcid": "PMC2714692",
+    "access_status": "BMJ and PMC full-text locations identified; article page retrieved, full text not reviewed",
+    "license_status": "CC BY-NC (publisher page); do not reuse beyond license terms",
+    "metadata_verified": "2026-11-13: Crossref and OpenAlex title/DOI metadata; BMJ landing page",
+    "review_status": "NOT reviewed; metadata and access only",
+    "relevance": [
+     "P2 missingness states",
+     "P4 missing-data policy",
+     "MVP transparent reporting"
+    ]
+   },
+   {
+    "id": "lakens-2022-sample-size",
+    "citation": "Lakens D (2022), Sample Size Justification. Collabra: Psychology 8(1):33267.",
+    "doi": "10.1525/collabra.33267",
+    "full_text_url": "https://doi.org/10.1525/collabra.33267",
+    "access_status": "Open-access version indexed by OpenAlex; publisher page blocked automated retrieval (403); full text not retrieved",
+    "license_status": "CC BY reported by OpenAlex; verify the article's current license before reuse",
+    "metadata_verified": "2026-11-13: Crossref/OpenAlex title and DOI metadata",
+    "review_status": "NOT reviewed; metadata only",
+    "relevance": [
+     "future study planning",
+     "sample-size justification",
+     "reporting"
+    ]
+   },
+   {
+    "id": "jolliffe-cadima-2016-pca",
+    "citation": "Jolliffe IT, Cadima J (2016), Principal component analysis: a review and recent developments. Philosophical Transactions of the Royal Society A 374(2065):20150202.",
+    "doi": "10.1098/rsta.2015.0202",
+    "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/",
+    "pmcid": "PMC4792409",
+    "access_status": "PMC full-text page retrieved; not reviewed",
+    "license_status": "Not confirmed; do not assume reuse rights from PMC availability",
+    "metadata_verified": "2026-11-13: article page DOI/title/authors/year",
+    "review_status": "NOT reviewed; metadata and access only",
+    "relevance": [
+     "future multivariate analysis",
+     "dimension-reduction visualizations"
+    ]
+   },
+   {
+    "id": "burkner-2017-brms",
+    "citation": "Bürkner P-C (2017), brms: An R Package for Bayesian Multilevel Models Using Stan. Journal of Statistical Software 80(1):1-28.",
+    "doi": "10.18637/jss.v080.i01",
+    "full_text_url": "https://www.jstatsoft.org/article/view/v080i01",
+    "access_status": "Journal article and paper-file link identified; full text not reviewed",
+    "license_status": "Not confirmed in this pass",
+    "metadata_verified": "2026-11-13: JSS article page DOI/title/author/date",
+    "review_status": "NOT reviewed; metadata and access only",
+    "relevance": [
+     "future Bayesian multilevel models",
+     "process-boundary and result provenance requirements"
+    ]
+   },
+   {
+    "id": "burkner-2018-brms-advanced",
+    "citation": "Bürkner P-C (2018), Advanced Bayesian Multilevel Modeling with the R Package brms. The R Journal 10(1):395-411.",
+    "doi": "10.32614/RJ-2018-017",
+    "full_text_url": "https://journal.r-project.org/articles/RJ-2018-017/",
+    "access_status": "Open article page retrieved partially; not fully reviewed",
+    "license_status": "Not confirmed in this pass",
+    "metadata_verified": "2026-11-13: R Journal article page DOI/title/author/date",
+    "review_status": "NOT reviewed; metadata and partial page only",
+    "relevance": [
+     "future Bayesian multilevel models",
+     "distributional, nonlinear and multivariate models"
+    ]
+   },
+   {
+    "id": "vehtari-2021-rhat",
+    "citation": "Vehtari A et al. (2021), Rank-Normalization, Folding, and Localization: An Improved R-hat for Assessing Convergence of MCMC. Bayesian Analysis 16(2):667-718.",
+    "doi": "10.1214/20-BA1221",
+    "full_text_url": "https://doi.org/10.1214/20-BA1221",
+    "access_status": "Open Project Euclid record identified; publisher page blocked automated retrieval; full text not retrieved",
+    "license_status": "Not confirmed in this pass",
+    "metadata_verified": "2026-11-13: Crossref/OpenAlex title, journal and DOI metadata",
+    "review_status": "NOT reviewed; metadata only",
+    "relevance": [
+     "future MCMC convergence diagnostics",
+     "diagnostics distinct from scientific validity"
+    ]
+   },
+   {
+    "id": "allen-2019-raincloud",
+    "citation": "Allen M et al. (2019; version 2, 2021), Raincloud plots: a multi-platform tool for robust data visualization. Wellcome Open Research 4:63.",
+    "doi": "10.12688/wellcomeopenres.15191.2",
+    "full_text_url": "https://wellcomeopenresearch.org/articles/4-63/v2",
+    "access_status": "Version 2 full-text page identified; not reviewed",
+    "license_status": "CC BY 4.0 reported by Crossref",
+    "metadata_verified": "2026-11-13: Crossref title, version DOI, journal and license",
+    "review_status": "NOT reviewed; metadata and access only",
+    "relevance": [
+     "P5 distribution-plus-observation graphics",
+     "cross-platform renderer comparisons"
+    ]
+   },
+   {
+    "id": "eisner-2021-pseudoreplication",
+    "citation": "Eisner DA (2021), Pseudoreplication in physiology: More means less. The Journal of General Physiology 153(2):e202012826.",
+    "doi": "10.1085/jgp.202012826",
+    "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814346/",
+    "pmcid": "PMC7814346",
+    "access_status": "PMC full-text page retrieved; not reviewed",
+    "license_status": "CC BY-NC-SA; do not reuse text or figures in the product",
+    "metadata_verified": "2026-11-13: PMC article page DOI/title/authors/year",
+    "review_status": "NOT reviewed; metadata and access only",
+    "relevance": [
+     "P3 independent and nested units",
+     "P4 hierarchical analysis and warnings"
+    ]
+   },
+   {
+    "id": "ho-2019-estimation-graphics",
+    "citation": "Ho J et al. (2019), Moving beyond P values: data analysis with estimation graphics. Nature Methods 16:565-566.",
+    "doi": "10.1038/s41592-019-0470-3",
+    "preprint_doi": "10.1101/377978",
+    "full_text_url": "https://doi.org/10.1101/377978",
+    "access_status": "Journal version not open (OpenAlex: green OA only). Preprint 10.1101/377978 is free to read on bioRxiv; OpenAlex reports CC BY-ND for that copy, not confirmed on the preprint page.",
+    "license_status": "Preprint license not confirmed; use/cite the preprint version explicitly",
+    "metadata_verified": "2026-11-13: Crossref journal metadata and OpenAlex preprint location",
+    "review_status": "NOT reviewed; metadata only",
+    "relevance": [
+     "P4 estimation and uncertainty",
+     "P5 estimation graphics"
+    ],
+    "correction": "2026-11-15: preprint DOI corrected from 10.1101/574210, which Crossref identifies as an unrelated paper (Torres et al., quadriceps and hamstrings coactivation). Crossref records 10.1101/377978 as the preprint of 10.1038/s41592-019-0470-3; the preprint title differs slightly ('...Everyday data analysis with estimation plots')."
+   }
+  ]
+ },
+ "user_supplied_identified_not_reviewed": {
+  "identified_on": "2026-11-14",
+  "note": "Files the user downloaded to ~/Downloads on 2026-11-13 (23:05-23:46). Each was identified from its first page (text layer or OCR). None has been read, so none is evidence yet. Files stay outside the repository; publisher copies and books must not be redistributed.",
+  "items": [
+   {
+    "id": "wilkinson-2005-gog-frontmatter",
+    "citation": "Wilkinson L (2005), The Grammar of Graphics, 2nd ed. Springer.",
+    "doi": "10.1007/0-387-28695-0",
+    "kind": "book (front matter only)",
+    "list_entry": "G16",
+    "user_files": [
+     {
+      "name": "1.pdf",
+      "sha256": "48e50d5c723da3f263f0611fb905da2866af509b6deffdfd1a76ac413924f76b",
+      "pages_chars": "15 28987"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "Only 15 pages: title pages, preface and contents. The chapters are not in this file.",
+    "relevance": [
+     "MVP graph specification model"
+    ]
+   },
+   {
+    "id": "bolker-2008-emdr-book",
+    "citation": "Bolker BM (2008), Ecological Models and Data in R. Princeton University Press.",
+    "doi": null,
+    "kind": "book",
+    "list_entry": "new (book)",
+    "user_files": [
+     {
+      "name": "bolker 2009.pdf",
+      "sha256": "3988a812a147a34d4c505dacd37b56af92767da060597911ba1c0e5ccd311594",
+      "pages_chars": "516 939527"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "The file is a 516-page manuscript draft dated 29 August 2007, not the published edition; page numbers will differ from the printed book. Publication year and publisher are from memory, not verified.",
+    "relevance": [
+     "MVP modelling",
+     "non-biomedical coverage"
+    ]
+   },
+   {
+    "id": "goh-2019-learn-r",
+    "citation": "Goh Ming Hui E (2019), Learn R for Applied Statistics: With Data Visualizations, Regressions, and Statistics. Apress.",
+    "doi": "10.1007/978-1-4842-4200-1",
+    "kind": "book (introductory tutorial)",
+    "list_entry": "new (book)",
+    "user_files": [
+     {
+      "name": "978-1-4842-4200-1.pdf",
+      "sha256": "2029feb04044e57e2829d8ef82a28efe4783346c918a48f75d98010da414bc3e",
+      "pages_chars": "254 241041"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "254 pages. Year is from memory; check the copyright page. A tutorial text, so weaker as scientific evidence than method papers.",
+    "relevance": [
+     "P4 R usage"
+    ]
+   },
+   {
+    "id": "okoye-hosseini-2024-r-programming",
+    "citation": "Okoye K, Hosseini S (2024), R Programming: Statistical Data Analysis in Research. Springer.",
+    "doi": "10.1007/978-981-97-3385-9",
+    "kind": "book",
+    "list_entry": "new (book)",
+    "user_files": [
+     {
+      "name": "978-981-97-3385-9.pdf",
+      "sha256": "fd6bfa3122eac2812227a5d0ea57235d70ac7997194a92f8257eb3bf933a339e",
+      "pages_chars": "314 517163"
+     },
+     {
+      "name": "978-981-97-3385-9.epub",
+      "sha256": "c828df8b92a3e27a821c765748e2693b036e9c259650a581e16d4121a7dd565f",
+      "pages_chars": null
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "314 pages; PDF and EPUB of the same book. Year is from memory; check the copyright page. No open-access statement was found in the text.",
+    "relevance": [
+     "P4 R usage",
+     "MVP method coverage"
+    ]
+   },
+   {
+    "id": "anderson-2005-archives",
+    "citation": "Anderson RG, Greene WH, McCullough BD, Vinod HD (2005, revised), The Role of Data & Program Code Archives in the Future of Economic Research. Federal Reserve Bank of St. Louis working paper 2005-014.",
+    "doi": null,
+    "kind": "working paper (not peer-reviewed in this form)",
+    "list_entry": "not on the list",
+    "user_files": [
+     {
+      "name": "2005-014.pdf",
+      "sha256": "69a6915cf42dd55ace331f6bb975448486d849ab94cd68d2a54f283c10955127",
+      "pages_chars": "26 76314"
+     },
+     {
+      "name": "2005-014 (1).pdf",
+      "sha256": "69a6915cf42dd55ace331f6bb975448486d849ab94cd68d2a54f283c10955127",
+      "pages_chars": "26 76314"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "Two identical copies. This is not McCullough 1998 (G9), which is still missing. Useful as an economics source on replication archives.",
+    "relevance": [
+     "P6 archive",
+     "MVP reproducibility",
+     "non-biomedical coverage"
+    ]
+   },
+   {
+    "id": "stata-stb-25-1995",
+    "citation": "Stata Technical Bulletin STB-25 (May 1995), including insert sg35, 'Robust tests for the equality of variances'.",
+    "doi": null,
+    "kind": "software user bulletin (not a peer-reviewed article)",
+    "list_entry": "not on the list",
+    "user_files": [
+     {
+      "name": "Robust_tests_for_the_equality_of_variances.pdf",
+      "sha256": "93b51a462d5e6ff50d02a54b97b8283a12dd14d085eb349a395f5dc9e3ae26e8",
+      "pages_chars": "32 74490"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "This is not Brown & Forsythe 1974 (G3), which is still missing. It describes Stata's implementation of the Levene and Brown-Forsythe tests.",
+    "relevance": [
+     "P4 variance diagnostic implementation"
+    ]
+   },
+   {
+    "id": "biometrics-2009-book-reviews",
+    "citation": "Book reviews section, Biometrics 65:660-673 (June 2009), including Fewster's review of Bolker, Ecological Models and Data in R.",
+    "doi": "10.1111/j.1541-0420.2009.01247_11.x",
+    "kind": "book review",
+    "list_entry": "not on the list",
+    "user_files": [
+     {
+      "name": "Biometrics - 2009 - Fewster - Ecological Models and Data in R by BOLKER  B  M.pdf",
+      "sha256": "d02496bddada0f23287b8e315ae81444ca5268e201fb118a5838856bcee3b645",
+      "pages_chars": "14 84287"
+     },
+     {
+      "name": "Biometrics - 2009 - Fewster - Ecological Models and Data in R by BOLKER  B  M (1).pdf",
+      "sha256": "d02496bddada0f23287b8e315ae81444ca5268e201fb118a5838856bcee3b645",
+      "pages_chars": "14 84287"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "Two identical copies. A review of the Bolker book, not a source in itself.",
+    "relevance": []
+   },
+   {
+    "id": "shin-park-2024-gumbel",
+    "citation": "Shin Y, Park J-S (2024), Generalized Gumbel model for r-largest order statistics, with an application to peak streamflow. Scientific Reports.",
+    "doi": "10.1038/s41598-024-83273-y",
+    "kind": "peer-reviewed research article (marked OPEN in the file)",
+    "list_entry": "not on the list",
+    "user_files": [
+     {
+      "name": "s41598-024-83273-y.pdf",
+      "sha256": "94498b2f8afb8499573996b3306e80971fdc008430970bff22673a69be03c897",
+      "pages_chars": "16 61251"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "Extreme-value hydrology; no connection to the current requirements was identified. Kept on record; say if it was meant for a specific purpose.",
+    "relevance": []
+   },
+   {
+    "id": "psych-2012-pls-path",
+    "citation": "Article in Psychology 3(5):428-439 (2012, SciRP): The Relationship among Paternal Psychological Control and Adolescents' Perfectionism and Self-Esteem: A Partial Least Squares Path Analysis.",
+    "doi": "10.4236/psych.2012.35061",
+    "kind": "journal article",
+    "list_entry": "not on the list",
+    "user_files": [
+     {
+      "name": "psych20120500009_14776982.pdf",
+      "sha256": "40cdd0150b04ae5aa5488300d01c4121d59c80223bcf3a197fda9dfb23dccd70",
+      "pages_chars": "12 70143"
+     }
+    ],
+    "review_status": "NOT reviewed; identified from the title page only",
+    "note": "An applied study, not a methods source; author names were not captured. No connection to the current requirements was identified.",
+    "relevance": []
+   }
+  ]
+ },
+ "tukey_hsd_source_check": {
+  "checked_on": "2026-11-14",
+  "finding": "Tukey 1949 (doi:10.2307/3001913) describes a gap/straggler/F-test grouping procedure, not the studentized-range all-pairs test (Tukey HSD) used in PRD v1.1 P4 and by R's TukeyHSD().",
+  "verified_candidates": [
+   {
+    "citation": "Kramer CY (1956), Extension of Multiple Range Tests to Group Means with Unequal Numbers of Replications. Biometrics 12(3):307-310.",
+    "doi": "10.2307/3001469",
+    "access": "User-supplied PDF received 2026-11-14; not reviewed. License/reuse status remains unverified.",
+    "role": "unequal-sample-size form (Tukey-Kramer)"
+   },
+   {
+    "citation": "Hayter AJ (1984), A Proof of the Conjecture that the Tukey-Kramer Multiple Comparisons Procedure is Conservative. Annals of Statistics 12(1):61-75.",
+    "doi": "10.1214/aos/1176346392",
+    "access": "Free to read on Project Euclid (OpenAlex: bronze open access, no reuse licence); user-supplied PDF received 2026-11-14 and not reviewed.",
+    "role": "proof that the unequal-n form does not exceed the nominal family-wise error rate"
+   }
+  ],
+  "unverified": [
+   {
+    "citation": "Tukey JW (1953), The problem of multiple comparisons. Unpublished memorandum, Princeton University; reprinted in Braun HI (ed.) (1994), The Collected Works of John W. Tukey, Vol. VIII: Multiple Comparisons 1948-1983, Chapman & Hall.",
+    "note": "Crossref returned only book reviews of the Collected Works volume, which confirm the volume exists; the memorandum and its page range were not located."
+   }
+  ],
+  "status_2026_11_15": "Kramer 1956 and Hayter 1984 reviewed (see user_supplied_full_text). Hayter's introduction confirms that the studentized-range test and the unequal-n modification originate in Tukey's 1953 memorandum (G20, still not obtained) and that Kramer 1956 proposed the same modification independently, in the context of multiple range tests.",
+  "g20_book_lookup_2026_11_15": {
+   "book": "Braun HI (ed.) (1994), The Collected Works of John W. Tukey, Volume VIII: Multiple Comparisons, 1948-1983. Chapman & Hall/CRC, New York/London. 560 pp.",
+   "isbn": [
+    "0-412-05121-4",
+    "978-0-412-05121-0"
+   ],
+   "doi": null,
+   "catalogue_records": [
+    {
+     "source": "Open Library edition record (from an Amazon source record)",
+     "url": "https://openlibrary.org/books/OL7478173M",
+     "note": "Chapman & Hall/CRC, May 15 1994, 560 pages. Automated access was redirected to a human-verification page; open in a browser."
+    },
+    {
+     "source": "Open Library edition record",
+     "url": "https://openlibrary.org/books/OL9471685M",
+     "note": "Same title listed under Van Nostrand Reinhold, March 1993, ISBN 0-442-01622-0, OCLC 232495944. Relationship to the 1994 Chapman & Hall edition not verified."
+    },
+    {
+     "source": "WorldCat ISBN search (library holdings)",
+     "url": "https://search.worldcat.org/search?q=bn:9780412051210",
+     "note": "Rate-limited (HTTP 429) for automated requests; not verified."
+    }
+   ],
+   "free_copy": "None found: no Internet Archive scan matched the ISBN, and Google Books returned no record. Library copy or interlibrary loan needed.",
+   "published_reviews": [
+    "10.2307/2291036 (JASA 1994)",
+    "10.2307/1269652 (Technometrics 1995)",
+    "10.2307/2533351 (Biometrics 1995)",
+    "10.2307/2983453 (JRSS 1995)"
+   ],
+   "pointer_from_reviewed_source": "Hayter 1984 quotes the memorandum at 'Tukey, 1953, page 39' (memorandum pagination, not the book's).",
+   "memorandum_pages": "pp. 1-300 of Vol. VIII, per Braun's chapter in Bennett & von Davier (2017, doi:10.1007/978-3-319-58689-2), which also states the reprint is a corrected, complete version prepared by Braun with ETS colleagues."
+  },
+  "alternatives_2026_11_15": {
+   "reason": "No legal PDF of Braun (ed.) 1994, Collected Works Vol. VIII, could be found. These sources document the content of Tukey's 1953 memorandum or the Tukey HSD procedure as implemented. DOIs checked in Crossref; access checked in OpenAlex.",
+   "r_documentation": "R 4.5.2 help for stats::TukeyHSD cites Miller (1981) and Yandell (1997); the help for ptukey/qtukey cites Copenhaver & Holland (1988) and Odeh & Evans (1974, AS 70). The TukeyHSD help describes its unequal-n adjustment only as producing 'sensible intervals for mildly unbalanced designs'.",
+   "sources": [
+    {
+     "citation": "Benjamini Y, Braun HI (2002), John W. Tukey's contributions to multiple comparisons. Annals of Statistics 30(6):1576-1594.",
+     "doi": "10.1214/aos/1043351247",
+     "access": "free to read on Project Euclid (bronze); automated download blocked, open in a browser",
+     "why": "Written by the editor of Vol. VIII; best substitute for describing what the 1953 memorandum contains. Not yet read."
+    },
+    {
+     "citation": "Benjamini Y, Braun HI (2002), John Tukey's contributions to multiple comparisons. ETS Research Report Series.",
+     "doi": "10.1002/j.2333-8504.2002.tb01891.x",
+     "access": "free to read on Wiley (bronze); automated download returned 403",
+     "why": "Report version of the same paper."
+    },
+    {
+     "citation": "Keselman HJ, Rogan JC (1977), The Tukey multiple comparison test: 1953-1976. Psychological Bulletin 84(5):1050-1056.",
+     "doi": "10.1037/0033-2909.84.5.1050",
+     "access": "closed; already in the user's Downloads",
+     "why": "Review of the test's first 23 years. Not yet read."
+    },
+    {
+     "citation": "Hayter AJ (1984), Annals of Statistics 12(1):61-75.",
+     "doi": "10.1214/aos/1176346392",
+     "access": "already reviewed (partial)",
+     "why": "States the procedure, attributes it and the unequal-n form to Tukey (1953), quotes the memorandum's conservativeness conjecture."
+    },
+    {
+     "citation": "Hsu JC (1996), Multiple Comparisons: Theory and Methods. Chapman & Hall/CRC (also distributed by Springer US).",
+     "doi": "10.1201/b15074 ; 10.1007/978-1-4899-7180-7",
+     "access": "closed; possibly available through the user's institutional SpringerLink or CRC access",
+     "why": "Standard textbook treatment of all-pairwise comparisons."
+    },
+    {
+     "citation": "Miller RG Jr (1981), Simultaneous Statistical Inference, 2nd ed. Springer.",
+     "doi": "10.1007/978-1-4613-8122-8",
+     "access": "closed; possibly available through institutional SpringerLink",
+     "why": "Cited by R's TukeyHSD help."
+    },
+    {
+     "citation": "Yandell BS (1997), Practical Data Analysis for Designed Experiments. Chapman & Hall (Springer US).",
+     "doi": "10.1007/978-1-4899-3035-4",
+     "access": "closed; possibly available through institutional SpringerLink",
+     "why": "Cited by R's TukeyHSD help."
+    },
+    {
+     "citation": "Hochberg Y, Tamhane AC (1987), Multiple Comparison Procedures. Wiley.",
+     "doi": "10.1002/9780470316672",
+     "access": "closed",
+     "why": "Standard reference monograph."
+    },
+    {
+     "citation": "Hothorn T, Bretz F, Westfall P (2008), Simultaneous inference in general parametric models. Biometrical Journal 50(3):346-363.",
+     "doi": "10.1002/bimj.200810425",
+     "access": "open repository copy at LMU (doi:10.5282/ubm/epub.2120); also the multcomp vignette on CRAN",
+     "why": "Tukey-type all-pairwise comparisons for correlated estimates in general models: covers the gap Hayter 1984 left open for adjusted means."
+    },
+    {
+     "citation": "Copenhaver MD, Holland BS (1988), Computation of the distribution of the maximum studentized range statistic... Journal of Statistical Computation and Simulation 30:1-15.",
+     "doi": "10.1080/00949658808811082",
+     "access": "closed",
+     "why": "Algorithm behind R's ptukey; relevant to numerical validation of the studentized range."
+    },
+    {
+     "citation": "NIST/SEMATECH e-Handbook of Statistical Methods, section 7.4.7.1 'Tukey's method'.",
+     "doi": null,
+     "url": "https://www.itl.nist.gov/div898/handbook/prc/section4/prc471.htm",
+     "access": "free; US government work (page loads, checked 2026-11-15)",
+     "why": "Accessible, non-peer-reviewed reference stating the method and that it is exact for equal and conservative for unequal sample sizes."
+    }
+   ],
+   "citation_practice": "Until the memorandum itself is read, cite Tukey (1953) only as a secondary citation, e.g. 'Tukey (1953, unpublished; reprinted in Braun 1994), as described in Benjamini & Braun (2002) and Hayter (1984)'."
+  }
+ },
+ "user_supplied_downloads_2026_11_14": {
+  "received_on": "2026-11-14",
+  "checked_through": "23:51 local time",
+  "note": "Seventeen research PDFs have been recorded across the 2026-11-14 checks: fifteen match listed sources and two are related but not the exact listed citations. Files remain outside the repository. Metadata/title matching is based on embedded PDF metadata or DOI metadata. These files have not been reviewed and must not be used as evidence. Checksums are recorded for identity only.",
+  "items": [
+   {
+    "citation": "Holm S (1979), A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6(2):65-70.",
+    "doi": null,
+    "list_entry": "G2",
+    "file": "holms.pdf",
+    "sha256": "db65ed2a26823b0603ca5dc2907fa82aa4b416a864383ea616dec262246c1b7f",
+    "identification": "Embedded PDF title metadata matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Hayter AJ (1984), A Proof of the Conjecture that the Tukey-Kramer Multiple Comparisons Procedure is Conservative. Annals of Statistics 12(1):61-75.",
+    "doi": "10.1214/aos/1176346392",
+    "list_entry": "G19",
+    "file": "10.1214:aos:1176346392.pdf",
+    "sha256": "755a1cd250fd50e13f444d00a630e356c0dd679daeaebc0554b62782e49d98b4",
+    "identification": "DOI-based filename; PDF title metadata unavailable.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Kramer CY (1956), Extension of Multiple Range Tests to Group Means with Unequal Numbers of Replications. Biometrics 12(3):307-310.",
+    "doi": "10.2307/3001469",
+    "list_entry": "G18",
+    "file": "https-:doi.org:10.2307:3001469.pdf",
+    "sha256": "2a9b19ffa005ff8666253faaf19949688028fc7fbdb2fbb0a7104bfd426fc2a8",
+    "identification": "Embedded PDF title metadata matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Gelman A, Stern H (2006), The Difference Between 'Significant' and 'Not Significant' is not Itself Statistically Significant. The American Statistician 60(4):328-331.",
+    "doi": "10.1198/000313006X152649",
+    "list_entry": "6",
+    "file": "https-:doi.org:10.1198:000313006X152649.pdf",
+    "sha256": "6679d7a66408dd7e5575bf444573b08512918be21c07f523b06fb869d7981c45",
+    "identification": "Embedded PDF title and author metadata match.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Keselman HJ, Rogan JC (1977), The Tukey multiple comparison test: 1953-1976. Psychological Bulletin 84(5):1050-1056.",
+    "doi": "10.1037/0033-2909.84.5.1050",
+    "list_entry": "not an exact match; related historical source",
+    "file": "https-::doi.org:10.1037:0033-2909.84.5.1050.pdf",
+    "sha256": "5bc23efd8e816977e9e8bfff4c8dfd8f2d073ad92414db8f337a7a326a6fe054",
+    "identification": "Crossref DOI metadata identifies this as Keselman & Rogan (1977), not Zimmerman (2004).",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "McCullough BD (1998), Assessing the Reliability of Statistical Software: Part I. The American Statistician 52(4):358-366.",
+    "doi": "10.1080/00031305.1998.10480597",
+    "list_entry": "G9",
+    "file": "https-::doi.org:10.1080:00031305.1998.10480597.pdf",
+    "sha256": "bc43d5643ac7d9de23f7984baf138d5402a6e6c07d939d0b0df5d8985613b882",
+    "identification": "DOI-based filename; PDF title metadata unavailable.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Hurlbert SH (1984), Pseudoreplication and the Design of Ecological Field Experiments. Ecological Monographs 54(2):187-211.",
+    "doi": "10.2307/1942661",
+    "list_entry": "1",
+    "file": "https-:doi.org:10.2307:1942661.pdf",
+    "sha256": "c040d4eb465dc87c650ef42894551dc4fa8d71a171fa5815a565d2348ae4a83d",
+    "identification": "Embedded PDF title metadata matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Benjamini Y, Hochberg Y (1995), Controlling the False Discovery Rate: a Practical and Powerful Approach to Multiple Testing. JRSS Series B 57(1):289-300.",
+    "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+    "list_entry": "7",
+    "file": "Benjamini & Hochberg (1995), false discovery rate.pdf",
+    "sha256": "455a4440d68b6f574c7a1f1755fd088d7776109c50e10046068e0e889af3f49a",
+    "identification": "Embedded PDF title metadata matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Amrhein V, Greenland S, McShane B (2019), Scientists rise up against statistical significance. Nature 567:305-307.",
+    "doi": "10.1038/d41586-019-00857-9",
+    "list_entry": "5",
+    "file": "d41586-019-00857-9.pdf",
+    "sha256": "1ac3fa068e1ea05a82860148252fbc549c3b88d65cc5f8a27ef20cdc6eb6ee6b",
+    "identification": "DOI-based filename.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Lane DM et al. (2009), Designing Better Graphs by Including Distributional Information and Integrating Words, Numbers, and Images. Psychological Methods 14(3):239-257.",
+    "doi": "10.1037/a0016620",
+    "list_entry": "14",
+    "file": "https-:doi.org:10.1037:a0016620.pdf",
+    "sha256": "1910538f3a4b4cc4e374bb6c84133102dc615eefab5d4dd4e5e1a09f6d3c3662",
+    "identification": "DOI-based filename.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Peng RD (2011), Reproducible Research in Computational Science. Science 334(6060):1226-1227.",
+    "doi": "10.1126/science.1213847",
+    "list_entry": "16",
+    "file": "DOI- 10.1126:science.1213847.pdf",
+    "sha256": "41ffccb1e1b5c7a30d2b1b6cbb4f216e280394debd36363933d53b2190dd52d7",
+    "identification": "DOI-based filename.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Drummond GB, Vowler SL (2011), Show the data, don't conceal them. Advances in Physiology Education 35(2):130-132.",
+    "doi": "10.1152/advan.00009.2011",
+    "list_entry": "15 (parallel publication; not the cited Journal of Physiology version)",
+    "file": "10.1152:advan.00009.2011.pdf",
+    "sha256": "ebaaf2b7aad459bb197ca4b641d5105a0a7d69a26f00732ef667ab9045e8ab05",
+    "identification": "Crossref DOI metadata matches title, authors, journal and pages; this is a distinct publication from DOI 10.1113/jphysiol.2011.205062.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "McCullough BD, Heiser DA (2008), On the accuracy of statistical procedures in Microsoft Excel 2007. Computational Statistics & Data Analysis 52(10):4570-4578.",
+    "doi": "10.1016/j.csda.2008.03.004",
+    "list_entry": "G10",
+    "file": "https-::doi.org:10.1016:j.csda.2008.03.004.pdf",
+    "sha256": "ad90dc259ec186a1e68d3531a8d3a304d30d8da0dc17e6da57ca75b3a209033d",
+    "identification": "DOI-based filename.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Rubin DB (1976), Inference and missing data. Biometrika 63(3):581-592.",
+    "doi": "10.1093/biomet/63.3.581",
+    "list_entry": "G13",
+    "file": "https-::doi.org:10.1093:biomet:63.3.581.pdf",
+    "sha256": "74faf8de1d095d65b93f6cb6608816e32babdfe599174d0e9ddd12ab53d23fb5",
+    "identification": "DOI-based filename.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Wickham H (2010), A Layered Grammar of Graphics. Journal of Computational and Graphical Statistics 19(1):3-28.",
+    "doi": "10.1198/jcgs.2009.07098",
+    "list_entry": "G15",
+    "file": "https-::doi.org:10.1198:jcgs.2009.07098.pdf",
+    "sha256": "6d717dcd1fb23dc066e4a3c0a0edec21c57e9b2a3e5d2378b44b911c6fa7a10b",
+    "identification": "Embedded PDF title matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Zimmerman DW (2004), A note on preliminary tests of equality of variances. British Journal of Mathematical and Statistical Psychology 57(1):173-181.",
+    "doi": "10.1348/000711004849222",
+    "list_entry": "G7",
+    "file": "https-:doi.org:10.1348:000711004849222.pdf",
+    "sha256": "52f788b2b5bf60cc0be13bcb5039aa100e4109e8cefe5fff5c073ac02222d10c",
+    "identification": "Embedded PDF title metadata matches.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Wilkinson L (2005), The Grammar of Graphics, 2nd ed. Springer.",
+    "doi": "10.1007/0-387-28695-0",
+    "list_entry": "G16",
+    "kind": "book",
+    "file": "https-:doi.org:10.1007:0-387-28695-0.pdf",
+    "sha256": "f5e33be36bbdfbf548ad2010fdbeb70f7c4f5c6951fabecfef15c27a3425a3c4",
+    "pages": 693,
+    "identification": "DOI-based filename; full-length 693-page PDF, replacing the previously recorded 15-page front-matter file.",
+    "review_status": "NOT reviewed"
+   }
+  ]
+ },
+ "user_supplied_downloads_2026_11_15": {
+  "received_on": "2026-11-15",
+  "checked_through": "22:27 local time",
+  "note": "The exact Journal of Physiology version of Drummond & Vowler (2011) was added to ~/Downloads. It has not been reviewed; file remains outside the repository.",
+  "items": [
+   {
+    "citation": "Drummond GB, Vowler SL (2011), Show the data, don't conceal them. The Journal of Physiology 589(8):1861-1863.",
+    "doi": "10.1113/jphysiol.2011.205062",
+    "list_entry": "15",
+    "file": "https-::doi.org:10.1113:jphysiol.2011.205062.pdf",
+    "sha256": "b98729758707004b1c4a5bc282dc404e08fd5e2952c9447a0fb382da038ada07",
+    "pages": 3,
+    "identification": "Embedded PDF title metadata matches; DOI metadata verifies citation.",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Minion: A C++ and Python Library for Single-Objective Optimization (Journal of Open Source Software)",
+    "doi": "10.21105/joss.10145 (inferred from the file name; not checked against Crossref)",
+    "file": "joss.10145.pdf",
+    "sha256": "5ffee70dc7c66da33fd728203c3f3474d9eed673ddfec87cfab1264ff57691b1",
+    "pages": 7,
+    "list_entry": "not on any list",
+    "review_status": "NOT reviewed; identified from the embedded PDF title only",
+    "note": "Software papers outside the product's statistics/graphics scope. Possibly downloaded as examples of JOSS papers (the README names JOSS as a possible future venue); relevance to be confirmed by the owner."
+   },
+   {
+    "citation": "mlrl-testbed: A command line utility for tabular machine learning experiments (Journal of Open Source Software)",
+    "doi": "10.21105/joss.10609 (inferred from the file name; not checked against Crossref)",
+    "file": "joss.10609.pdf",
+    "sha256": "db68ddf24e7e66907affb2b24f2e462a01b1d346caaa441d3b8ddb0b97913edb",
+    "pages": 5,
+    "list_entry": "not on any list",
+    "review_status": "NOT reviewed; identified from the embedded PDF title only",
+    "note": "Software papers outside the product's statistics/graphics scope. Possibly downloaded as examples of JOSS papers (the README names JOSS as a possible future venue); relevance to be confirmed by the owner."
+   },
+   {
+    "citation": "PPanGGOLiN V2: technical enhancement and extended functionalities for prokaryotic pangenome analysis (Journal of Open Source Software)",
+    "doi": "10.21105/joss.11101 (inferred from the file name; not checked against Crossref)",
+    "file": "joss.11101.pdf",
+    "sha256": "ad0117e99a36fc586e09c0d966392aaea450772ce077a358639aa4e098747492",
+    "pages": 8,
+    "list_entry": "not on any list",
+    "review_status": "NOT reviewed; identified from the embedded PDF title only",
+    "note": "Software papers outside the product's statistics/graphics scope. Possibly downloaded as examples of JOSS papers (the README names JOSS as a possible future venue); relevance to be confirmed by the owner."
+   },
+   {
+    "citation": "Miller RG Jr (1981), Simultaneous Statistical Inference, 2nd ed. Springer-Verlag, New York.",
+    "doi": "10.1007/978-1-4613-8122-8",
+    "file": "10.1007:978-1-4613-8122-8.pdf",
+    "sha256": "2e3c2323855cf549095a23f17da4b995ccbc61705a28dcdc6a80e389942d0bbf",
+    "pages": 310,
+    "list_entry": "Tukey HSD alternative (cited by R's TukeyHSD help)",
+    "review_status": "NOT reviewed; title and copyright pages identified",
+    "note": "Copyrighted Springer book from the user's access; do not redistribute."
+   },
+   {
+    "citation": "Benjamini Y, Braun HI (2002), John W. Tukey's contributions to multiple comparisons. Annals of Statistics 30(6):1576-1594.",
+    "doi": "10.1214/aos/1043351247",
+    "file": "DOI- 10.1214:aos:1043351247.pdf",
+    "sha256": "29a1a11413ee49eac2f69203d1d4bf9582a215e25919a51af7d40faf2ca077c0",
+    "pages": 19,
+    "list_entry": "Tukey HSD alternative (best substitute for the 1953 memorandum)",
+    "review_status": "NOT reviewed; identified from file name and page count",
+    "note": "Free to read on Project Euclid; no reuse licence."
+   },
+   {
+    "citation": "Beall G (1942), The transformation of data from entomological field experiments so that the analysis of variance becomes applicable. Biometrika 32(3-4):243-262.",
+    "doi": "10.1093/biomet/32.3-4.243",
+    "file": "10.1093:biomet:32.3-4.243.pdf",
+    "sha256": "5901387e7baf4b45fdb6b66c153dabf85afae1ef491d542b946c46f205647bbb",
+    "pages": 20,
+    "list_entry": "source paper for the r-insectsprays dataset candidate",
+    "review_status": "NOT reviewed"
+   },
+   {
+    "citation": "Bennett RE, von Davier M (eds.) (2017), Advancing Human Assessment: The Methodological, Psychological and Policy Contributions of ETS. Springer (Methodology of Educational Measurement and Assessment).",
+    "doi": "10.1007/978-3-319-58689-2",
+    "file": "Tukey (1953), \"The problem of multiple comparisons\", in his Collected Works, Vol. VIII (1994).pdf",
+    "sha256": "d4e1d933ec1624d53de9cdf72a56d8af9aac6366f4639550d962a8f19f815c24",
+    "pages": 717,
+    "list_entry": "MISNAMED FILE: not Tukey's Collected Works",
+    "license_status": "Open access, CC BY-NC 4.0 (stated on the copyright page)",
+    "review_status": "NOT reviewed except one paragraph: Braun's chapter (book pp. 181-182) says Braun and ETS colleagues prepared a corrected, complete version of Tukey's never-published 1953 manuscript for Collected Works Vol. VIII, where it occupies pp. 1-300.",
+    "note": "Despite its file name, this does not contain the memorandum. Useful only as a pointer and for the page range."
+   },
+   {
+    "citation": "Publisher preview of Handbook of Multiple Comparisons (CRC Press, e-ISBN 978-0-429-63388-1).",
+    "doi": null,
+    "file": "preview-9780429633881_A41880533.pdf",
+    "sha256": "b0ffbba54c101a045c5135f2554874d7eb60ceeff359092fa877dcf5a5ab3436",
+    "pages": 42,
+    "list_entry": "not on any list",
+    "review_status": "NOT reviewed; preview pages only (likely front matter and a sample chapter); editors and year not checked"
+   }
+  ]
+ },
+ "direct_access_check_2026_11_15": {
+  "checked_on": "2026-11-15",
+  "method": "OpenAlex works API by DOI (no e-mail or personal data sent). 'is_oa' means a legal free-to-read copy is indexed; 'license' is OpenAlex's reading of that copy and must be confirmed on the article itself before reuse. Nothing was downloaded in this check.",
+  "results": [
+   {
+    "doi": "10.1128/aem.01033-24",
+    "title": "A host of issues: pseudoreplication in host–microbiota studies",
+    "year": 2024,
+    "venue": "Applied and Environmental Microbiology",
+    "is_oa": true,
+    "oa_status": "green",
+    "license": null,
+    "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337823/pdf/aem.01033-24.pdf"
+   },
+   {
+    "doi": "10.1371/journal.pcbi.1003833",
+    "title": "Ten Simple Rules for Better Figures",
+    "year": 2014,
+    "venue": "PLoS Computational Biology",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "public-domain",
+    "oa_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003833&type=printable"
+   },
+   {
+    "doi": "10.18637/jss.v059.i10",
+    "title": "Tidy Data",
+    "year": 2014,
+    "venue": "Journal of Statistical Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.18637/jss.v059.i10"
+   },
+   {
+    "doi": "10.1371/journal.pcbi.1003285",
+    "title": "Ten Simple Rules for Reproducible Computational Research",
+    "year": 2013,
+    "venue": "PLoS Computational Biology",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003285&type=printable"
+   },
+   {
+    "doi": "10.1371/journal.pcbi.1005510",
+    "title": "Good enough practices in scientific computing",
+    "year": 2017,
+    "venue": "PLoS Computational Biology",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1005510&type=printable"
+   },
+   {
+    "doi": "10.1038/sdata.2016.18",
+    "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+    "year": 2016,
+    "venue": "Scientific Data",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://www.nature.com/articles/sdata201618.pdf"
+   },
+   {
+    "doi": "10.21105/joss.03262",
+    "title": "DataLad: distributed system for joint management of code, data, and their relationship",
+    "year": 2021,
+    "venue": "The Journal of Open Source Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://joss.theoj.org/papers/10.21105/joss.03262.pdf"
+   },
+   {
+    "doi": "10.1038/s41592-019-0686-2",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "year": 2020,
+    "venue": "Nature Methods",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.1038/s41592-019-0686-2"
+   },
+   {
+    "doi": "10.21105/joss.03021",
+    "title": "seaborn: statistical data visualization",
+    "year": 2021,
+    "venue": "The Journal of Open Source Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://joss.theoj.org/papers/10.21105/joss.03021.pdf"
+   },
+   {
+    "doi": "10.18637/jss.v088.i02",
+    "title": "JASP : Graphical Statistical Software for Common Statistical Designs",
+    "year": 2019,
+    "venue": "Journal of Statistical Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://www.jstatsoft.org/index.php/jss/article/view/v088i02/v88i02.pdf"
+   },
+   {
+    "doi": "10.1136/bmj.b2393",
+    "title": "Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls",
+    "year": 2009,
+    "venue": "BMJ",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "license": "cc-by-nc",
+    "oa_url": "https://doi.org/10.1136/bmj.b2393"
+   },
+   {
+    "doi": "10.1525/collabra.33267",
+    "title": "Sample Size Justification",
+    "year": 2022,
+    "venue": "Collabra Psychology",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.1525/collabra.33267"
+   },
+   {
+    "doi": "10.1098/rsta.2015.0202",
+    "title": "Principal component analysis: a review and recent developments",
+    "year": 2016,
+    "venue": "Philosophical Transactions of the Royal Society A Mathematical Physical and Engineering Sciences",
+    "is_oa": true,
+    "oa_status": "green",
+    "license": null,
+    "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/"
+   },
+   {
+    "doi": "10.18637/jss.v080.i01",
+    "title": "brms : An R Package for Bayesian Multilevel Models Using Stan",
+    "year": 2017,
+    "venue": "Journal of Statistical Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://www.jstatsoft.org/index.php/jss/article/view/v080i01/v80i01.pdf"
+   },
+   {
+    "doi": "10.32614/rj-2018-017",
+    "title": "Advanced Bayesian Multilevel Modeling with the R Package brms",
+    "year": 2018,
+    "venue": "The R Journal",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.32614/rj-2018-017"
+   },
+   {
+    "doi": "10.1214/20-ba1221",
+    "title": "Rank-Normalization, Folding, and Localization: An Improved Rˆ for Assessing Convergence of MCMC (with Discussion)",
+    "year": 2020,
+    "venue": "Bayesian Analysis",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://projecteuclid.org/journals/bayesian-analysis/volume-16/issue-2/Rank-Normalization-Folding-and-Localization--An-Improved-R%cb%86-for/10.1214/20-BA1221.pdf"
+   },
+   {
+    "doi": "10.12688/wellcomeopenres.15191.2",
+    "title": "Raincloud plots: a multi-platform tool for robust data visualization",
+    "year": 2019,
+    "venue": "Wellcome Open Research",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://wellcomeopenresearch.org/articles/4-63/v2/pdf"
+   },
+   {
+    "doi": "10.1038/s41467-020-19160-7",
+    "title": "The misuse of colour in science communication",
+    "year": 2020,
+    "venue": "Nature Communications",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://www.nature.com/articles/s41467-020-19160-7.pdf"
+   },
+   {
+    "doi": "10.1085/jgp.202012826",
+    "title": "Pseudoreplication in physiology: More means less",
+    "year": 2021,
+    "venue": "The Journal of General Physiology",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "license": "cc-by-nc-sa",
+    "oa_url": "https://rupress.org/jgp/article-pdf/153/2/e202012826/1408140/jgp_202012826.pdf"
+   },
+   {
+    "doi": "10.1038/s41592-019-0470-3",
+    "title": "Moving beyond P values: data analysis with estimation graphics",
+    "year": 2019,
+    "venue": "Nature Methods",
+    "is_oa": true,
+    "oa_status": "green",
+    "license": "cc-by-nd",
+    "oa_url": "https://www.biorxiv.org/content/biorxiv/early/2019/04/06/377978.full.pdf"
+   },
+   {
+    "doi": "10.1109/tvcg.2016.2599030",
+    "title": "Vega-Lite: A Grammar of Interactive Graphics",
+    "year": 2016,
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "is_oa": true,
+    "oa_status": "green",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.31219/osf.io/mqzyx"
+   },
+   {
+    "doi": "10.21105/joss.01057",
+    "title": "Altair: Interactive Statistical Visualizations for Python",
+    "year": 2018,
+    "venue": "The Journal of Open Source Software",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://joss.theoj.org/papers/10.21105/joss.01057.pdf"
+   },
+   {
+    "doi": "10.5334/irsp.661",
+    "title": "Correction: Why Psychologists Should by Default Use Welch’s t-test Instead of Student’s t-test",
+    "year": 2022,
+    "venue": "International Review of Social Psychology",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "oa_url": "https://doi.org/10.5334/irsp.661"
+   },
+   {
+    "doi": "10.1371/journal.pone.0099625",
+    "title": "RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells",
+    "year": 2014,
+    "venue": "PLoS ONE",
+    "is_oa": true,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "oa_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0099625&type=printable"
+   },
+   {
+    "doi": "10.1016/j.dss.2009.05.016",
+    "title": "Modeling wine preferences by data mining from physicochemical properties",
+    "year": 2009,
+    "venue": "Decision Support Systems",
+    "is_oa": true,
+    "oa_status": "green",
+    "license": "other-oa",
+    "oa_url": "https://hdl.handle.net/1822/10029"
+   },
+   {
+    "doi": "10.1007/s13748-013-0040-3",
+    "title": "Event labeling combining ensemble detectors and background knowledge",
+    "year": 2013,
+    "venue": "Progress in Artificial Intelligence",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "license": "other-oa",
+    "oa_url": "https://link.springer.com/content/pdf/10.1007/s13748-013-0040-3.pdf"
+   },
+   {
+    "doi": "10.1093/biomet/32.3-4.243",
+    "title": "THE TRANSFORMATION OF DATA FROM ENTOMOLOGICAL FIELD EXPERIMENTS SO THAT THE ANALYSIS OF VARIANCE BECOMES APPLICABLE",
+    "year": 1942,
+    "venue": "Biometrika",
+    "is_oa": false,
+    "oa_status": "closed",
+    "license": null,
+    "oa_url": null
+   },
+   {
+    "doi": "10.3233/ds-210053",
+    "title": "Packaging research artefacts with RO-Crate",
+    "year": 2022,
+    "venue": "Data Science",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "license": "cc-by-nc",
+    "oa_url": "https://content.iospress.com:443/download/data-science/ds210053?id=data-science%2Fds210053"
+   }
+  ],
+  "notes": [
+   "10.3233/ds-210053 (RO-Crate): Crossref recorded CC BY 4.0 on 2026-11-13 but OpenAlex reports CC BY-NC for the best copy; check the article before reuse.",
+   "10.1098/rsta.2015.0202 (Jolliffe & Cadima): free on PMC; OpenAlex gives no licence for that copy, although an earlier note recorded an open licence. Treat as free to read until the article's licence statement is checked.",
+   "10.1093/biomet/32.3-4.243 (Beall 1942, linked to the R InsectSprays dataset candidate) is closed; it needs the user's access if that dataset candidate is pursued."
+  ]
+ },
+ "method_sources_2026_11_16": {
+  "note": "Sources cited by the one-way analysis (ADR-012).",
+  "references": [
+   {
+    "id": "delacre-2019-welch-anova",
+    "doi": "10.5334/irsp.198",
+    "license_status": "CC BY 4.0",
+    "citation": "Delacre M, Leys C, Mora YL, Lakens D (2019), Taking Parametric Assumptions Seriously: Arguments for the Use of Welch's F-test instead of the Classical F-test in One-Way ANOVA. International Review of Social Psychology 32(1):13.",
+    "review_status": "PARTIALLY reviewed: abstract and recommendations read from the journal page; simulations, tables and appendices not reviewed"
+   },
+   {
+    "id": "lakens-2013-effect-sizes",
+    "doi": "10.3389/fpsyg.2013.00863",
+    "license_status": "CC BY",
+    "citation": "Lakens D (2013), Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. Frontiers in Psychology 4:863.",
+    "review_status": "PARTIALLY reviewed: passages on eta and omega squared; the formulas are images and were NOT verified"
+   },
+   {
+    "id": "games-howell-1976",
+    "doi": "10.3102/10769986001002113",
+    "review_status": "metadata verified through Crossref 2026-11-16; full text NOT read",
+    "citation": "Games PA, Howell JF (1976), Pairwise Multiple Comparison Procedures with Unequal N's and/or Variances: A Monte Carlo Study. Journal of Educational Statistics 1(2):113-125."
+   },
+   {
+    "id": "steiger-2004",
+    "doi": "10.1037/1082-989X.9.2.164",
+    "review_status": "metadata verified through Crossref 2026-11-16; full text NOT read",
+    "citation": "Steiger JH (2004), Beyond the F Test: Effect Size Confidence Intervals and Tests of Close Fit in the Analysis of Variance and Contrast Analysis. Psychological Methods 9(2):164-182."
+   },
+   {
+    "id": "olejnik-algina-2003",
+    "doi": "10.1037/1082-989X.8.4.434",
+    "review_status": "metadata verified through Crossref 2026-11-16; full text NOT read",
+    "citation": "Olejnik S, Algina J (2003), Generalized Eta and Omega Squared Statistics: Measures of Effect Size for Some Common Research Designs. Psychological Methods 8(4):434-447."
+   },
+   {
+    "id": "student-1908",
+    "citation": "Student (1908), The Probable Error of a Mean. Biometrika 6 (volume and the sleep example on p. 20 as cited by R's sleep help page; full page range not checked).",
+    "doi": "not checked",
+    "license_status": "Public domain (published 1908).",
+    "url_read": "https://en.wikisource.org/wiki/The_Probable_Error_of_a_Mean",
+    "review_status": "PARTIALLY reviewed 2026-12-12 from the Wikisource transcription (not checked against a scan): Section I (s defined with divisor n), Section III (z = x/s) and Section IX Illustration I (sleep data table, means, S.D.s, z and probabilities). One transcription error found (patient 5, column 1). Other illustrations and the tables not reviewed.",
+    "used_for": "Published reference for the paired t-test on R's sleep data (M5)."
+   }
+  ]
+ }
+}

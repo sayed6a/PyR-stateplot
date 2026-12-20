@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use PyR stateplot, please cite it as below, and name the version of R that it used."
+type: software
+title: "PyR stateplot"
+version: "0.1.0"
+abstract: "A desktop application for traceable data analysis, publication graphs, multi-panel figures and reports. Statistical tests run in R; every result, graph and report stays linked to the data and settings it came from."
+authors:
+  - family-names: "Abdullah"
+    given-names: "Sayed"
+    email: "ab.syed62@gmail.com"
+  - name: "PyR stateplot contributors"
+license: GPL-3.0-or-later
+keywords:
+  - statistics
+  - "data analysis"
+  - "scientific figures"
+  - reproducibility
+  - "experimental design"

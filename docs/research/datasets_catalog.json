@@ -1,0 +1,648 @@
+{
+ "prepared_on": "2026-11-15",
+ "policy": "A dataset may be bundled only after its licence, provenance, version, checksum and data dictionary are recorded here and the product owner approves. Nothing external has been downloaded into the repository.",
+ "approved_for_bundling": [],
+ "project_fixtures": [
+  {
+   "id": "reference-groups",
+   "path": "prototype_data/reference_groups.csv",
+   "sha256": "b2548c917fae5ade395c0765695b265255172093b178db2e81eb37f61a07dadb",
+   "origin": "Synthetic, project-authored, specified in PRD v1.1 section 12.2. Not empirical evidence.",
+   "relevance": [
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ]
+  }
+ ],
+ "candidates_not_approved_for_bundling": [
+  {
+   "id": "nist-strd-anova",
+   "name": "NIST Statistical Reference Datasets (StRD), analysis of variance set",
+   "url": "https://www.itl.nist.gov/div898/strd/anova/anova.html",
+   "doi": "10.18434/T43G6C",
+   "data_type": "Certified computational reference; not a substitute for a published applied-science case.",
+   "what": "One-way ANOVA datasets of graded numerical difficulty (for example SiRstv, AtmWtAg, SmLs01-SmLs09) with certified computational results, published to evaluate statistical software.",
+   "checked": "2026-11-13: landing page and ANOVA index retrieved; dataset names and the stated purpose confirmed. Data files and certified values were not downloaded.",
+   "license_status": "NIST Standard Reference Database 140 (free SRD). SRD are copyrighted under the Standard Reference Data Act (15 U.S.C. 290e) per https://www.nist.gov/open/license; the stated purpose is evaluating statistical software. Used locally for that purpose on 2026-11-16; not bundled or redistributed.",
+   "relevance": [
+    "P4 numerical validation against a trusted external reference"
+   ],
+   "next_step": "Owner to confirm the licence reading. Using the files as test inputs fetched at test time, with checksums and attribution, is a lower-risk option than bundling.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "nist-strd-linear-regression",
+   "name": "NIST Statistical Reference Datasets (StRD), linear regression set",
+   "url": "https://www.itl.nist.gov/div898/strd/lls/lls.shtml",
+   "doi": "10.18434/T43G6C",
+   "data_type": "Certified computational reference; not a substitute for a published applied-science case.",
+   "what": "Eleven linear-regression datasets of graded numerical difficulty (Norris, Pontius, NoInt1-2, Filip, Longley, Wampler1-5) with certified results, published to evaluate statistical software.",
+   "checked": "2026-12-18: terms read at https://www.nist.gov/open/license before download; the 11 data files retrieved from https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/. SHA-256 of each file in docs/research/real_data_validation/nist_linear_regression.json.",
+   "license_status": "NIST Standard Reference Database 140 (free SRD), copyrighted under the Standard Reference Data Act (15 U.S.C. 290e); the stated purpose is evaluating statistical software. Used locally for that purpose with the owner's approval of 2026-12-18; not bundled or redistributed.",
+   "relevance": [
+    "M5 linear regression: numerical validation against a trusted external reference"
+   ],
+   "next_step": "None planned. Not approved for bundling."
+  },
+  {
+   "id": "nist-strd-univariate",
+   "name": "NIST Statistical Reference Datasets (StRD), univariate summary statistics set",
+   "url": "https://www.itl.nist.gov/div898/strd/univ/homepage.html",
+   "doi": "10.18434/T43G6C",
+   "data_type": "Certified computational reference; not a substitute for a published applied-science case.",
+   "what": "Nine univariate datasets of graded numerical difficulty (PiDigits, Lottery, Lew, Mavro, Michelso, NumAcc1-4) with a certified mean, standard deviation and lag-1 autocorrelation, published to evaluate statistical software.",
+   "checked": "2026-12-18: same database and terms as the linear regression set, read at https://www.nist.gov/open/license earlier that day; the 9 data files retrieved from https://www.itl.nist.gov/div898/strd/univ/data/. SHA-256 of each file in docs/research/real_data_validation/nist_univariate.json.",
+   "license_status": "NIST Standard Reference Database 140 (free SRD), copyrighted under the Standard Reference Data Act (15 U.S.C. 290e); the stated purpose is evaluating statistical software. Used locally for that purpose with the owner's approval of 2026-12-18; not bundled or redistributed.",
+   "relevance": [
+    "M5 descriptive statistics: numerical validation of the mean and SD against a trusted external reference"
+   ],
+   "next_step": "None planned. Not approved for bundling."
+  },
+  {
+   "id": "palmerpenguins",
+   "name": "palmerpenguins",
+   "url": "https://github.com/allisonhorst/palmerpenguins",
+   "what": "Small real multi-group measurement dataset widely used for teaching.",
+   "checked": "2026-11-13: GitHub API reports licence CC0-1.0, not archived, last push 2024-09-19. Data files, version tag, data dictionary and the underlying data papers were not checked.",
+   "license_status": "CC0 1.0 (LICENSE.md at tag v0.1.0, checked 2026-11-16).",
+   "relevance": [
+    "P2 import with missing values",
+    "MVP example project"
+   ],
+   "next_step": "Read the repository licence and citation text, pin a release, record checksum and data dictionary.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "lord-2020-data-s1",
+   "name": "Lord et al. 2020, Data S1 (SuperPlots example data)",
+   "url": "https://doi.org/10.1083/jcb.202001064",
+   "what": "Example cell-level data with replicate labels used in the paper's tutorials.",
+   "checked": "Not downloaded.",
+   "license_status": "NOT SUITABLE as it stands: the article is CC BY-NC-SA 4.0, which restricts commercial use and imposes share-alike; the supplement's own terms were not checked.",
+   "relevance": [
+    "P5/MVP nested-data graph example"
+   ],
+   "next_step": "Generate a project-authored synthetic nested fixture instead.",
+   "survey_2026_11_16": "Excluded: CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "jensen-2018-supplement",
+   "name": "Jensen et al. 2018, supplementary data and R code (maize height, blocks and sub-samples)",
+   "url": "https://doi.org/10.1002/ps.4773",
+   "what": "Randomised complete block design with five sub-samples per plot, plus the R code used in the paper.",
+   "checked": "Not downloaded.",
+   "license_status": "NOT SUITABLE as it stands: publisher-copyrighted article with no open licence identified for the supplement.",
+   "relevance": [
+    "MVP mixed-model validation"
+   ],
+   "next_step": "Use only as a description of the design; build a synthetic fixture with the same structure.",
+   "survey_2026_11_16": "Excluded: publisher copyright."
+  },
+  {
+   "id": "airway-gse52778",
+   "name": "Himes et al. airway smooth-muscle RNA-seq (GSE52778)",
+   "url": "https://bioconductor.org/packages/release/data/experiment/html/airway.html",
+   "data_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778",
+   "doi": "10.1371/journal.pone.0099625",
+   "what": "Gene-level RNA-seq counts for four human airway smooth-muscle cell lines under dexamethasone and control conditions; the Bioconductor package includes a reproducible R vignette/script.",
+   "data_scale": "Small number of biological samples with a high-dimensional count matrix. Exact row count, pinned package release, and raw-read footprint remain to be inventoried.",
+   "checked": "2026-11-15: Bioconductor metadata confirms the GSE52778 source, four cell lines, treatment, citation, package vignette/R script and package LGPL licence. The source PLOS article confirms CC BY 4.0 for the article; this does not by itself establish the dataset/archive reuse terms.",
+   "license_status": "NOT APPROVED. Review the GEO record and package/data-specific terms separately from the article and package source-code licences.",
+   "evidence_tier": "B candidate pending full match: published study, archived data identifier and analysis workflow are available; exact settings and reference outputs still need review.",
+   "relevance": [
+    "RNA-seq count import and provenance",
+    "Paired treatment/control design",
+    "Differential expression and false-discovery-rate reporting",
+    "Volcano plot and expression heatmap"
+   ],
+   "next_step": "Confirm GEO data-use and redistribution terms, pin the Bioconductor release and data artifact, inspect the vignette against the paper, and record checksums before any download or bundle.",
+   "survey_2026_11_16": "Not downloaded: needs Bioconductor packages (installation not approved) and a GEO terms review."
+  },
+  {
+   "id": "qiime2-moving-pictures",
+   "name": "QIIME 2 Moving Pictures microbiome tutorial data",
+   "url": "https://docs.qiime2.org/2024.10/tutorials/moving-pictures/",
+   "what": "Caporaso et al. human microbiome study data described across two people, four body sites and five timepoints, including a tutorial subset of 16S amplicon sequence reads and sample metadata. The tutorial demonstrates feature tables, Shannon/observed/phylogenetic alpha metrics, Jaccard/Bray-Curtis/UniFrac beta metrics, PCoA and related tests.",
+   "source_article_url": "https://pubmed.ncbi.nlm.nih.gov/21624126/",
+   "data_scale": "Short tutorial subset for workflow tests; full-study and raw-sequence sizes are not established in this review.",
+   "checked": "2026-11-15: the tutorial identifies the Caporaso et al. study, describes the repeated-site/time design, provides metadata and sequence files, and documents a small tutorial subset. The 2024.10 documentation is archived and marked superseded; data-specific reuse terms were not found.",
+   "license_status": "UNRESOLVED. Do not treat QIIME 2 software licence or public tutorial access as a data licence.",
+   "evidence_tier": "C candidate: source publication, metadata and tutorial processing are identified, but a usable method-matched published reference has not been established.",
+   "relevance": [
+    "Microbiome frequency/count matrices",
+    "Alpha and beta diversity, ordination and longitudinal graphics",
+    "High-dimensional feature-by-sample data"
+   ],
+   "next_step": "Find the current tutorial/data release, verify study accession, source analysis, exact subset lineage and data terms; seek a data/methods reviewer for diversity metrics and repeated-subject inference. Treat the tutorial's rarefaction depth and sample dropping as choices to evaluate, not universal defaults.",
+   "survey_2026_11_16": "Not downloaded: data terms unresolved."
+  },
+  {
+   "id": "sleepstudy-lme4",
+   "name": "Sleep deprivation reaction-time repeated-measures data",
+   "url": "https://search.r-project.org/CRAN/refmans/lme4/html/sleepstudy.html",
+   "what": "180 observations from 18 subjects over ten days in the sleep-deprivation study; the lme4 documentation demonstrates random-intercept/slope mixed models.",
+   "data_scale": "Small/short longitudinal dataset.",
+   "checked": "2026-11-15: R documentation confirms dimensions, variables, design, Belenky et al. (2003) source and mixed-model examples.",
+   "license_status": "UNRESOLVED for redistribution: the dataset's source publication and package documentation were identified, but no separate data licence was confirmed.",
+   "evidence_tier": "A/B candidate: published data and example model are available; match the original study's analysis and reported outcomes before treating it as a numerical reference.",
+   "relevance": [
+    "Repeated measures and mixed-effects models",
+    "Time-by-subject trajectories and random slopes",
+    "Line, distribution and model-diagnostic graphics"
+   ],
+   "next_step": "Review the original article and package/data licence, pin the source release, and compare the documented lme4 models to published methods.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "orange-tree-growth",
+   "name": "Orange tree growth (R datasets)",
+   "url": "https://search.r-project.org/R/refmans/datasets/html/Orange.html",
+   "what": "35 repeated measurements of trunk circumference across five trees and seven ages; R documentation provides a nonlinear logistic growth-curve example and cites the source books.",
+   "data_scale": "Small/short grouped longitudinal dataset.",
+   "checked": "2026-11-15: R documentation confirms shape, variables, grouped-tree structure, sources and nonlinear-fit example.",
+   "license_status": "UNRESOLVED for redistribution: the underlying data's reuse terms were not independently confirmed.",
+   "evidence_tier": "C candidate until original analysis settings/reference values are verified.",
+   "relevance": [
+    "Nonlinear regression and growth curves",
+    "Grouped/repeated observations",
+    "Multi-variable and trajectory graphics"
+   ],
+   "next_step": "Review source-book data terms and published analysis; use as a small growth-curve case, not as a substitute for treatment/control microbial plate-reader data.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "rats-tumor-survival",
+   "name": "Rat litter-matched tumor survival data (survival package)",
+   "url": "https://search.r-project.org/CRAN/refmans/survival/html/rats.html",
+   "what": "Three rats from each of 100 litters, with treatment, time to tumor or censoring, event status, sex and litter identifiers; the documentation cites Mantel, Bohidar and Ciminera (1977).",
+   "data_scale": "Small/short clustered survival dataset (300 animals as described by the source).",
+   "checked": "2026-11-15: R documentation confirms the study design, fields, censoring and source citation.",
+   "license_status": "UNRESOLVED for redistribution: package availability is not confirmation of the original animal-data licence.",
+   "evidence_tier": "B candidate: published source and methods context are identified; original reference analyses and package/data rights require review.",
+   "relevance": [
+    "Animal-model survival and censored outcomes",
+    "Treatment comparisons and litter-level dependence",
+    "Kaplan-Meier and model-based survival graphics"
+   ],
+   "next_step": "Review the original study and data terms; verify which animals/records and analyses are appropriate, including the strong sex imbalance noted by the package documentation.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "pbc-survival",
+   "name": "Mayo Clinic primary biliary cholangitis survival data (survival package)",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html",
+   "what": "418 patient records combining 312 participants in a randomized trial with 106 additional followed patients; includes time, status, treatment and clinical covariates.",
+   "data_scale": "Small/short clinical survival dataset.",
+   "checked": "2026-11-15: R documentation confirms the dataset composition, censoring/competing endpoint coding, variables and source book.",
+   "license_status": "UNRESOLVED for redistribution: the source book and package are identified, but no separate dataset licence was confirmed.",
+   "evidence_tier": "B candidate: real clinical follow-up data and source analysis text are identified; exact reference analysis and rights need review.",
+   "relevance": [
+    "Survival and censoring",
+    "Treatment/covariate comparisons",
+    "Clinical data import and missingness"
+   ],
+   "next_step": "Review source and package terms and pin the version; retain the distinct randomized and observational cohorts in the design mapping.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "nhanes-complex-survey",
+   "name": "CDC NHANES public-use survey files (cycle and module to be pinned)",
+   "url": "https://www.cdc.gov/nchs/nhanes/index.html",
+   "analysis_guidance_url": "https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx",
+   "what": "Public-use health examination, questionnaire and laboratory files with complex multistage sampling; CDC materials provide sample-design, weights, variance-estimation and sample-code tutorials.",
+   "data_scale": "Medium per selected module/cycle; a multi-cycle or multi-module case may be larger. Pin the exact cycle, files and analytic population before assigning a benchmark size.",
+   "checked": "2026-11-15: CDC pages confirm public datasets/documentation, publications and tutorials for sample design, weights, variance estimation, reliability and sample code.",
+   "license_status": "UNRESOLVED. Confirm current CDC terms, disclosure limits, citation and file-specific conditions; do not infer a blanket licence from public-use availability.",
+   "evidence_tier": "C candidate until a specific published NHANES result, cycle and matched analysis settings are selected.",
+   "relevance": [
+    "Survey weights, strata and primary sampling units",
+    "Design-based estimates and variance",
+    "Frequency tables, subgroup comparisons and regression",
+    "Health/science and social-survey reporting"
+   ],
+   "next_step": "Choose one fully documented published NHANES analysis, pin its cycle/module files and data-use terms, and obtain survey-methods review. A dedicated complex-survey module is not yet explicit in the PRD statistical catalogue.",
+   "survey_2026_11_16": "Not downloaded: no cycle/module or published analysis selected; terms to confirm."
+  },
+  {
+   "id": "uci-iris",
+   "name": "Iris plants (UCI Machine Learning Repository)",
+   "url": "https://archive.ics.uci.edu/dataset/53/iris",
+   "doi": "10.24432/C56C76",
+   "what": "150 plants, four continuous measurements and three species classes; the UCI record notes that some values differ from Fisher's published article.",
+   "data_scale": "Small/short tabular dataset.",
+   "checked": "2026-11-15: UCI reports 150 instances, variables, citation DOI and CC BY 4.0 terms; it also documents differences from Fisher's article.",
+   "license_status": "CC BY 4.0 recorded by UCI; attribution required. Still not approved for bundling until pinned and owner-approved. Re-checked on the UCI dataset page on 2026-11-16.",
+   "evidence_tier": "C candidate for general workflow coverage; not a sufficient exact statistical reference without resolving its differences from the original publication.",
+   "relevance": [
+    "Import, descriptive summaries and categorical grouping",
+    "Correlation and multivariate/PCA graphics",
+    "Small-data GUI and report workflow"
+   ],
+   "next_step": "Pin the UCI version and checksum; do not present it as an exact reproduction of Fisher's original measurements.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "uci-wine-quality",
+   "name": "Vinho Verde wine quality (UCI Machine Learning Repository)",
+   "url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+   "doi": "10.24432/C56S3T",
+   "paper_doi": "10.1016/j.dss.2009.05.016",
+   "what": "Red and white wine datasets with physicochemical measurements and an ordered sensory-quality outcome; the cited study models preferences from these measurements.",
+   "data_scale": "Small/short by the displayed UCI instance count; UCI lists separate red and white files, so reconcile the combined row count before assigning the final size class.",
+   "checked": "2026-11-15: UCI confirms domain, files, variables, paper citation, dataset DOI and CC BY 4.0 terms.",
+   "license_status": "CC BY 4.0 recorded by UCI; attribution required. Still not approved for bundling until files/version/checksums are pinned and owner approval is recorded. Re-checked on the UCI dataset page on 2026-11-16.",
+   "evidence_tier": "B candidate: dataset and study are linked; reproduce only the paper's specified models and splits/settings, not an arbitrary modern model as a paper result.",
+   "relevance": [
+    "Multiple regression and multivariate analysis",
+    "Ordered/imbalanced outcome and frequency summaries",
+    "Correlation, distributions, residuals and publication graphics",
+    "Chemistry/food-science coverage"
+   ],
+   "next_step": "Pin both files, reconcile source-page counts, inspect the paper's exact analysis and record row counts/checksums.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling.",
+   "doi_note": "Corrected 2026-11-16 from the UCI page; the catalogue previously read 10.24432/C5S3T."
+  },
+  {
+   "id": "uci-bike-sharing",
+   "name": "Bike Sharing (UCI Machine Learning Repository)",
+   "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+   "doi": "10.24432/C5W894",
+   "paper_doi": "10.1007/s13748-013-0040-3",
+   "what": "17,389 hourly/daily bike-rental observations from 2011-2012 with weather, season, calendar and count variables; linked to a published event-labeling study.",
+   "data_scale": "Medium tabular time-series dataset; UCI lists hour and day files.",
+   "checked": "2026-11-15: UCI confirms the record count, time/weather variables, source paper, dataset DOI and CC BY 4.0 terms.",
+   "license_status": "CC BY 4.0 recorded by UCI; attribution required. Still not approved for bundling until a pinned version, checksum and owner approval are recorded. Re-checked on the UCI dataset page on 2026-11-16.",
+   "evidence_tier": "B candidate: data and source study are linked; match the published labeling/analysis before claiming exact reproduction.",
+   "relevance": [
+    "Time-series and repeated calendar patterns",
+    "Count regression, multiple predictors and interactions",
+    "Frequency, seasonal and time-series graphics",
+    "Computational/social-science coverage"
+   ],
+   "next_step": "Pin the hour/day file versions, inspect the source paper's analytic targets and check leakage/temporal dependence before validating a model.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "uci-electricity-load-large",
+   "name": "ElectricityLoadDiagrams20112014 (UCI Machine Learning Repository)",
+   "url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+   "doi": "10.24432/C58C86",
+   "what": "Real 15-minute electricity consumption for 370 clients over 140,256 timestamps. UCI lists a 678.1 MB text file (249.2 MB ZIP); the data are wide, with one timestamp column and one column per client.",
+   "data_scale": "Large wide time-series case; high feature count and file bytes despite only 370 client series.",
+   "checked": "2026-11-15: UCI confirms dimensions, measurement interval, units, daylight-saving-time caveats, file size, citation DOI and CC BY 4.0 terms. The archive also lists a __MACOSX sidecar that must not be mistaken for data.",
+   "license_status": "CC BY 4.0 recorded by UCI; attribution required. Not approved for bundling until the exact file/version and checksum are recorded and owner approval is explicit. Re-checked on the UCI dataset page on 2026-11-16.",
+   "evidence_tier": "C candidate: real data and source metadata are available, but a matched published analysis/reference output has not been selected.",
+   "relevance": [
+    "Large/wide import, parsing and memory tests",
+    "Time-series and repeated-measure graphs",
+    "Multiple client trajectories, seasonality and missingness checks",
+    "Long/wide transformations and large exports"
+   ],
+   "next_step": "After approval, pin the UCI file and checksum; verify timestamp/timezone, daylight-saving conventions and units; define a source-backed analysis target before using it for scientific correctness claims.",
+   "survey_2026_11_16": "Available (CC BY 4.0) but not downloaded: 678 MB and no applicable tool yet."
+  },
+  {
+   "id": "uci-concrete-strength",
+   "name": "Concrete Compressive Strength (UCI Machine Learning Repository)",
+   "url": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+   "doi": "10.24432/C5PK67",
+   "what": "1,030 measured mixtures with eight quantitative predictors (ingredients and age) and compressive strength outcome; source paper studies material-strength modelling.",
+   "data_scale": "Small/short multivariable engineering dataset.",
+   "checked": "2026-11-15: UCI confirms 1,030 instances, units/descriptions, source paper, dataset DOI and CC BY 4.0 terms.",
+   "license_status": "CC BY 4.0 recorded by UCI; attribution required. Still not approved for bundling until the file/version/checksum is pinned and owner approval is recorded. Re-checked on the UCI dataset page on 2026-11-16.",
+   "evidence_tier": "B candidate: linked source paper and data are available; exact published model/settings must be checked before comparison.",
+   "relevance": [
+    "Multiple and nonlinear regression",
+    "Predictor correlation, variance and residual diagnostics",
+    "Multi-variable scientific graphs",
+    "Civil engineering/materials and chemistry coverage"
+   ],
+   "next_step": "Pin the UCI file and checksum; inspect the original paper for the exact response/model and comparison target.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "r-plantgrowth",
+   "name": "Plant growth experiment (R datasets)",
+   "url": "https://search.r-project.org/R/refmans/datasets/html/PlantGrowth.html",
+   "what": "30 plants in a control group and two treatment groups; outcome is dried plant weight. The R documentation gives the one-factor ANOVA example and cites Dobson (1983).",
+   "data_scale": "Small/short three-group experiment.",
+   "checked": "2026-11-15: R documentation confirms the design, sample count, source book and ANOVA example.",
+   "license_status": "UNRESOLVED for redistribution: no separate underlying-data licence was confirmed.",
+   "evidence_tier": "B candidate; source data and published ANOVA example are identified, but exact multiplicity references and data terms need review.",
+   "relevance": [
+    "Control-versus-treatment and multiple-group comparisons",
+    "ANOVA, variance and Tukey-style follow-up tests",
+    "Raw-data and grouped-distribution graphics"
+   ],
+   "next_step": "Review the cited source and package/data terms; document which published results are actual reference targets and which comparisons are new PyR analyses.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "r-insectsprays",
+   "name": "Insect spray effectiveness counts (R datasets)",
+   "url": "https://search.r-project.org/R/refmans/datasets/html/InsectSprays.html",
+   "doi": "10.1093/biomet/32.3-4.243",
+   "what": "72 insect-count observations across six insecticide groups; the R documentation provides the original source paper, ANOVA example and square-root transformation example.",
+   "data_scale": "Small/short count experiment.",
+   "checked": "2026-11-15: R documentation confirms the response, group count, sample size, Beall (1942) source and example analysis.",
+   "license_status": "UNRESOLVED for redistribution: the source paper and package availability do not establish separate data reuse terms.",
+   "evidence_tier": "B candidate; published experimental source and analysis example exist, but exact reference output and data rights need review.",
+   "relevance": [
+    "Counts/frequencies and distribution shape",
+    "Multiple groups and comparisons",
+    "Transformation transparency and variance diagnostics"
+   ],
+   "next_step": "Review the paper's design and transformation rationale; never silently apply the square-root transformation shown in examples.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "r-chickweight",
+   "name": "ChickWeight diet-by-time growth experiment (R datasets)",
+   "url": "https://search.r-project.org/R/refmans/datasets/html/ChickWeight.html",
+   "what": "578 repeated body-weight measurements from chicks assigned to four diets, measured at birth, every two days through day 20 and again on day 21; individual chick IDs are available.",
+   "data_scale": "Small/short longitudinal animal-growth dataset.",
+   "checked": "2026-11-15: R documentation confirms the experiment, four diets, measurement schedule, 578 rows, chick identifiers and source books.",
+   "license_status": "UNRESOLVED for redistribution: source-book/package availability does not establish a separate underlying-data licence.",
+   "evidence_tier": "B candidate; source books and data structure are identified, but exact published model settings and reference results require review.",
+   "relevance": [
+    "Treatment/diet-by-time trajectories",
+    "Repeated measures and mixed-effects models",
+    "Growth curves, multiple comparisons and nested-unit graphics"
+   ],
+   "next_step": "Review the source books and data terms; verify diet assignment and experimental-unit details before selecting an inferential reference.",
+   "survey_2026_11_16": "Read locally after a licence check at the source; loaded into the local PyR validation project; see docs/research/real_data_validation/REPORT.md. Not approved for bundling."
+  },
+  {
+   "id": "r-sleep",
+   "name": "Student's sleep data (R datasets)",
+   "url": "https://search.r-project.org/R/refmans/datasets/html/sleep.html",
+   "what": "Extra hours of sleep for 10 patients under each of two soporific drugs (20 rows: one per patient and drug). The R documentation cites Cushny and Peebles (1905) and Student (1908), and notes that the rows are 10 persons measured twice, not two groups.",
+   "data_scale": "Tiny paired (same-unit) comparison.",
+   "checked": "2026-12-12: the R 4.5.2 help page confirms the design and sources. The data reproduce every summary printed in Student (1908), Illustration I (means 0.75, 2.33, 1.58; S.D. with divisor n 1.70, 1.90, 1.17; z .44, 1.23, 1.35), read from the Wikisource transcription; the transcription's patient-5 value for drug 1 (-1.0) contradicts its own printed means and difference, while R's -0.1 agrees with them.",
+   "license_status": "Part of R (datasets package); local use only. The 1905/1908 publications are public domain; no separate data licence checked for redistribution.",
+   "evidence_tier": "A for the paired t-test: a published analysis of exactly these data (Student 1908) gives the mean difference, its S.D., z and the probability.",
+   "relevance": [
+    "Paired (same-unit) comparisons",
+    "Published reference for the paired t-test"
+   ],
+   "next_step": "Check the Illustration I figures against a scan of the 1908 paper (only the transcription was read).",
+   "approval": "Use as a published reference approved by the product owner on 2026-12-12. Not approved for bundling."
+  }
+ ],
+ "real_data_validation_strategy": {
+  "status": "Survey of 2026-11-16: 13 of 19 entries read locally and loaded into a local PyR project; nothing approved for bundling or present in the repository. See docs/research/real_data_validation/REPORT.md.",
+  "acceptance_rule": "Before scientific analysis or graphics functionality is marked Verified, exercise it on an applicable real-data case and record a source-linked validation report. If lawful access or adequate reference evidence is unavailable, state the gap and do not claim scientific validation.",
+  "comparison": "Run PyR alongside the published analysis workflow or a trusted independent implementation when available, matching data version, design mapping, method and settings. Interpret differences through scientific review; do not assume a published value or successful execution is automatically correct.",
+  "evidence_tiers": {
+   "A": "Published data, analysis code/settings and reference outputs support reproducible comparison.",
+   "B": "Published data and results exist, but code or important settings are incomplete; only qualified comparison is supported.",
+   "C": "Real data and a source publication are available without a usable analysis reference; supports import, design or graphics evaluation, not numerical reproduction claims."
+  },
+  "coverage_targets": [
+   "Life and health sciences",
+   "Ecology, agriculture and environmental sciences",
+   "Physical and engineering sciences",
+   "Social and behavioral research",
+   "Economics and public policy",
+   "Published surveys, including weights, strata, clusters and primary sampling units where applicable and lawfully available"
+  ],
+  "required_case_record": [
+   "Publication and dataset citations or persistent identifiers",
+   "Source, version, access/reuse terms, checksum and data dictionary",
+   "Experimental/sampling-unit and design mapping",
+   "Analysis code, methods and exact settings when available",
+   "Software/runtime versions and source reference-output locations",
+   "Comparison, tolerances, discrepancies, limitations and review findings",
+   "PyR-generated report, lineage and scientific review status",
+   "Accepted improvement and rerun evidence, when applicable"
+  ],
+  "scale_profiles": [
+   {
+    "id": "small_short",
+    "working_definition": "Usually below 10,000 observations and 100 MB.",
+    "purpose": "Manually auditable real-data workflows, deterministic comparisons and fast GUI/report tests."
+   },
+   {
+    "id": "medium",
+    "working_definition": "Usually 10,000 to 1,000,000 observations or 100 MB to 10 GB.",
+    "purpose": "Representative interactive analysis, plotting and persistence workloads."
+   },
+   {
+    "id": "large",
+    "working_definition": "Over 1,000,000 observations, over 10 GB, more than 100,000 features, or a high-dimensional matrix above 100 million cells.",
+    "purpose": "Dedicated ingestion, memory, sparse-matrix, renderer and runtime benchmarks; full scientific results must not be inferred from convenience subsets."
+   }
+  ],
+  "scale_note": "These are provisional corpus labels, not product performance promises or definitions of independent sample size. Classify using rows/observations, variables, matrix cells and sparsity, file bytes, number of files, peak memory and runtime; if dimensions fall into different bands, use the most demanding relevant dimension.",
+  "planned_tool_data_coverage": [
+   {
+    "tool_family": "Descriptive statistics, distributions, assumptions and variance",
+    "prd_status": "Explicit statistical catalogue modules 1-2; variance methods must be separately specified and validated.",
+    "candidate_cases": [
+     "uci-iris",
+     "uci-wine-quality",
+     "uci-concrete-strength",
+     "nhanes-complex-survey",
+     "nist-strd-anova"
+    ],
+    "graph_targets": [
+     "Basic and distribution graphs",
+     "Residual and diagnostic plots",
+     "Multi-variable plots"
+    ]
+   },
+   {
+    "tool_family": "Two-group/multiple-group comparisons, factorial effects and multiplicity",
+    "prd_status": "Explicit in statistical catalogue modules 3-5 and the MVP method priorities.",
+    "candidate_cases": [
+     "airway-gse52778",
+     "r-plantgrowth",
+     "r-insectsprays",
+     "nhanes-complex-survey",
+     "nist-strd-anova"
+    ],
+    "graph_targets": [
+     "Grouped distributions and raw observations",
+     "Effect/contrast intervals",
+     "Multiplicity annotations linked to stored results"
+    ]
+   },
+   {
+    "tool_family": "Repeated measures, mixed effects and longitudinal data",
+    "prd_status": "Explicit in statistical catalogue module 6 and Release 2.",
+    "candidate_cases": [
+     "sleepstudy-lme4",
+     "orange-tree-growth",
+     "r-chickweight",
+     "airway-gse52778",
+     "qiime2-moving-pictures"
+    ],
+    "graph_targets": [
+     "Subject/unit trajectories",
+     "Model diagnostics",
+     "Treatment-by-time and nested-unit views"
+    ]
+   },
+   {
+    "tool_family": "Growth kinetics and nonlinear curves",
+    "prd_status": "Nonlinear regression is explicit; a dedicated growth-kinetics workflow is a proposed specialist capability.",
+    "candidate_cases": [
+     "orange-tree-growth",
+     "r-chickweight"
+    ],
+    "gap": "A suitable real microbial plate-reader study with treatment/control, replicate structure, published curve analysis and verified reuse terms has not yet been selected. The growthcurver vignette example is simulated and does not qualify as real-data validation."
+   },
+   {
+    "tool_family": "Survival analysis",
+    "prd_status": "Explicit statistical catalogue module 11 and Release 2.",
+    "candidate_cases": [
+     "rats-tumor-survival",
+     "pbc-survival"
+    ],
+    "graph_targets": [
+     "Kaplan-Meier curves",
+     "Censoring marks",
+     "Model and group comparisons with uncertainty"
+    ]
+   },
+   {
+    "tool_family": "Categorical/frequency analysis and complex surveys",
+    "prd_status": "Categorical analysis is explicit in module 12. A dedicated complex-survey module is only proposed; the general design model already mentions surveys.",
+    "candidate_cases": [
+     "nhanes-complex-survey",
+     "r-insectsprays",
+     "rats-tumor-survival",
+     "uci-wine-quality"
+    ],
+    "gap": "Do not apply ordinary standard errors or unweighted tests to complex-survey records when the target inference requires weights, strata, primary sampling units or design-based variance."
+   },
+   {
+    "tool_family": "Regression, correlation, multivariate analysis and dimensionality reduction",
+    "prd_status": "Explicit statistical catalogue modules 8-10 and 13.",
+    "candidate_cases": [
+     "uci-iris",
+     "uci-wine-quality",
+     "uci-concrete-strength",
+     "uci-bike-sharing"
+    ],
+    "graph_targets": [
+     "Scatter/regression and residual plots",
+     "Correlation matrices and heatmaps",
+     "PCA/ordination where the method is appropriate"
+    ]
+   },
+   {
+    "tool_family": "RNA-seq differential expression",
+    "prd_status": "Not named in the 15-module catalogue; proposed specialist capability requiring method and engine review.",
+    "candidate_cases": [
+     "airway-gse52778"
+    ],
+    "graph_targets": [
+     "Volcano plots",
+     "Expression heatmaps",
+     "Sample-level QC and PCA"
+    ],
+    "requirements": "Count-aware models, design/contrast validation, independent replicate structure, dispersion, normalization, multiple-testing correction and provenance; do not treat transformed counts as ordinary raw continuous observations."
+   },
+   {
+    "tool_family": "Microbiome alpha/beta diversity",
+    "prd_status": "Not named as a statistical module; proposed specialist capability requiring domain review.",
+    "candidate_cases": [
+     "qiime2-moving-pictures"
+    ],
+    "graph_targets": [
+     "Alpha-diversity summaries",
+     "Beta-diversity ordination",
+     "Feature/sample abundance heatmaps"
+    ],
+    "requirements": "Specify diversity indices, feature-table processing, depth/compositional assumptions, dissimilarity, dispersion and valid subject/experimental-unit handling; sensitivity-check rarefaction/sample dropping and alternatives rather than adopting tutorial settings as universal defaults. No generic test should be inferred from a diversity plot."
+   },
+   {
+    "tool_family": "Time-series and temporal treatment/control",
+    "prd_status": "Time-series design and graph families are mentioned, but a dedicated statistical module is not explicit.",
+    "candidate_cases": [
+     "uci-bike-sharing",
+     "uci-electricity-load-large",
+     "r-chickweight",
+     "orange-tree-growth",
+     "sleepstudy-lme4",
+     "qiime2-moving-pictures"
+    ],
+    "gap": "Bike Sharing supports temporal/count workflows but is not a randomized treatment-control experiment; identify a separate published treatment-by-time dataset before claiming that use case."
+   },
+   {
+    "tool_family": "Large-scale ingestion, wide matrices and rendering performance",
+    "prd_status": "Large-data performance is a cross-cutting requirement; product hardware/performance thresholds remain undecided.",
+    "candidate_cases": [
+     "uci-electricity-load-large",
+     "airway-gse52778",
+     "qiime2-moving-pictures"
+    ],
+    "requirements": "Record bytes, rows, columns, matrix cells/sparsity, parse time, peak memory, rendering latency and export time. The UCI electricity case is wide rather than a large independent sample; 370 client series must not be reported as 140,256 independent units.",
+    "gap": "The UCI electricity case has no matched published analysis reference selected; it is currently a scalability/import/visualization candidate, not an exact numerical oracle."
+   },
+   {
+    "tool_family": "Bayesian methods, power/sample size, meta-analysis and advanced models",
+    "prd_status": "Listed as catalogue module 14-15.",
+    "candidate_cases": [],
+    "gap": "No real-data case with a suitable published, method-matched reference has yet been selected for these modules; simulations remain necessary for controlled calibration but do not replace real-data validation."
+   }
+  ],
+  "source_registries": [
+   {
+    "name": "Kaggle",
+    "url": "https://www.kaggle.com/datasets",
+    "role": "Discovery only. Check each dataset owner's licence, attribution, access conditions and any competition-specific terms; Kaggle hosting is not a blanket reuse licence."
+   },
+   {
+    "name": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/",
+    "role": "Dataset-level metadata, citations and licences; the selected Iris, Wine Quality, Bike Sharing and Concrete records currently report CC BY 4.0."
+   },
+   {
+    "name": "CRAN/R datasets documentation",
+    "url": "https://search.r-project.org/R/refmans/datasets/html/00Index.html",
+    "role": "Discover real teaching/reference datasets with descriptions and source citations. Package licensing does not automatically settle every underlying dataset's reuse terms."
+   },
+   {
+    "name": "NCBI GEO and Sequence Read Archive",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/",
+    "role": "Expression/count and raw-sequence discovery by accession; review each accession's data-use, privacy and redistribution terms."
+   },
+   {
+    "name": "QIITA and QIIME 2 data resources",
+    "url": "https://qiita.ucsd.edu/",
+    "role": "Microbiome studies and tutorial resources; verify study-level access, data lineage and reuse terms."
+   },
+   {
+    "name": "CDC NHANES",
+    "url": "https://www.cdc.gov/nchs/nhanes/index.html",
+    "role": "Public-use health survey files and design/weighting guidance; pin cycles, component files and applicable terms."
+   },
+   {
+    "name": "Zenodo, Dataverse, Dryad and OSF",
+    "url": "https://zenodo.org/",
+    "role": "Find article-linked research datasets and code; verify the record-specific licence, version and linked publication."
+   },
+   {
+    "name": "NIST Statistical Reference Datasets",
+    "url": "https://www.itl.nist.gov/div898/strd/",
+    "role": "Certified numerical reference cases; distinguish computational certification from broad empirical validation and resolve dataset terms."
+   }
+  ],
+  "known_gaps": [
+   "A UCI CC BY 4.0 large/wide electricity time-series candidate is identified, but no large dataset is yet pinned, checksummed or approved for bundling.",
+   "No verified real microbial plate-reader treatment/control growth-kinetics dataset is selected.",
+   "No selected published treatment-versus-control time-course case currently supplies matched design, source code/settings and reusable data terms.",
+   "No dedicated complex-survey method module is in the PRD statistical catalogue yet.",
+   "RNA-seq differential expression and alpha/beta diversity are proposed specialist additions, not committed or implemented modules.",
+   "No selected applied dataset provides a method-matched published reference for every planned test; NIST StRD is a computational reference, not a substitute for disciplinary case studies.",
+   "The existing short/medium candidates do not provide one Tier A real-data reference for every statistical method or graph family.",
+   "Kaggle datasets are not selected until dataset-level attribution and reuse terms are verified."
+  ],
+  "execution_policy": "Use deterministic synthetic fixtures for routine unit/integration tests and real-data cases in a separate documented scientific acceptance/release suite. Routine CI may use only legally cleared, pinned cases suitable for that environment. Public availability is not redistribution permission; do not fetch, retain or bundle study data until access/reuse terms, provenance and required owner approval are confirmed. Exclude confidential or identifiable participant data unless a lawful basis and safeguards are explicitly approved."
+ }
+}

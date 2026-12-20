@@ -1,0 +1,3210 @@
+{
+  "run_at": "2026-12-13T12:40:43+00:00",
+  "sources": {
+    "dunnett-1955": "Dunnett CW (1955) JASA 50(272):1096-1121, section II, examples (a) and (b)",
+    "kruskal-wallis-1952": "Kruskal WH, Wallis WA (1952) JASA 47(260):583-621, sections 2.1 (Table 2.1) and 2.2 (Table 2.2)"
+  },
+  "data_files_sha256": {
+    "fabric": "74724da8df672c12b5bfd03fed4be56d174d08a825b2a1251444775e915b02f6",
+    "blood": "c5526a6759c8512ed87de24c2ab0efa786b4313b989fb7467cea5c6a72278705",
+    "caps": "57601c94643d6177059c13de250658b8b520c2a943e3eb00f53e575bf0810677",
+    "pigs": "52a51a2d39c03b7977f45bd949fd493d1b9630456fbff365befddd722047d955",
+    "kw_table_6_1": "b0e115bd5f9dcac577b44234c2e089baed8d9483aa331d3b5100bb601947fe8a"
+  },
+  "rules": {
+    "printed": "equal at the printed precision: |ours - printed| <= half a unit of the printed last digit (plus 1e-9 for binary rounding)",
+    "dunnett_fabric_critical": "2.94 - 0.10 <= ours <= 2.94 (Dunnett: his two-sided tables are 'somewhat larger than necessary')",
+    "dunnett_fabric_limits": "each limit within 1.0 of the printed limit (printed with the allowance rounded to whole pounds), and our interval inside the printed one widened by 0.5",
+    "dunnett_blood_critical": "|ours - 2.50| <= 0.10 (equal-n table used for unequal n, stated as approximate)",
+    "dunnett_blood_limits": "each limit within 0.10 of the printed limit",
+    "dunnett_fabric_one_sided_critical": "equal to the printed 2.42 at 2 decimals (Table 1a, equal n, computed without approximation)",
+    "dunnett_fabric_one_sided_allowance": "ours (estimate - lower limit) rounded to whole lb equal to the printed allowance 9",
+    "dunnett_fabric_one_sided_limits": "lower limit within 0.52 of the printed limit (0.5 for the allowance rounded to whole lb, 0.018 for t printed to 2 decimals x SE 3.56); no upper limit (null)",
+    "dunnett_blood_one_sided_critical": "|ours - 2.11| <= 0.05 (equal-n table used for unequal n, stated as approximate)",
+    "dunnett_one_sided_table_entry": "the app on three equal groups of 5 (df 12, p = 2): critical value equal to the printed 2.11 at 2 decimals",
+    "dunnett_blood_one_sided_allowance": "ours (upper limit - estimate) within 0.05 of the printed allowance",
+    "dunnett_blood_one_sided_limits": "upper limit within 0.06 of the printed limit; no lower limit (null)",
+    "kw_exact": "the caps' exact p equal to the printed 0.049 at 3 decimals, by the exact method; the pigs (too many assignments) by the chi-squared approximation",
+    "kw_table_6_1": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+    "not_compared": "Kruskal and Wallis's improved small-sample approximations (0.044 and 0.045 for the caps; 0.006 and 0.005 for the pigs); Table 6.1 rows with a group of one (the app refuses groups of one)"
+  },
+  "dunnett_runs": {
+    "fabric": {
+      "method": "one_way_anova",
+      "sample_information": {
+        "n_total": 12,
+        "experimental_units": 12,
+        "group_count": 4
+      },
+      "test": {
+        "statistic_name": "F",
+        "statistic": 7.052631578947373,
+        "df_numerator": 3,
+        "df_denominator": 8.0,
+        "p_value": 0.012315432895305766,
+        "sum_sq_between": 402.0,
+        "sum_sq_within": 151.99999999999991,
+        "mean_sq_between": 134.0,
+        "mean_sq_within": 18.99999999999999,
+        "test_name": "classical_f"
+      },
+      "group_summaries": [
+        {
+          "group": "Standard",
+          "n": 3,
+          "mean": 50.0,
+          "sd": 4.358898943540674,
+          "ci_lower": 39.17189475264194,
+          "ci_upper": 60.82810524735806,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 1",
+          "n": 3,
+          "mean": 61.0,
+          "sd": 5.196152422706632,
+          "ci_lower": 48.09204181075161,
+          "ci_upper": 73.90795818924839,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 2",
+          "n": 3,
+          "mean": 52.0,
+          "sd": 3.0,
+          "ci_lower": 44.54758686474901,
+          "ci_upper": 59.45241313525099,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 3",
+          "n": 3,
+          "mean": 45.0,
+          "sd": 4.58257569495584,
+          "ci_lower": 33.616250899209724,
+          "ci_upper": 56.383749100790276,
+          "conf_level": 0.95,
+          "median": null
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Standard",
+          "group_b": "Process 1",
+          "estimate": 11.0,
+          "ci_lower": 0.7512095901776199,
+          "ci_upper": 21.24879040982238,
+          "p_adjusted": 0.036621968563094826,
+          "conf_level": 0.95,
+          "df": 8.0
+        },
+        {
+          "group_a": "Standard",
+          "group_b": "Process 2",
+          "estimate": 2.0,
+          "ci_lower": -8.24879040982238,
+          "ci_upper": 12.24879040982238,
+          "p_adjusted": 0.8964749759780464,
+          "conf_level": 0.95,
+          "df": 8.0
+        },
+        {
+          "group_a": "Standard",
+          "group_b": "Process 3",
+          "estimate": -5.0,
+          "ci_lower": -15.24879040982238,
+          "ci_upper": 5.24879040982238,
+          "p_adjusted": 0.4091596830024896,
+          "conf_level": 0.95,
+          "df": 8.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the model residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9266104807995192,
+          "df": [],
+          "p_value": 0.34556544697374114,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 0.04999999999999999,
+          "df": [
+            3.0,
+            8.0
+          ],
+          "p_value": 0.9841498619204837,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.7320508075688774,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "mvtnorm": "1.5-0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "centring": 52.0,
+        "conf_level": 0.95,
+        "dunnett": {
+          "alternative": "two_sided",
+          "control": "Standard",
+          "critical_value": 2.8796615051142536,
+          "cross_check": {
+            "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+            "engine": "mvtnorm::pmvt",
+            "max_abs_difference": 8.958580175844055e-05,
+            "max_error_estimate": 9.669219918367509e-05,
+            "mvtnorm_version": "1.5-0",
+            "seed": 20261213
+          },
+          "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+          "statistics": [
+            3.090733178219591,
+            0.5619514869490165,
+            -1.4048787173725412
+          ]
+        },
+        "fit": "stats::aov",
+        "formula": "response ~ group",
+        "levels": [
+          "Standard",
+          "Process 1",
+          "Process 2",
+          "Process 3"
+        ],
+        "posthoc": "Dunnett",
+        "variance_model": "equal"
+      },
+      "effect_sizes": [
+        {
+          "name": "eta_squared",
+          "value": 0.7256317689530687,
+          "ci_lower": 0.07452126066458126,
+          "ci_upper": 0.818158261657452,
+          "conf_level": 0.95,
+          "basis": "sums of squares; interval from the noncentral F distribution"
+        },
+        {
+          "name": "omega_squared",
+          "value": 0.6020942408376965,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "sums of squares (less biased than eta squared); no interval computed"
+        }
+      ]
+    },
+    "blood": {
+      "method": "one_way_anova",
+      "sample_information": {
+        "n_total": 15,
+        "experimental_units": 15,
+        "group_count": 3
+      },
+      "test": {
+        "statistic_name": "F",
+        "statistic": 7.136935992872266,
+        "df_numerator": 2,
+        "df_denominator": 12.0,
+        "p_value": 0.0090770138662744,
+        "sum_sq_between": 19.705413333333333,
+        "sum_sq_within": 16.566280000000003,
+        "mean_sq_between": 9.852706666666666,
+        "mean_sq_within": 1.3805233333333335,
+        "test_name": "classical_f"
+      },
+      "group_summaries": [
+        {
+          "group": "Controls",
+          "n": 6,
+          "mean": 8.25,
+          "sd": 0.940276555062392,
+          "ci_lower": 7.263240271758907,
+          "ci_upper": 9.236759728241093,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Drug A",
+          "n": 4,
+          "mean": 8.9,
+          "sd": 0.9036223399923959,
+          "ci_lower": 7.462135211359691,
+          "ci_upper": 10.33786478864031,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Drug B",
+          "n": 5,
+          "mean": 10.878,
+          "sd": 1.5569264594064811,
+          "ci_lower": 8.944820467504119,
+          "ci_upper": 12.811179532495881,
+          "conf_level": 0.95,
+          "median": null
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Controls",
+          "group_b": "Drug A",
+          "estimate": 0.6500000000000004,
+          "ci_lower": -1.25630413714829,
+          "ci_upper": 2.556304137148291,
+          "p_adjusted": 0.6201019800184548,
+          "conf_level": 0.95,
+          "df": 12.0
+        },
+        {
+          "group_a": "Controls",
+          "group_b": "Drug B",
+          "estimate": 2.628,
+          "ci_lower": 0.8397282064206111,
+          "ci_upper": 4.416271793579389,
+          "p_adjusted": 0.005825360847946906,
+          "conf_level": 0.95,
+          "df": 12.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the model residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9638301803062004,
+          "df": [],
+          "p_value": 0.7585746836893211,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 1.1471204323877033,
+          "df": [
+            2.0,
+            12.0
+          ],
+          "p_value": 0.35004259994666637,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.722983585620053,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "mvtnorm": "1.5-0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "centring": 9.299333333333333,
+        "conf_level": 0.95,
+        "dunnett": {
+          "alternative": "two_sided",
+          "control": "Controls",
+          "critical_value": 2.513482903596473,
+          "cross_check": {
+            "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+            "engine": "mvtnorm::pmvt",
+            "max_abs_difference": 6.661338147750939e-16,
+            "max_error_estimate": 1e-15,
+            "mvtnorm_version": "1.5-0",
+            "seed": 20261213
+          },
+          "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+          "statistics": [
+            0.8570321259343827,
+            3.693752311235729
+          ]
+        },
+        "fit": "stats::aov",
+        "formula": "response ~ group",
+        "levels": [
+          "Controls",
+          "Drug A",
+          "Drug B"
+        ],
+        "posthoc": "Dunnett",
+        "variance_model": "equal"
+      },
+      "effect_sizes": [
+        {
+          "name": "eta_squared",
+          "value": 0.5432724949519865,
+          "ci_lower": 0.056428246064146696,
+          "ci_upper": 0.7126386009244322,
+          "conf_level": 0.95,
+          "basis": "sums of squares; interval from the noncentral F distribution"
+        },
+        {
+          "name": "omega_squared",
+          "value": 0.4500230840769446,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "sums of squares (less biased than eta squared); no interval computed"
+        }
+      ]
+    },
+    "fabric_one_sided_greater": {
+      "method": "one_way_anova",
+      "sample_information": {
+        "n_total": 12,
+        "experimental_units": 12,
+        "group_count": 4
+      },
+      "test": {
+        "statistic_name": "F",
+        "statistic": 7.052631578947373,
+        "df_numerator": 3,
+        "df_denominator": 8.0,
+        "p_value": 0.012315432895305766,
+        "sum_sq_between": 402.0,
+        "sum_sq_within": 151.99999999999991,
+        "mean_sq_between": 134.0,
+        "mean_sq_within": 18.99999999999999,
+        "test_name": "classical_f"
+      },
+      "group_summaries": [
+        {
+          "group": "Standard",
+          "n": 3,
+          "mean": 50.0,
+          "sd": 4.358898943540674,
+          "ci_lower": 39.17189475264194,
+          "ci_upper": 60.82810524735806,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 1",
+          "n": 3,
+          "mean": 61.0,
+          "sd": 5.196152422706632,
+          "ci_lower": 48.09204181075161,
+          "ci_upper": 73.90795818924839,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 2",
+          "n": 3,
+          "mean": 52.0,
+          "sd": 3.0,
+          "ci_lower": 44.54758686474901,
+          "ci_upper": 59.45241313525099,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Process 3",
+          "n": 3,
+          "mean": 45.0,
+          "sd": 4.58257569495584,
+          "ci_lower": 33.616250899209724,
+          "ci_upper": 56.383749100790276,
+          "conf_level": 0.95,
+          "median": null
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Standard",
+          "group_b": "Process 1",
+          "estimate": 11.0,
+          "ci_lower": 2.3997728879016833,
+          "ci_upper": null,
+          "p_adjusted": 0.01836593298092908,
+          "conf_level": 0.95,
+          "df": 8.0
+        },
+        {
+          "group_a": "Standard",
+          "group_b": "Process 2",
+          "estimate": 2.0,
+          "ci_lower": -6.600227112098317,
+          "ci_upper": null,
+          "p_adjusted": 0.5211422144552378,
+          "conf_level": 0.95,
+          "df": 8.0
+        },
+        {
+          "group_a": "Standard",
+          "group_b": "Process 3",
+          "estimate": -5.0,
+          "ci_lower": -13.600227112098317,
+          "ci_upper": null,
+          "p_adjusted": 0.9818981987701625,
+          "conf_level": 0.95,
+          "df": 8.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the model residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9266104807995192,
+          "df": [],
+          "p_value": 0.34556544697374114,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 0.04999999999999999,
+          "df": [
+            3.0,
+            8.0
+          ],
+          "p_value": 0.9841498619204837,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.7320508075688774,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "mvtnorm": "1.5-0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "centring": 52.0,
+        "conf_level": 0.95,
+        "dunnett": {
+          "alternative": "greater",
+          "control": "Standard",
+          "critical_value": 2.4164552068714475,
+          "cross_check": {
+            "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+            "engine": "mvtnorm::pmvt",
+            "max_abs_difference": 1.6364840779381495e-05,
+            "max_error_estimate": 8.712426565289031e-05,
+            "mvtnorm_version": "1.5-0",
+            "seed": 20261213
+          },
+          "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+          "statistics": [
+            3.090733178219591,
+            0.5619514869490165,
+            -1.4048787173725412
+          ]
+        },
+        "fit": "stats::aov",
+        "formula": "response ~ group",
+        "levels": [
+          "Standard",
+          "Process 1",
+          "Process 2",
+          "Process 3"
+        ],
+        "posthoc": "Dunnett",
+        "variance_model": "equal"
+      },
+      "effect_sizes": [
+        {
+          "name": "eta_squared",
+          "value": 0.7256317689530687,
+          "ci_lower": 0.07452126066458126,
+          "ci_upper": 0.818158261657452,
+          "conf_level": 0.95,
+          "basis": "sums of squares; interval from the noncentral F distribution"
+        },
+        {
+          "name": "omega_squared",
+          "value": 0.6020942408376965,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "sums of squares (less biased than eta squared); no interval computed"
+        }
+      ]
+    },
+    "blood_one_sided_less": {
+      "method": "one_way_anova",
+      "sample_information": {
+        "n_total": 15,
+        "experimental_units": 15,
+        "group_count": 3
+      },
+      "test": {
+        "statistic_name": "F",
+        "statistic": 7.136935992872266,
+        "df_numerator": 2,
+        "df_denominator": 12.0,
+        "p_value": 0.0090770138662744,
+        "sum_sq_between": 19.705413333333333,
+        "sum_sq_within": 16.566280000000003,
+        "mean_sq_between": 9.852706666666666,
+        "mean_sq_within": 1.3805233333333335,
+        "test_name": "classical_f"
+      },
+      "group_summaries": [
+        {
+          "group": "Controls",
+          "n": 6,
+          "mean": 8.25,
+          "sd": 0.940276555062392,
+          "ci_lower": 7.263240271758907,
+          "ci_upper": 9.236759728241093,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Drug A",
+          "n": 4,
+          "mean": 8.9,
+          "sd": 0.9036223399923959,
+          "ci_lower": 7.462135211359691,
+          "ci_upper": 10.33786478864031,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "Drug B",
+          "n": 5,
+          "mean": 10.878,
+          "sd": 1.5569264594064811,
+          "ci_lower": 8.944820467504119,
+          "ci_upper": 12.811179532495881,
+          "conf_level": 0.95,
+          "median": null
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Controls",
+          "group_b": "Drug A",
+          "estimate": 0.6500000000000004,
+          "ci_lower": null,
+          "ci_upper": 2.2586919852096154,
+          "p_adjusted": 0.9167605946715811,
+          "conf_level": 0.95,
+          "df": 12.0
+        },
+        {
+          "group_a": "Controls",
+          "group_b": "Drug B",
+          "estimate": 2.628,
+          "ci_lower": null,
+          "ci_upper": 4.137086848025763,
+          "p_adjusted": 0.9998432481582378,
+          "conf_level": 0.95,
+          "df": 12.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the model residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9638301803062004,
+          "df": [],
+          "p_value": 0.7585746836893211,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 1.1471204323877033,
+          "df": [
+            2.0,
+            12.0
+          ],
+          "p_value": 0.35004259994666637,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.722983585620053,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "mvtnorm": "1.5-0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "centring": 9.299333333333333,
+        "conf_level": 0.95,
+        "dunnett": {
+          "alternative": "less",
+          "control": "Controls",
+          "critical_value": 2.1210780185504587,
+          "cross_check": {
+            "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+            "engine": "mvtnorm::pmvt",
+            "max_abs_difference": 1.1102230246251565e-15,
+            "max_error_estimate": 1e-15,
+            "mvtnorm_version": "1.5-0",
+            "seed": 20261213
+          },
+          "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+          "statistics": [
+            0.8570321259343827,
+            3.693752311235729
+          ]
+        },
+        "fit": "stats::aov",
+        "formula": "response ~ group",
+        "levels": [
+          "Controls",
+          "Drug A",
+          "Drug B"
+        ],
+        "posthoc": "Dunnett",
+        "variance_model": "equal"
+      },
+      "effect_sizes": [
+        {
+          "name": "eta_squared",
+          "value": 0.5432724949519865,
+          "ci_lower": 0.056428246064146696,
+          "ci_upper": 0.7126386009244322,
+          "conf_level": 0.95,
+          "basis": "sums of squares; interval from the noncentral F distribution"
+        },
+        {
+          "name": "omega_squared",
+          "value": 0.4500230840769446,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "sums of squares (less biased than eta squared); no interval computed"
+        }
+      ]
+    },
+    "table_1a_equal_fives": {
+      "method": "one_way_anova",
+      "sample_information": {
+        "n_total": 15,
+        "experimental_units": 15,
+        "group_count": 3
+      },
+      "test": {
+        "statistic_name": "F",
+        "statistic": 0.03221957040572807,
+        "df_numerator": 2,
+        "df_denominator": 12.0,
+        "p_value": 0.9683774205177983,
+        "sum_sq_between": 0.9000000000000044,
+        "sum_sq_within": 167.60000000000002,
+        "mean_sq_between": 0.4500000000000022,
+        "mean_sq_within": 13.966666666666669,
+        "test_name": "classical_f"
+      },
+      "group_summaries": [
+        {
+          "group": "Control",
+          "n": 5,
+          "mean": 5.2,
+          "sd": 3.8340579025361627,
+          "ci_lower": 0.4393883353922101,
+          "ci_upper": 9.96061166460779,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "A",
+          "n": 5,
+          "mean": 5.5,
+          "sd": 3.5355339059327378,
+          "ci_lower": 1.1100548345745862,
+          "ci_upper": 9.889945165425413,
+          "conf_level": 0.95,
+          "median": null
+        },
+        {
+          "group": "B",
+          "n": 5,
+          "mean": 5.8,
+          "sd": 3.8340579025361627,
+          "ci_lower": 1.0393883353922098,
+          "ci_upper": 10.56061166460779,
+          "conf_level": 0.95,
+          "median": null
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Control",
+          "group_b": "A",
+          "estimate": 0.2999999999999998,
+          "ci_lower": -4.682631639151194,
+          "ci_upper": null,
+          "p_adjusted": 0.615745207976707,
+          "conf_level": 0.95,
+          "df": 12.0
+        },
+        {
+          "group_a": "Control",
+          "group_b": "B",
+          "estimate": 0.5999999999999996,
+          "ci_lower": -4.382631639151194,
+          "ci_upper": null,
+          "p_adjusted": 0.5628220345853077,
+          "conf_level": 0.95,
+          "df": 12.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the model residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9524564234487266,
+          "df": [],
+          "p_value": 0.5639378083512792,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from group medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 3.306295658314365e-33,
+          "df": [
+            2.0,
+            12.0
+          ],
+          "p_value": 1.0,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.0844353369380766,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "mvtnorm": "1.5-0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "centring": 5.5,
+        "conf_level": 0.95,
+        "dunnett": {
+          "alternative": "greater",
+          "control": "Control",
+          "critical_value": 2.10805725233958,
+          "cross_check": {
+            "algorithm": "GenzBretz(maxpts = 1e6, abseps = 1e-04)",
+            "engine": "mvtnorm::pmvt",
+            "max_abs_difference": 7.771561172376096e-16,
+            "max_error_estimate": 1e-15,
+            "mvtnorm_version": "1.5-0",
+            "seed": 20261213
+          },
+          "probability_method": "product-correlation double integral (stats::integrate, rel.tol 1e-10)",
+          "statistics": [
+            0.12692432864846653,
+            0.25384865729693307
+          ]
+        },
+        "fit": "stats::aov",
+        "formula": "response ~ group",
+        "levels": [
+          "Control",
+          "A",
+          "B"
+        ],
+        "posthoc": "Dunnett",
+        "variance_model": "equal"
+      },
+      "effect_sizes": [
+        {
+          "name": "eta_squared",
+          "value": 0.005341246290801212,
+          "ci_lower": 0.0,
+          "ci_upper": 0.030938842147582593,
+          "conf_level": 0.95,
+          "basis": "sums of squares; interval from the noncentral F distribution"
+        },
+        {
+          "name": "omega_squared",
+          "value": -0.14815491413956883,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "sums of squares (less biased than eta squared); no interval computed"
+        }
+      ]
+    }
+  },
+  "kruskal_runs": {
+    "caps": {
+      "family": "kruskal_wallis",
+      "method": "kruskal_wallis",
+      "sample_information": {
+        "n_total": 12,
+        "experimental_units": 12,
+        "group_count": 3
+      },
+      "test": {
+        "statistic": 5.656410256410254,
+        "df": 2,
+        "p_value": 0.048629148629148626,
+        "p_method": "exact_permutation",
+        "tie_correction": 1.0,
+        "tied_values": 0,
+        "statistic_name": "H",
+        "p_chi_squared": 0.05911886928979614,
+        "p_exact": 0.048629148629148626,
+        "exact_assignments": 27720
+      },
+      "group_summaries": [
+        {
+          "group": "Standard",
+          "n": 5,
+          "median": 340.0,
+          "q1": 338.0,
+          "q3": 342.0,
+          "minimum": 330.0,
+          "maximum": 345.0,
+          "mean_rank": 4.8
+        },
+        {
+          "group": "Modification 1",
+          "n": 3,
+          "median": 339.0,
+          "q1": 336.0,
+          "q3": 341.5,
+          "minimum": 333.0,
+          "maximum": 344.0,
+          "mean_rank": 4.666666666666667
+        },
+        {
+          "group": "Modification 2",
+          "n": 4,
+          "median": 348.0,
+          "q1": 346.0,
+          "q3": 350.5,
+          "minimum": 343.0,
+          "maximum": 355.0,
+          "mean_rank": 10.0
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Standard",
+          "group_b": "Modification 1",
+          "mean_rank_difference": -0.13333333333333286,
+          "z": -0.05063696835418315,
+          "p_unadjusted": 0.9596148041121083,
+          "p_adjusted": 0.9596148041121083
+        },
+        {
+          "group_a": "Standard",
+          "group_b": "Modification 2",
+          "mean_rank_difference": 5.2,
+          "z": 2.1499353995462798,
+          "p_unadjusted": 0.031560325038316135,
+          "p_adjusted": 0.09468097511494841
+        },
+        {
+          "group_a": "Modification 1",
+          "group_b": "Modification 2",
+          "mean_rank_difference": 5.333333333333333,
+          "z": 1.9367281045401679,
+          "p_unadjusted": 0.05277858839143341,
+          "p_adjusted": 0.10555717678286682
+        }
+      ],
+      "effect_sizes": [
+        {
+          "name": "epsilon_squared",
+          "value": 0.514219114219114,
+          "basis": "H / (N - 1); descriptive, no interval"
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tie_correction",
+          "label": "Tie correction factor 1 \u2212 \u03a3(t\u00b3 \u2212 t)/(N\u00b3 \u2212 N)",
+          "computed": true,
+          "statistic_name": "C",
+          "statistic": 1.0,
+          "df": [],
+          "p_value": null,
+          "note": "0 of 12 values share their value with another (1 means no ties); H is divided by this factor"
+        },
+        {
+          "diagnostic_id": "smallest_group",
+          "label": "Smallest group size",
+          "computed": true,
+          "statistic_name": "n",
+          "statistic": 3.0,
+          "df": [],
+          "p_value": null,
+          "note": "Below 5: the exact p-value is reported; the chi-squared one is approximate"
+        },
+        {
+          "diagnostic_id": "group_iqr_ratio",
+          "label": "Largest / smallest group interquartile range",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.375,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only: H reads as a shift in location only if the shapes are alike"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "exact_max_assignments": 10000000.0,
+        "family": "kruskal_wallis",
+        "levels": [
+          "Standard",
+          "Modification 1",
+          "Modification 2"
+        ],
+        "p_adjustment": "holm",
+        "posthoc": "Dunn",
+        "quantile_type": 7,
+        "test": "stats::kruskal.test"
+      }
+    },
+    "pigs": {
+      "family": "kruskal_wallis",
+      "method": "kruskal_wallis",
+      "sample_information": {
+        "n_total": 56,
+        "experimental_units": 56,
+        "group_count": 8
+      },
+      "test": {
+        "statistic": 18.56541380297825,
+        "df": 7,
+        "p_value": 0.00966343126440608,
+        "p_method": "chi_squared_approximation",
+        "tie_correction": 0.9945317840054683,
+        "tied_values": 47,
+        "statistic_name": "H",
+        "p_chi_squared": 0.00966343126440608,
+        "p_exact": null,
+        "exact_assignments": null
+      },
+      "group_summaries": [
+        {
+          "group": "Litter 1",
+          "n": 10,
+          "median": 3.0,
+          "q1": 2.2,
+          "q3": 3.3,
+          "minimum": 1.1,
+          "maximum": 4.4,
+          "mean_rank": 31.7
+        },
+        {
+          "group": "Litter 2",
+          "n": 8,
+          "median": 2.5999999999999996,
+          "q1": 2.2249999999999996,
+          "q3": 3.2750000000000004,
+          "minimum": 1.6,
+          "maximum": 3.5,
+          "mean_rank": 27.0625
+        },
+        {
+          "group": "Litter 3",
+          "n": 10,
+          "median": 3.2,
+          "q1": 3.125,
+          "q3": 3.3,
+          "minimum": 2.6,
+          "maximum": 3.6,
+          "mean_rank": 41.4
+        },
+        {
+          "group": "Litter 4",
+          "n": 8,
+          "median": 3.05,
+          "q1": 2.7499999999999996,
+          "q3": 3.2250000000000005,
+          "minimum": 2.5,
+          "maximum": 3.3,
+          "mean_rank": 34.6875
+        },
+        {
+          "group": "Litter 5",
+          "n": 6,
+          "median": 2.35,
+          "q1": 2.025,
+          "q3": 2.6,
+          "minimum": 2.0,
+          "maximum": 2.9,
+          "mean_rank": 17.583333333333332
+        },
+        {
+          "group": "Litter 6",
+          "n": 4,
+          "median": 3.0,
+          "q1": 2.8,
+          "q3": 3.1,
+          "minimum": 2.5,
+          "maximum": 3.1,
+          "mean_rank": 30.5
+        },
+        {
+          "group": "Litter 7",
+          "n": 6,
+          "median": 2.2,
+          "q1": 1.45,
+          "q3": 2.425,
+          "minimum": 1.2,
+          "maximum": 2.6,
+          "mean_rank": 11.916666666666666
+        },
+        {
+          "group": "Litter 8",
+          "n": 4,
+          "median": 2.45,
+          "q1": 2.15,
+          "q3": 2.625,
+          "minimum": 1.4,
+          "maximum": 3.0,
+          "mean_rank": 18.0
+        }
+      ],
+      "comparisons": [
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 2",
+          "mean_rank_difference": -4.637499999999999,
+          "z": -0.6010941642945704,
+          "p_unadjusted": 0.5477772700290888,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 3",
+          "mean_rank_difference": 9.7,
+          "z": 1.3335416503931676,
+          "p_unadjusted": 0.18235411674811294,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 4",
+          "mean_rank_difference": 2.9875000000000007,
+          "z": 0.3872277769983892,
+          "p_unadjusted": 0.6985875880412412,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 5",
+          "mean_rank_difference": -14.116666666666667,
+          "z": -1.6807287997759586,
+          "p_unadjusted": 0.0928156039203134,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 6",
+          "mean_rank_difference": -1.1999999999999993,
+          "z": -0.12470879186640209,
+          "p_unadjusted": 0.9007540968405996,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -19.78333333333333,
+          "z": -2.355401517513651,
+          "p_unadjusted": 0.01850270085107934,
+          "p_adjusted": 0.4440648204259041
+        },
+        {
+          "group_a": "Litter 1",
+          "group_b": "Litter 8",
+          "mean_rank_difference": -13.7,
+          "z": -1.4237587071414246,
+          "p_unadjusted": 0.1545163328083493,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 3",
+          "mean_rank_difference": 14.337499999999999,
+          "z": 1.8583692896115156,
+          "p_unadjusted": 0.06311659029409741,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 4",
+          "mean_rank_difference": 7.625,
+          "z": 0.9376045188014912,
+          "p_unadjusted": 0.3484476882805169,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 5",
+          "mean_rank_difference": -9.479166666666668,
+          "z": -1.079137061913979,
+          "p_unadjusted": 0.28052663161933256,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 6",
+          "mean_rank_difference": 3.4375,
+          "z": 0.34512539846319007,
+          "p_unadjusted": 0.7300000999886556,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -15.145833333333334,
+          "z": -1.7242475692559618,
+          "p_unadjusted": 0.0846631599622982,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 2",
+          "group_b": "Litter 8",
+          "mean_rank_difference": -9.0625,
+          "z": -0.9098760504938647,
+          "p_unadjusted": 0.3628878814753143,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 3",
+          "group_b": "Litter 4",
+          "mean_rank_difference": -6.712499999999999,
+          "z": -0.870047348318556,
+          "p_unadjusted": 0.3842745294116232,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 3",
+          "group_b": "Litter 5",
+          "mean_rank_difference": -23.816666666666666,
+          "z": -2.8356097460210683,
+          "p_unadjusted": 0.004573829754094865,
+          "p_adjusted": 0.12349340336056136
+        },
+        {
+          "group_a": "Litter 3",
+          "group_b": "Litter 6",
+          "mean_rank_difference": -10.899999999999999,
+          "z": -1.1327715261198195,
+          "p_unadjusted": 0.25731021178118435,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 3",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -29.483333333333334,
+          "z": -3.5102824637587613,
+          "p_unadjusted": 0.0004476309078339394,
+          "p_adjusted": 0.012533665419350304
+        },
+        {
+          "group_a": "Litter 3",
+          "group_b": "Litter 8",
+          "mean_rank_difference": -23.4,
+          "z": -2.4318214413948422,
+          "p_unadjusted": 0.015023111390352378,
+          "p_adjusted": 0.37557778475880943
+        },
+        {
+          "group_a": "Litter 4",
+          "group_b": "Litter 5",
+          "mean_rank_difference": -17.104166666666668,
+          "z": -1.9471901710579709,
+          "p_unadjusted": 0.051511939630096926,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 4",
+          "group_b": "Litter 6",
+          "mean_rank_difference": -4.1875,
+          "z": -0.42042548540061336,
+          "p_unadjusted": 0.6741746536081138,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 4",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -22.770833333333336,
+          "z": -2.592300678399954,
+          "p_unadjusted": 0.009533640786214116,
+          "p_adjusted": 0.247874660441567
+        },
+        {
+          "group_a": "Litter 4",
+          "group_b": "Litter 8",
+          "mean_rank_difference": -16.6875,
+          "z": -1.675426934357668,
+          "p_unadjusted": 0.09385049567317202,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 5",
+          "group_b": "Litter 6",
+          "mean_rank_difference": 12.916666666666668,
+          "z": 1.2302855441099108,
+          "p_unadjusted": 0.21859019568656377,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 5",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -5.666666666666666,
+          "z": -0.6034456237704038,
+          "p_unadjusted": 0.5462122788668667,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 5",
+          "group_b": "Litter 8",
+          "mean_rank_difference": 0.41666666666666785,
+          "z": 0.03968663045515852,
+          "p_unadjusted": 0.9683429606315224,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 6",
+          "group_b": "Litter 7",
+          "mean_rank_difference": -18.583333333333336,
+          "z": -1.7700237183000653,
+          "p_unadjusted": 0.07672318966311843,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 6",
+          "group_b": "Litter 8",
+          "mean_rank_difference": -12.5,
+          "z": -1.0868631365830888,
+          "p_unadjusted": 0.27709729993244453,
+          "p_adjusted": 1.0
+        },
+        {
+          "group_a": "Litter 7",
+          "group_b": "Litter 8",
+          "mean_rank_difference": 6.083333333333334,
+          "z": 0.5794248046453129,
+          "p_unadjusted": 0.5623025711601025,
+          "p_adjusted": 1.0
+        }
+      ],
+      "effect_sizes": [
+        {
+          "name": "epsilon_squared",
+          "value": 0.33755297823596814,
+          "basis": "H / (N - 1); descriptive, no interval"
+        }
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tie_correction",
+          "label": "Tie correction factor 1 \u2212 \u03a3(t\u00b3 \u2212 t)/(N\u00b3 \u2212 N)",
+          "computed": true,
+          "statistic_name": "C",
+          "statistic": 0.9945317840054683,
+          "df": [],
+          "p_value": null,
+          "note": "47 of 56 values share their value with another (1 means no ties); H is divided by this factor"
+        },
+        {
+          "diagnostic_id": "smallest_group",
+          "label": "Smallest group size",
+          "computed": true,
+          "statistic_name": "n",
+          "statistic": 4.0,
+          "df": [],
+          "p_value": null,
+          "note": "Below 5: the chi-squared approximation can be inaccurate, and these group sizes allow too many assignments for the exact p-value"
+        },
+        {
+          "diagnostic_id": "group_iqr_ratio",
+          "label": "Largest / smallest group interquartile range",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 6.28571428571429,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only: H reads as a shift in location only if the shapes are alike"
+        }
+      ],
+      "warnings": [],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      },
+      "model": {
+        "exact_max_assignments": 10000000.0,
+        "family": "kruskal_wallis",
+        "levels": [
+          "Litter 1",
+          "Litter 2",
+          "Litter 3",
+          "Litter 4",
+          "Litter 5",
+          "Litter 6",
+          "Litter 7",
+          "Litter 8"
+        ],
+        "p_adjustment": "holm",
+        "posthoc": "Dunn",
+        "quantile_type": 7,
+        "test": "stats::kruskal.test"
+      }
+    }
+  },
+  "checks": {
+    "Dunnett (a) fabric status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "Dunnett (a) fabric mean Standard": {
+      "ours": 50.0,
+      "printed": "50",
+      "rule": "printed precision (0 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric mean Process 1": {
+      "ours": 61.0,
+      "printed": "61",
+      "rule": "printed precision (0 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric mean Process 2": {
+      "ours": 52.0,
+      "printed": "52",
+      "rule": "printed precision (0 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric mean Process 3": {
+      "ours": 45.0,
+      "printed": "45",
+      "rule": "printed precision (0 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric s^2": {
+      "ours": 18.99999999999999,
+      "printed": "19",
+      "rule": "printed precision (0 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric s": {
+      "ours": 4.358898943540672,
+      "printed": "4.36",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric df": {
+      "ours": 8.0,
+      "passed": true
+    },
+    "Dunnett (a) fabric SE of a difference": {
+      "ours": 3.559026084010436,
+      "printed": "3.56",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (a) fabric two-sided critical value": {
+      "ours": 2.8796615051142536,
+      "rule": "2.94 - 0.10 <= ours <= 2.94 (Dunnett: his two-sided tables are 'somewhat larger than necessary')",
+      "passed": true
+    },
+    "Dunnett (a) fabric difference Process 1": {
+      "ours": 11.0,
+      "printed": 11,
+      "passed": true
+    },
+    "Dunnett (a) fabric limits Process 1": {
+      "ours": [
+        0.7512095901776199,
+        21.24879040982238
+      ],
+      "printed": [
+        0,
+        22
+      ],
+      "rule": "each limit within 1.0 of the printed limit (printed with the allowance rounded to whole pounds), and our interval inside the printed one widened by 0.5",
+      "passed": true
+    },
+    "Dunnett (a) fabric difference Process 2": {
+      "ours": 2.0,
+      "printed": 2,
+      "passed": true
+    },
+    "Dunnett (a) fabric limits Process 2": {
+      "ours": [
+        -8.24879040982238,
+        12.24879040982238
+      ],
+      "printed": [
+        -9,
+        13
+      ],
+      "rule": "each limit within 1.0 of the printed limit (printed with the allowance rounded to whole pounds), and our interval inside the printed one widened by 0.5",
+      "passed": true
+    },
+    "Dunnett (a) fabric difference Process 3": {
+      "ours": -5.0,
+      "printed": -5,
+      "passed": true
+    },
+    "Dunnett (a) fabric limits Process 3": {
+      "ours": [
+        -15.24879040982238,
+        5.24879040982238
+      ],
+      "printed": [
+        -16,
+        6
+      ],
+      "rule": "each limit within 1.0 of the printed limit (printed with the allowance rounded to whole pounds), and our interval inside the printed one widened by 0.5",
+      "passed": true
+    },
+    "Dunnett (b) blood status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "Dunnett (b) blood mean Controls": {
+      "ours": 8.25,
+      "printed": "8.25",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood mean Drug A": {
+      "ours": 8.9,
+      "printed": "8.90",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood mean Drug B": {
+      "ours": 10.878,
+      "printed": "10.88",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood s^2": {
+      "ours": 1.3805233333333335,
+      "printed": "1.3805",
+      "rule": "printed precision (4 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood s": {
+      "ours": 1.1749567367921823,
+      "printed": "1.175",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood df": {
+      "ours": 12.0,
+      "passed": true
+    },
+    "Dunnett (b) blood sum Controls": {
+      "ours": 49.5,
+      "printed": "49.50",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood sum Drug A": {
+      "ours": 35.6,
+      "printed": "35.60",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood sum Drug B": {
+      "ours": 54.39,
+      "printed": "54.39",
+      "rule": "printed precision (2 decimals)",
+      "passed": true
+    },
+    "Dunnett (b) blood two-sided critical value": {
+      "ours": 2.513482903596473,
+      "rule": "|ours - 2.50| <= 0.10 (equal-n table used for unequal n, stated as approximate)",
+      "passed": true
+    },
+    "Dunnett (b) blood limits Drug A": {
+      "ours": [
+        -1.25630413714829,
+        2.556304137148291
+      ],
+      "printed": [
+        -0.25,
+        2.55
+      ],
+      "rule": "each limit within 0.10 of the printed limit",
+      "passed": false
+    },
+    "Dunnett (b) blood limits Drug B": {
+      "ours": [
+        0.8397282064206111,
+        4.416271793579389
+      ],
+      "printed": [
+        0.85,
+        4.41
+      ],
+      "rule": "each limit within 0.10 of the printed limit",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided critical value": {
+      "ours": 2.4164552068714475,
+      "printed": "2.42",
+      "rule": "equal to the printed 2.42 at 2 decimals (Table 1a, equal n, computed without approximation)",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided allowance Process 1": {
+      "ours": 8.600227112098317,
+      "printed": 9,
+      "rule": "ours (estimate - lower limit) rounded to whole lb equal to the printed allowance 9",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided lower limit Process 1": {
+      "ours": [
+        2.3997728879016833,
+        null
+      ],
+      "printed": [
+        2,
+        null
+      ],
+      "rule": "lower limit within 0.52 of the printed limit (0.5 for the allowance rounded to whole lb, 0.018 for t printed to 2 decimals x SE 3.56); no upper limit (null)",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided allowance Process 2": {
+      "ours": 8.600227112098317,
+      "printed": 9,
+      "rule": "ours (estimate - lower limit) rounded to whole lb equal to the printed allowance 9",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided lower limit Process 2": {
+      "ours": [
+        -6.600227112098317,
+        null
+      ],
+      "printed": [
+        -7,
+        null
+      ],
+      "rule": "lower limit within 0.52 of the printed limit (0.5 for the allowance rounded to whole lb, 0.018 for t printed to 2 decimals x SE 3.56); no upper limit (null)",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided allowance Process 3": {
+      "ours": 8.600227112098317,
+      "printed": 9,
+      "rule": "ours (estimate - lower limit) rounded to whole lb equal to the printed allowance 9",
+      "passed": true
+    },
+    "Dunnett (a) fabric one-sided lower limit Process 3": {
+      "ours": [
+        -13.600227112098317,
+        null
+      ],
+      "printed": [
+        -14,
+        null
+      ],
+      "rule": "lower limit within 0.52 of the printed limit (0.5 for the allowance rounded to whole lb, 0.018 for t printed to 2 decimals x SE 3.56); no upper limit (null)",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided critical value": {
+      "ours": 2.1210780185504587,
+      "rule": "|ours - 2.11| <= 0.05 (equal-n table used for unequal n, stated as approximate)",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided allowance Drug A": {
+      "ours": 1.608691985209615,
+      "printed": "1.60",
+      "rule": "ours (upper limit - estimate) within 0.05 of the printed allowance",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided upper limit Drug A": {
+      "ours": [
+        null,
+        2.2586919852096154
+      ],
+      "printed": [
+        null,
+        2.25
+      ],
+      "rule": "upper limit within 0.06 of the printed limit; no lower limit (null)",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided allowance Drug B": {
+      "ours": 1.5090868480257633,
+      "printed": "1.50",
+      "rule": "ours (upper limit - estimate) within 0.05 of the printed allowance",
+      "passed": true
+    },
+    "Dunnett (b) blood one-sided upper limit Drug B": {
+      "ours": [
+        null,
+        4.137086848025763
+      ],
+      "printed": [
+        null,
+        4.13
+      ],
+      "rule": "upper limit within 0.06 of the printed limit; no lower limit (null)",
+      "passed": true
+    },
+    "Dunnett Table 1a entry p = 2, df 12": {
+      "ours": 2.10805725233958,
+      "printed": "2.11",
+      "rule": "the app on three equal groups of 5 (df 12, p = 2): critical value equal to the printed 2.11 at 2 decimals",
+      "passed": true
+    },
+    "KW Table 6.1 sizes 2,2,2 H 4.5714": {
+      "ours": 0.06666666666666667,
+      "printed": ".067",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.571428571,
+      "assignments": 90,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.06666666666666667,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 2,2,2 H 3.7143": {
+      "ours": 0.2,
+      "printed": ".200",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 3.714285714,
+      "assignments": 90,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.2,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,2,2 H 5.3572": {
+      "ours": 0.02857142857142857,
+      "printed": ".029",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.357142857,
+      "assignments": 210,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.02857142857142857,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,2,2 H 4.7143": {
+      "ours": 0.047619047619047616,
+      "printed": ".048",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.714285714,
+      "assignments": 210,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.047619047619047616,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,2,2 H 4.5000": {
+      "ours": 0.06666666666666667,
+      "printed": ".067",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.5,
+      "assignments": 210,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.06666666666666667,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,2,2 H 4.4643": {
+      "ours": 0.10476190476190476,
+      "printed": ".105",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.464285714,
+      "assignments": 210,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10476190476190476,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,2 H 6.2500": {
+      "ours": 0.010714285714285714,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.25,
+      "assignments": 560,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,2 H 5.3611": {
+      "ours": 0.03214285714285714,
+      "printed": ".032",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.361111111,
+      "assignments": 560,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.03214285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,2 H 5.1389": {
+      "ours": 0.060714285714285714,
+      "printed": ".061",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.138888889,
+      "assignments": 560,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.060714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,2 H 4.5556": {
+      "ours": 0.1,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.555555556,
+      "assignments": 560,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.1,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,2 H 4.2500": {
+      "ours": 0.12142857142857143,
+      "printed": ".121",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.25,
+      "assignments": 560,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.12142857142857143,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 7.2000": {
+      "ours": 0.0035714285714285713,
+      "printed": ".004",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.2,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.0035714285714285713,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 6.4889": {
+      "ours": 0.010714285714285714,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.488888889,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 5.6889": {
+      "ours": 0.02857142857142857,
+      "printed": ".029",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.688888889,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.02857142857142857,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 5.6000": {
+      "ours": 0.05,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.6,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 5.0667": {
+      "ours": 0.08571428571428572,
+      "printed": ".086",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.066666667,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.08571428571428572,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 3,3,3 H 4.6222": {
+      "ours": 0.1,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.622222222,
+      "assignments": 1680,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.1,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,2,2 H 6.0000": {
+      "ours": 0.014285714285714285,
+      "printed": ".014",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.0,
+      "assignments": 420,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.014285714285714285,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,2,2 H 5.3333": {
+      "ours": 0.03333333333333333,
+      "printed": ".033",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.333333333,
+      "assignments": 420,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.03333333333333333,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,2,2 H 5.1250": {
+      "ours": 0.05238095238095238,
+      "printed": ".052",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.125,
+      "assignments": 420,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05238095238095238,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,2,2 H 4.3750": {
+      "ours": 4.458333333,
+      "printed": "4.3750",
+      "passed": false,
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "note": "no assignment gives H",
+      "independent_exact_p_at_nearest_H": 0.1
+    },
+    "KW Table 6.1 sizes 4,2,2 H 4.1667": {
+      "ours": 0.10476190476190476,
+      "printed": ".105",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.166666667,
+      "assignments": 420,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10476190476190476,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,2 H 6.4444": {
+      "ours": 0.007936507936507936,
+      "printed": ".009",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 6.444444444,
+      "assignments": 1260,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.007936507936507936,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,2 H 6.4222": {
+      "ours": 6.444444444,
+      "printed": "6.4222",
+      "passed": false,
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "note": "no assignment gives H",
+      "independent_exact_p_at_nearest_H": 0.007936507936507936
+    },
+    "KW Table 6.1 sizes 4,3,2 H 5.4444": {
+      "ours": 0.046031746031746035,
+      "printed": ".047",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.444444444,
+      "assignments": 1260,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.046031746031746035,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,2 H 5.4000": {
+      "ours": 0.050793650793650794,
+      "printed": ".052",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.4,
+      "assignments": 1260,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.050793650793650794,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,2 H 4.5111": {
+      "ours": 0.09841269841269841,
+      "printed": ".098",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.511111111,
+      "assignments": 1260,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09841269841269841,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,2 H 4.4667": {
+      "ours": 4.444444444,
+      "printed": "4.4667",
+      "passed": false,
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "note": "no assignment gives H",
+      "independent_exact_p_at_nearest_H": 0.10158730158730159
+    },
+    "KW Table 6.1 sizes 4,3,3 H 6.7455": {
+      "ours": 0.01,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.745454545,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.01,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,3 H 6.7091": {
+      "ours": 0.012857142857142857,
+      "printed": ".013",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.709090909,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.012857142857142857,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,3 H 5.7909": {
+      "ours": 0.045714285714285714,
+      "printed": ".046",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.790909091,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.045714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,3 H 5.7273": {
+      "ours": 0.05047619047619047,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.727272727,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05047619047619047,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,3 H 4.7091": {
+      "ours": 0.09238095238095238,
+      "printed": ".094",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 4.709090909,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09238095238095238,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,3,3 H 4.7000": {
+      "ours": 0.10095238095238095,
+      "printed": ".101",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.7,
+      "assignments": 4200,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10095238095238095,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 7.0364": {
+      "ours": 0.005714285714285714,
+      "printed": ".006",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.036363636,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.005714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 6.8727": {
+      "ours": 0.010793650793650795,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.872727273,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010793650793650795,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 5.4545": {
+      "ours": 0.045714285714285714,
+      "printed": ".046",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.454545455,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.045714285714285714,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 5.2364": {
+      "ours": 0.05206349206349206,
+      "printed": ".052",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.236363636,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05206349206349206,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 4.5545": {
+      "ours": 0.09777777777777778,
+      "printed": ".098",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.554545455,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09777777777777778,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,2 H 4.4455": {
+      "ours": 0.10285714285714286,
+      "printed": ".103",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.445454545,
+      "assignments": 3150,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10285714285714286,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 7.1439": {
+      "ours": 0.009696969696969697,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.143939394,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.009696969696969697,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 7.1364": {
+      "ours": 0.010735930735930736,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.136363636,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010735930735930736,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 5.5985": {
+      "ours": 0.04865800865800866,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.598484848,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.04865800865800866,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 5.5758": {
+      "ours": 0.05073593073593074,
+      "printed": ".051",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.575757576,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05073593073593074,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 4.5455": {
+      "ours": 0.09904761904761905,
+      "printed": ".099",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.545454545,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09904761904761905,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,3 H 4.4773": {
+      "ours": 0.10216450216450217,
+      "printed": ".102",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.477272727,
+      "assignments": 11550,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10216450216450217,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 7.6538": {
+      "ours": 0.007619047619047619,
+      "printed": ".008",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.653846154,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.007619047619047619,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 7.5385": {
+      "ours": 0.010735930735930736,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.538461538,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010735930735930736,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 5.6923": {
+      "ours": 0.04865800865800866,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.692307692,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.04865800865800866,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 5.6538": {
+      "ours": 0.05454545454545454,
+      "printed": ".054",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.653846154,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05454545454545454,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 4.6539": {
+      "ours": 0.09662337662337663,
+      "printed": ".097",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.653846154,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09662337662337663,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 4,4,4 H 4.5001": {
+      "ours": 0.10424242424242425,
+      "printed": ".104",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.5,
+      "assignments": 34650,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10424242424242425,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 6.5333": {
+      "ours": 0.007936507936507936,
+      "printed": ".008",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.533333333,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.007936507936507936,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 6.1333": {
+      "ours": 0.013227513227513227,
+      "printed": ".013",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.133333333,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.013227513227513227,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 5.1600": {
+      "ours": 0.03439153439153439,
+      "printed": ".034",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.16,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.03439153439153439,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 5.0400": {
+      "ours": 0.05555555555555555,
+      "printed": ".056",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.04,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05555555555555555,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 4.3733": {
+      "ours": 0.08994708994708994,
+      "printed": ".090",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.373333333,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.08994708994708994,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,2,2 H 4.2933": {
+      "ours": 0.12169312169312169,
+      "printed": ".122",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.293333333,
+      "assignments": 756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.12169312169312169,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 6.9091": {
+      "ours": 0.00873015873015873,
+      "printed": ".009",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.909090909,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.00873015873015873,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 6.8218": {
+      "ours": 0.010317460317460317,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 6.821818182,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010317460317460317,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 5.2509": {
+      "ours": 0.049206349206349205,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.250909091,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.049206349206349205,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 5.1055": {
+      "ours": 0.051587301587301584,
+      "printed": ".052",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.105454545,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.051587301587301584,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 4.6509": {
+      "ours": 0.09126984126984126,
+      "printed": ".091",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.650909091,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09126984126984126,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,2 H 4.4945": {
+      "ours": 0.1007936507936508,
+      "printed": ".101",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.494545455,
+      "assignments": 2520,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.1007936507936508,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 6.9818": {
+      "ours": 0.011255411255411256,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 6.981818182,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.011255411255411256,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 6.8606": {
+      "ours": 0.012121212121212121,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 6.860606061,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.012121212121212121,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 5.4424": {
+      "ours": 0.05497835497835498,
+      "printed": ".048",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.442424242,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05497835497835498,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 5.3455": {
+      "ours": 0.05757575757575758,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.345454545,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05757575757575758,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 4.5333": {
+      "ours": 0.09696969696969697,
+      "printed": ".097",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.533333333,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09696969696969697,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,3,3 H 4.4121": {
+      "ours": 0.10909090909090909,
+      "printed": ".109",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.412121212,
+      "assignments": 9240,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10909090909090909,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 7.2045": {
+      "ours": 0.008946608946608947,
+      "printed": ".009",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.204545455,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.008946608946608947,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 7.1182": {
+      "ours": 0.010101010101010102,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.118181818,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010101010101010102,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 5.2727": {
+      "ours": 0.048773448773448774,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.272727273,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.048773448773448774,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 5.2682": {
+      "ours": 0.050505050505050504,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 5.268181818,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.050505050505050504,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 4.5409": {
+      "ours": 0.09841269841269841,
+      "printed": ".098",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.540909091,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09841269841269841,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,2 H 4.5182": {
+      "ours": 0.10072150072150073,
+      "printed": ".101",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.518181818,
+      "assignments": 6930,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10072150072150073,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 7.4449": {
+      "ours": 0.00974025974025974,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.444871795,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.00974025974025974,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 7.3949": {
+      "ours": 0.010894660894660894,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.394871795,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010894660894660894,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 5.6564": {
+      "ours": 0.048629148629148626,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.656410256,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.048629148629148626,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 5.6308": {
+      "ours": 0.05036075036075036,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.630769231,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05036075036075036,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 4.5487": {
+      "ours": 0.09891774891774892,
+      "printed": ".099",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.548717949,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09891774891774892,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,3 H 4.5231": {
+      "ours": 0.10331890331890332,
+      "printed": ".103",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.523076923,
+      "assignments": 27720,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10331890331890332,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 7.7604": {
+      "ours": 0.009457209457209457,
+      "printed": ".009",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.76043956,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.009457209457209457,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 7.7440": {
+      "ours": 0.010744810744810745,
+      "printed": ".011",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.743956044,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010744810744810745,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 5.6571": {
+      "ours": 0.049062049062049064,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.657142857,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.049062049062049064,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 5.6176": {
+      "ours": 0.05030525030525031,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.617582418,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05030525030525031,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 4.6187": {
+      "ours": 0.10003330003330003,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.618681319,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10003330003330003,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,4,4 H 4.5527": {
+      "ours": 0.10194250194250194,
+      "printed": ".102",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.552747253,
+      "assignments": 90090,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10194250194250194,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 7.3385": {
+      "ours": 0.00962000962000962,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.338461538,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.00962000962000962,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 7.2692": {
+      "ours": 0.01034151034151034,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.269230769,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.01034151034151034,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 5.3385": {
+      "ours": 0.047258297258297256,
+      "printed": ".047",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.338461538,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.047258297258297256,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 5.2462": {
+      "ours": 0.05110630110630111,
+      "printed": ".051",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.246153846,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05110630110630111,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 4.6231": {
+      "ours": 0.09704184704184704,
+      "printed": ".097",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.623076923,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09704184704184704,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,2 H 4.5077": {
+      "ours": 0.10016835016835017,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.507692308,
+      "assignments": 16632,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10016835016835017,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 7.5780": {
+      "ours": 0.009684759684759684,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.578021978,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.009684759684759684,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 7.5429": {
+      "ours": 0.010184260184260184,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.542857143,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010184260184260184,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 5.7055": {
+      "ours": 0.04612054612054612,
+      "printed": ".046",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.705494505,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.04612054612054612,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 5.6264": {
+      "ours": 0.05083805083805084,
+      "printed": ".051",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.626373626,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05083805083805084,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 4.5451": {
+      "ours": 0.09965034965034965,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.545054945,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09965034965034965,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,3 H 4.5363": {
+      "ours": 0.10198135198135198,
+      "printed": ".102",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.536263736,
+      "assignments": 72072,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10198135198135198,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 7.8229": {
+      "ours": 0.00978386692672407,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.822857143,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.00978386692672407,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 7.7914": {
+      "ours": 0.010212010212010212,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 7.791428571,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010212010212010212,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 5.6657": {
+      "ours": 0.04930783502212074,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.665714286,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.04930783502212074,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 5.6429": {
+      "ours": 0.05016412159269302,
+      "printed": ".050",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.642857143,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.05016412159269302,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 4.5229": {
+      "ours": 0.09934509934509934,
+      "printed": ".099",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.522857143,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09934509934509934,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,4 H 4.5200": {
+      "ours": 0.1009308152165295,
+      "printed": ".101",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.52,
+      "assignments": 252252,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.1009308152165295,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 8.0000": {
+      "ours": 0.009458795173080887,
+      "printed": ".009",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 8.0,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.009458795173080887,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 7.9800": {
+      "ours": 0.010537081965653394,
+      "printed": ".010",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": false,
+      "H used": 7.98,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.010537081965653394,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 5.7800": {
+      "ours": 0.048776620205191634,
+      "printed": ".049",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.78,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.048776620205191634,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 5.6600": {
+      "ours": 0.050917336631622345,
+      "printed": ".051",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 5.66,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.050917336631622345,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 4.5600": {
+      "ours": 0.09951952809095667,
+      "printed": ".100",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.56,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.09951952809095667,
+      "app_equals_independent": true
+    },
+    "KW Table 6.1 sizes 5,5,5 H 4.5000": {
+      "ours": 0.10150167293024435,
+      "printed": ".102",
+      "rule": "data = the ranks 1..N assigned to three groups so that H is the achievable H closest to the tabled H, within 0.00015 (else the row fails); our exact p equal to the tabled probability at 3 decimals",
+      "passed": true,
+      "H used": 4.5,
+      "assignments": 756756,
+      "method": "exact_permutation",
+      "independent_exact_p": 0.10150167293024435,
+      "app_equals_independent": true
+    },
+    "KW 2.1 caps status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "KW 2.1 caps rank sum Standard": {
+      "ours": 24.0,
+      "printed": 24,
+      "passed": true
+    },
+    "KW 2.1 caps rank sum Modification 1": {
+      "ours": 14.0,
+      "printed": 14,
+      "passed": true
+    },
+    "KW 2.1 caps rank sum Modification 2": {
+      "ours": 40.0,
+      "printed": 40,
+      "passed": true
+    },
+    "KW 2.1 caps H": {
+      "ours": 5.656410256410254,
+      "printed": "5.656",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "KW 2.1 caps chi-squared p": {
+      "ours": 0.05911886928979614,
+      "printed": "0.059",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "KW 2.1 caps df": {
+      "ours": 2,
+      "passed": true
+    },
+    "KW 2.2 pigs status": {
+      "ours": "completed",
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 1": {
+      "ours": 317.0,
+      "printed": 317,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 2": {
+      "ours": 216.5,
+      "printed": 216.5,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 3": {
+      "ours": 414.0,
+      "printed": 414,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 4": {
+      "ours": 277.5,
+      "printed": 277.5,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 5": {
+      "ours": 105.5,
+      "printed": 105.5,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 6": {
+      "ours": 122.0,
+      "printed": 122,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 7": {
+      "ours": 71.5,
+      "printed": 71.5,
+      "passed": true
+    },
+    "KW 2.2 pigs rank sum Litter 8": {
+      "ours": 72.0,
+      "printed": 72,
+      "passed": true
+    },
+    "KW 2.2 pigs H": {
+      "ours": 18.56541380297825,
+      "printed": "18.566",
+      "rule": "printed precision (3 decimals)",
+      "passed": false
+    },
+    "KW 2.2 pigs chi-squared p": {
+      "ours": 0.00966343126440608,
+      "printed": "0.010",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "KW 2.2 pigs df": {
+      "ours": 7,
+      "passed": true
+    },
+    "KW 2.1 caps exact p": {
+      "ours": 0.048629148629148626,
+      "printed": "0.049",
+      "rule": "the caps' exact p equal to the printed 0.049 at 3 decimals, by the exact method; the pigs (too many assignments) by the chi-squared approximation",
+      "passed": true,
+      "method": "exact_permutation",
+      "assignments": 27720
+    },
+    "KW 2.2 pigs p method (too many assignments)": {
+      "ours": "chi_squared_approximation",
+      "rule": "the caps' exact p equal to the printed 0.049 at 3 decimals, by the exact method; the pigs (too many assignments) by the chi-squared approximation",
+      "passed": true
+    },
+    "KW 2.1 caps tie correction (no ties)": {
+      "ours": 1.0,
+      "passed": true
+    },
+    "KW 2.2 pigs tie correction": {
+      "ours": 0.9945317840054683,
+      "printed": "0.9945",
+      "rule": "printed precision (4 decimals)",
+      "passed": true
+    },
+    "KW 2.2 pigs sum T": {
+      "ours": 959.9999999999911,
+      "printed": 960,
+      "passed": true
+    },
+    "KW 2.2 pigs H before the tie correction": {
+      "ours": 18.463894110275703,
+      "printed": "18.464",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "KW 2.1 caps classical ANOVA df": {
+      "ours": [
+        2,
+        9.0
+      ],
+      "passed": true
+    },
+    "KW 2.1 caps classical ANOVA F": {
+      "ours": 4.219816687737041,
+      "printed": "4.2284",
+      "rule": "printed precision (4 decimals)",
+      "passed": false
+    },
+    "KW 2.1 caps classical ANOVA p": {
+      "ours": 0.050953405325214536,
+      "printed": "0.051",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    },
+    "KW 2.2 pigs classical ANOVA df": {
+      "ours": [
+        7,
+        48.0
+      ],
+      "passed": true
+    },
+    "KW 2.2 pigs classical ANOVA F": {
+      "ours": 2.9912818021041154,
+      "printed": "2.987",
+      "rule": "printed precision (3 decimals)",
+      "passed": false
+    },
+    "KW 2.2 pigs classical ANOVA p": {
+      "ours": 0.01092731723454534,
+      "printed": "0.011",
+      "rule": "printed precision (3 decimals)",
+      "passed": true
+    }
+  },
+  "summary": {
+    "checks": 187,
+    "passed": 169,
+    "failed": [
+      "Dunnett (b) blood limits Drug A",
+      "KW Table 6.1 sizes 4,2,2 H 4.3750",
+      "KW Table 6.1 sizes 4,3,2 H 6.4444",
+      "KW Table 6.1 sizes 4,3,2 H 6.4222",
+      "KW Table 6.1 sizes 4,3,2 H 5.4444",
+      "KW Table 6.1 sizes 4,3,2 H 5.4000",
+      "KW Table 6.1 sizes 4,3,2 H 4.4667",
+      "KW Table 6.1 sizes 4,3,3 H 4.7091",
+      "KW Table 6.1 sizes 4,4,4 H 5.6538",
+      "KW Table 6.1 sizes 5,3,3 H 6.9818",
+      "KW Table 6.1 sizes 5,3,3 H 6.8606",
+      "KW Table 6.1 sizes 5,3,3 H 5.4424",
+      "KW Table 6.1 sizes 5,3,3 H 5.3455",
+      "KW Table 6.1 sizes 5,4,2 H 5.2682",
+      "KW Table 6.1 sizes 5,5,5 H 7.9800",
+      "KW 2.2 pigs H",
+      "KW 2.1 caps classical ANOVA F",
+      "KW 2.2 pigs classical ANOVA F"
+    ],
+    "explanations_written_after_the_run": {
+      "Dunnett (b) blood limits Drug A": "the printed lower limit -0.25 contradicts the paper's own arithmetic on the same line, 8.90 - 8.25 - 1.90 = -1.25 (a misprint); ours, -1.256, is within 0.10 of -1.25, and the upper limit agrees",
+      "KW Table 6.1 sizes 4,2,2 H 4.3750": "the printed H cannot occur for these sizes (no assignment of ranks gives it within 0.00015; nearest 4.4583); the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,2 H 6.4444": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,2 H 6.4222": "the printed H cannot occur for these sizes (no assignment of ranks gives it within 0.00015; nearest 6.4444); the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,2 H 5.4444": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,2 H 5.4000": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,2 H 4.4667": "the printed H cannot occur for these sizes (no assignment of ranks gives it within 0.00015; nearest 4.4444); the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,3,3 H 4.7091": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 4,4,4 H 5.6538": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked",
+      "KW Table 6.1 sizes 5,3,3 H 6.9818": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 5,3,3 H 6.8606": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 5,3,3 H 5.4424": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 5,3,3 H 5.3455": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked; no other group sizes up to five fit this block either",
+      "KW Table 6.1 sizes 5,4,2 H 5.2682": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked",
+      "KW Table 6.1 sizes 5,5,5 H 7.9800": "the printed table disagrees with exact enumeration here: the app equals an independent enumeration of every assignment in exact fractions (recorded with this check); the table otherwise rounds (99 of 112 rows match when rounded, 47 when truncated). Cause not determined; whether the paper has a published correction was not checked",
+      "KW 2.2 pigs H": "the paper divides its rounded intermediates, 18.464 / 0.9945 = 18.5661; ours, 18.56541, comes from the unrounded ones, and both printed intermediates (H before correction 18.464, correction 0.9945) agree at their printed precision",
+      "KW 2.1 caps classical ANOVA F": "UNEXPLAINED: the printed F(2, 9) = 4.2284 does not follow from the printed data; ours (4.21982) equals SciPy f_oneway on the same values, the digits were re-read on a high-resolution render of the scan, and no change of one or two values that keeps the printed ranks gives 4.2284; the printed p (0.051) agrees",
+      "KW 2.2 pigs classical ANOVA F": "UNEXPLAINED: the paper quotes F(7, 48) = 2.987 from Snedecor (not computed in the paper; Snedecor not available here); ours (2.99128) equals SciPy f_oneway on the transcribed data, whose rank sums and ties all match the paper; the printed p (0.011) agrees"
+    }
+  }
+}

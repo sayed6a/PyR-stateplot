@@ -1,0 +1,740 @@
+{
+  "run_at": "2026-12-12T19:45:44+00:00",
+  "tolerance_relative": 1e-09,
+  "plantgrowth": {
+    "filtered_rows": 20,
+    "welch_t": {
+      "analysis": "563f4c0a-5cfd-44f2-bd5f-aebc1ee1254d/1",
+      "status": "completed",
+      "test": {
+        "test_name": "welch_t",
+        "statistic_name": "t",
+        "statistic": -1.1912603818487038,
+        "df": 16.5235850568593,
+        "p_value": 0.25038250858754757,
+        "p_value_method": "t distribution",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "mean_difference",
+        "value": -0.37100000000000044,
+        "ci_lower": -1.0295162213468112,
+        "ci_upper": 0.2875162213468103,
+        "conf_level": 0.95,
+        "description": "mean(trt1) - mean(ctrl)"
+      },
+      "effect_sizes": [
+        {
+          "name": "cohens_d",
+          "value": -0.5327478385432116,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "mean difference / pooled SD; descriptive, no interval (it would assume equal variances)"
+        }
+      ],
+      "groups": [
+        {
+          "group": "ctrl",
+          "n": 10,
+          "mean": 5.032,
+          "sd": 0.5830913783924057,
+          "ci_lower": 4.614881555655039,
+          "ci_upper": 5.449118444344961,
+          "conf_level": 0.95,
+          "median": 5.154999999999999
+        },
+        {
+          "group": "trt1",
+          "n": 10,
+          "mean": 4.661,
+          "sd": 0.7936756964347034,
+          "ci_lower": 4.093238609454358,
+          "ci_upper": 5.228761390545642,
+          "conf_level": 0.95,
+          "median": 4.550000000000001
+        }
+      ],
+      "difference_summary": null,
+      "excluded_pairs": [],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the values minus their group mean",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.947441080290491,
+          "df": [],
+          "p_value": 0.32991067168850013,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.3611514864494871,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "student_t": {
+      "analysis": "7b58782c-81d7-45c8-9ad0-dbcf38347e27/1",
+      "status": "completed",
+      "test": {
+        "test_name": "student_t",
+        "statistic_name": "t",
+        "statistic": -1.1912603818487038,
+        "df": 18.0,
+        "p_value": 0.24902316597300556,
+        "p_value_method": "t distribution",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "mean_difference",
+        "value": -0.37100000000000044,
+        "ci_lower": -1.02530034340588,
+        "ci_upper": 0.2833003434058792,
+        "conf_level": 0.95,
+        "description": "mean(trt1) - mean(ctrl)"
+      },
+      "effect_sizes": [
+        {
+          "name": "cohens_d",
+          "value": -0.5327478385432116,
+          "ci_lower": -1.4190627279618306,
+          "ci_upper": 0.36771714053461757,
+          "conf_level": 0.95,
+          "basis": "mean difference / pooled SD; interval from the noncentral t distribution"
+        },
+        {
+          "name": "hedges_g",
+          "value": -0.5101840640855163,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "Cohen's d_s times the exact small-sample correction J(df); no interval"
+        }
+      ],
+      "groups": [
+        {
+          "group": "ctrl",
+          "n": 10,
+          "mean": 5.032,
+          "sd": 0.5830913783924057,
+          "ci_lower": 4.614881555655039,
+          "ci_upper": 5.449118444344961,
+          "conf_level": 0.95,
+          "median": 5.154999999999999
+        },
+        {
+          "group": "trt1",
+          "n": 10,
+          "mean": 4.661,
+          "sd": 0.7936756964347034,
+          "ci_lower": 4.093238609454358,
+          "ci_upper": 5.228761390545642,
+          "conf_level": 0.95,
+          "median": 4.550000000000001
+        }
+      ],
+      "difference_summary": null,
+      "excluded_pairs": [],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the values minus their group mean",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.947441080290491,
+          "df": [],
+          "p_value": 0.32991067168850013,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "group_sd_ratio",
+          "label": "Largest / smallest group standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.3611514864494871,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "mann_whitney": {
+      "analysis": "5d9b441a-bb31-4afa-beac-7a913d2eb02a/1",
+      "status": "completed_with_warnings",
+      "test": {
+        "test_name": "mann_whitney",
+        "statistic_name": "W",
+        "statistic": 32.5,
+        "df": null,
+        "p_value": 0.19859575863321524,
+        "p_value_method": "normal approximation with continuity correction",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "location_shift",
+        "value": -0.4316682066164238,
+        "ci_lower": -1.0100553543703945,
+        "ci_upper": 0.28997313854835766,
+        "conf_level": 0.95,
+        "description": "Hodges-Lehmann shift of trt1 relative to ctrl"
+      },
+      "effect_sizes": [
+        {
+          "name": "rank_biserial",
+          "value": -0.35,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "2U / (n1 n2) - 1 with U = pairs where trt1 is higher (ties count one half); descriptive, no interval"
+        }
+      ],
+      "groups": [
+        {
+          "group": "ctrl",
+          "n": 10,
+          "mean": 5.032,
+          "sd": 0.5830913783924057,
+          "ci_lower": 4.614881555655039,
+          "ci_upper": 5.449118444344961,
+          "conf_level": 0.95,
+          "median": 5.154999999999999
+        },
+        {
+          "group": "trt1",
+          "n": 10,
+          "mean": 4.661,
+          "sd": 0.7936756964347034,
+          "ci_lower": 4.093238609454358,
+          "ci_upper": 5.228761390545642,
+          "conf_level": 0.95,
+          "median": 4.550000000000001
+        }
+      ],
+      "difference_summary": null,
+      "excluded_pairs": [],
+      "warnings": [
+        "cannot compute exact p-value with ties",
+        "cannot compute exact confidence intervals with ties"
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "tied_values",
+          "label": "Values that share their value with another",
+          "computed": true,
+          "statistic_name": "count",
+          "statistic": 2.0,
+          "df": [],
+          "p_value": null,
+          "note": "Ties: the p-value and interval use the normal approximation"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "draft_text_welch": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nWeight was compared between ctrl and trt1 (group) with Welch's t-test, which does not assume equal variances, two-sided. Differences are trt1 − ctrl, with 95% confidence intervals. The experimental unit was the plant, with one value per unit (n = 20: ctrl 10, trt1 10). No values were transformed or excluded during the analysis. Diagnostics were computed for review; the software does not use them to select a test. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMean (SD) weight: ctrl 5.032 (0.5831), n = 10; trt1 4.661 (0.7937), n = 10. Difference in means (trt1 − ctrl): −0.371 (95% CI −1.03 to 0.2875); t(16.5) = −1.191, p = 0.25; Cohen's d_s = −0.5327.\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available"
+  },
+  "chickweight": {
+    "default_policy_issues": [
+      {
+        "severity": "Severity.WARNING",
+        "code": "design_warnings",
+        "units": [],
+        "message": "The design validation reported warnings: 5 unit(s) have rows under only one condition (8, 15, 16, 18, 44); they cannot contribute to a paired comparison",
+        "action": null
+      },
+      {
+        "severity": "Severity.ERROR",
+        "code": "incomplete_pairs",
+        "units": [],
+        "message": "5 unit(s) lack a value under one or both conditions: 8, 15, 16, 18, 44. Pairs are never dropped silently",
+        "action": "Record why the values are missing, then choose to leave incomplete pairs out (recorded with the analysis) or correct the data."
+      }
+    ],
+    "paired_t": {
+      "analysis": "f79a017d-bb66-4f63-9234-da8889453ee0/1",
+      "status": "completed",
+      "test": {
+        "test_name": "paired_t",
+        "statistic_name": "t",
+        "statistic": 16.580822281057987,
+        "df": 44.0,
+        "p_value": 1.5252299993677924e-20,
+        "p_value_method": "t distribution",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "mean_of_differences",
+        "value": 177.6222222222222,
+        "ci_lower": 156.0325772034548,
+        "ci_upper": 199.21186724098962,
+        "conf_level": 0.95,
+        "description": "mean of (21 - 0) within pairs"
+      },
+      "effect_sizes": [
+        {
+          "name": "cohens_dz",
+          "value": 2.471723049552585,
+          "ci_lower": 1.8760873869482617,
+          "ci_upper": 3.0597494858423837,
+          "conf_level": 0.95,
+          "basis": "mean difference / SD of the differences; interval from the noncentral t distribution"
+        }
+      ],
+      "groups": [
+        {
+          "group": "0",
+          "n": 45,
+          "mean": 41.06666666666667,
+          "sd": 1.136181803634036,
+          "ci_lower": 40.72531986374324,
+          "ci_upper": 41.4080134695901,
+          "conf_level": 0.95,
+          "median": 41.0
+        },
+        {
+          "group": "21",
+          "n": 45,
+          "mean": 218.6888888888889,
+          "sd": 71.51027333131367,
+          "ci_lower": 197.20482436703952,
+          "ci_upper": 240.17295341073827,
+          "conf_level": 0.95,
+          "median": 205.0
+        }
+      ],
+      "difference_summary": {
+        "n": 45,
+        "mean": 177.6222222222222,
+        "sd": 71.86170078980903,
+        "median": 164.0,
+        "zero_differences": 0
+      },
+      "excluded_pairs": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_differences",
+          "label": "Shapiro-Wilk test of the within-pair differences",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9862614600997622,
+          "df": [],
+          "p_value": 0.8644665344229534,
+          "note": "Review information only"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "wilcoxon_signed_rank": {
+      "analysis": "f779a2ef-bb92-4072-a067-9ebf37444274/1",
+      "status": "completed_with_warnings",
+      "test": {
+        "test_name": "wilcoxon_signed_rank",
+        "statistic_name": "V",
+        "statistic": 1035.0,
+        "df": null,
+        "p_value": 5.3502074646466835e-09,
+        "p_value_method": "normal approximation with continuity correction",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "pseudomedian",
+        "value": 177.49995388726515,
+        "ci_lower": 154.49998193597995,
+        "ci_upper": 199.50000517268487,
+        "conf_level": 0.95,
+        "description": "pseudomedian of (21 - 0) within pairs"
+      },
+      "effect_sizes": [
+        {
+          "name": "rank_biserial",
+          "value": 1.0,
+          "ci_lower": null,
+          "ci_upper": null,
+          "conf_level": 0.95,
+          "basis": "(T+ - T-) / (T+ + T-) over the non-zero differences; descriptive, no interval"
+        }
+      ],
+      "groups": [
+        {
+          "group": "0",
+          "n": 45,
+          "mean": 41.06666666666667,
+          "sd": 1.136181803634036,
+          "ci_lower": 40.72531986374324,
+          "ci_upper": 41.4080134695901,
+          "conf_level": 0.95,
+          "median": 41.0
+        },
+        {
+          "group": "21",
+          "n": 45,
+          "mean": 218.6888888888889,
+          "sd": 71.51027333131367,
+          "ci_lower": 197.20482436703952,
+          "ci_upper": 240.17295341073827,
+          "conf_level": 0.95,
+          "median": 205.0
+        }
+      ],
+      "difference_summary": {
+        "n": 45,
+        "mean": 177.6222222222222,
+        "sd": 71.86170078980903,
+        "median": 164.0,
+        "zero_differences": 0
+      },
+      "excluded_pairs": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ],
+      "warnings": [
+        "cannot compute exact p-value with ties",
+        "cannot compute exact confidence interval with ties"
+      ],
+      "diagnostics": [
+        {
+          "diagnostic_id": "zero_differences",
+          "label": "Pairs with a zero difference (left out of the ranks)",
+          "computed": true,
+          "statistic_name": "count",
+          "statistic": 0.0,
+          "df": [],
+          "p_value": null,
+          "note": "None"
+        },
+        {
+          "diagnostic_id": "tied_values",
+          "label": "Non-zero differences that share their absolute value",
+          "computed": true,
+          "statistic_name": "count",
+          "statistic": 10.0,
+          "df": [],
+          "p_value": null,
+          "note": "Ties: the p-value and interval use the normal approximation"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "draft_text_paired_t": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nWeight was compared between 0 and 21 (Time) with a paired t-test on the within-pair differences, two-sided. Differences are 21 − 0, with 95% confidence intervals. Each chick was measured under both conditions; the independent unit was the chick (n = 45). 5 pair(s) without a value under both conditions were left out, as chosen before the analysis. Diagnostics were computed for review; the software does not use them to select a test. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMean (SD) weight: 0 41.07 (1.136), n = 45; 21 218.7 (71.51), n = 45. Mean within-pair difference (21 − 0): 177.6 (95% CI 156 to 199.2); t(44) = 16.58, p < 0.001; Cohen's d_z = 2.472 (95% CI 1.876 to 3.06).\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available\n- Why the 5 pair(s) left out have no value under both conditions, and whether that could be related to the outcome (leaving them out is a complete-case analysis)"
+  },
+  "sleep": {
+    "pairs": 10,
+    "paired_t": {
+      "analysis": "b7be6252-689f-4ba4-aeb3-123d80340b3f/1",
+      "status": "completed",
+      "test": {
+        "test_name": "paired_t",
+        "statistic_name": "t",
+        "statistic": 4.062127683382037,
+        "df": 9.0,
+        "p_value": 0.00283289019738427,
+        "p_value_method": "t distribution",
+        "alternative": "two_sided"
+      },
+      "estimate": {
+        "name": "mean_of_differences",
+        "value": 1.58,
+        "ci_lower": 0.7001142367230176,
+        "ci_upper": 2.4598857632769824,
+        "conf_level": 0.95,
+        "description": "mean of (2 - 1) within pairs"
+      },
+      "effect_sizes": [
+        {
+          "name": "cohens_dz",
+          "value": 1.2845575625910546,
+          "ci_lower": 0.4146277563801457,
+          "ci_upper": 2.1180165139770666,
+          "conf_level": 0.95,
+          "basis": "mean difference / SD of the differences; interval from the noncentral t distribution"
+        }
+      ],
+      "groups": [
+        {
+          "group": "1",
+          "n": 10,
+          "mean": 0.75,
+          "sd": 1.7890096577591625,
+          "ci_lower": -0.5297804135262323,
+          "ci_upper": 2.0297804135262325,
+          "conf_level": 0.95,
+          "median": 0.35
+        },
+        {
+          "group": "2",
+          "n": 10,
+          "mean": 2.33,
+          "sd": 2.002248735796829,
+          "ci_lower": 0.8976775393767058,
+          "ci_upper": 3.7623224606232943,
+          "conf_level": 0.95,
+          "median": 1.75
+        }
+      ],
+      "difference_summary": {
+        "n": 10,
+        "mean": 1.58,
+        "sd": 1.2299954832798732,
+        "median": 1.3,
+        "zero_differences": 1
+      },
+      "excluded_pairs": [],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_differences",
+          "label": "Shapiro-Wilk test of the within-pair differences",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.8298713319287945,
+          "df": [],
+          "p_value": 0.03334160863030785,
+          "note": "Review information only"
+        }
+      ],
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "draft_text": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nExtra was compared between 1 and 2 (group) with a paired t-test on the within-pair differences, two-sided. Differences are 2 − 1, with 95% confidence intervals. Each patient was measured under both conditions; the independent unit was the patient (n = 10). No values were excluded during the analysis. Diagnostics were computed for review; the software does not use them to select a test. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMean (SD) extra: 1 0.75 (1.789), n = 10; 2 2.33 (2.002), n = 10. Mean within-pair difference (2 − 1): 1.58 (95% CI 0.7001 to 2.46); t(9) = 4.062, p = 0.0028; Cohen's d_z = 1.285 (95% CI 0.4146 to 2.118).\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available"
+  },
+  "checks": {
+    "PlantGrowth rows after filter": {
+      "app": 20,
+      "independent": 20
+    },
+    "PlantGrowth Welch t": {
+      "app": -1.1912603818487038,
+      "independent": -1.191260381848701
+    },
+    "PlantGrowth Welch df": {
+      "app": 16.5235850568593,
+      "independent": 16.5235850568593
+    },
+    "PlantGrowth Welch p": {
+      "app": 0.25038250858754757,
+      "independent": 0.2503825085875489
+    },
+    "PlantGrowth Welch CI lower": {
+      "app": -1.0295162213468112,
+      "independent": -1.0295162213468103
+    },
+    "PlantGrowth Welch CI upper": {
+      "app": 0.2875162213468103,
+      "independent": 0.2875162213468111
+    },
+    "PlantGrowth Student t": {
+      "app": -1.1912603818487038,
+      "independent": -1.1912603818487009
+    },
+    "PlantGrowth Student p": {
+      "app": 0.24902316597300556,
+      "independent": 0.2490231659730066
+    },
+    "PlantGrowth Student CI lower": {
+      "app": -1.02530034340588,
+      "independent": -1.0253003434058792
+    },
+    "PlantGrowth Student CI upper": {
+      "app": 0.2833003434058792,
+      "independent": 0.28330034340588006
+    },
+    "PlantGrowth Cohen's d": {
+      "app": -0.5327478385432116,
+      "independent": -0.5327478385432116
+    },
+    "PlantGrowth Hedges' g": {
+      "app": -0.5101840640855163,
+      "independent": -0.5101840640855154
+    },
+    "PlantGrowth Mann-Whitney W": {
+      "app": 32.5,
+      "independent": 32.5
+    },
+    "PlantGrowth Mann-Whitney p": {
+      "app": 0.19859575863321524,
+      "independent": 0.1985957586332152
+    },
+    "PlantGrowth Mann-Whitney p method": {
+      "app": "normal approximation with continuity correction",
+      "independent": "normal approximation with continuity correction"
+    },
+    "PlantGrowth rank-biserial": {
+      "app": -0.35,
+      "independent": -0.35
+    },
+    "ChickWeight refused under the default policy": {
+      "app": [
+        "incomplete_pairs"
+      ],
+      "independent": [
+        "incomplete_pairs"
+      ]
+    },
+    "ChickWeight pairs analysed": {
+      "app": 45,
+      "independent": 45
+    },
+    "ChickWeight pairs left out": {
+      "app": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ],
+      "independent": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ]
+    },
+    "ChickWeight paired t": {
+      "app": 16.580822281057987,
+      "independent": 16.580822281057987
+    },
+    "ChickWeight paired df": {
+      "app": 44.0,
+      "independent": 44.0
+    },
+    "ChickWeight paired p": {
+      "app": 1.5252299993677924e-20,
+      "independent": 1.525229999367791e-20
+    },
+    "ChickWeight mean difference": {
+      "app": 177.6222222222222,
+      "independent": 177.62222222222223
+    },
+    "ChickWeight CI lower": {
+      "app": 156.0325772034548,
+      "independent": 156.03257720345482
+    },
+    "ChickWeight CI upper": {
+      "app": 199.21186724098962,
+      "independent": 199.21186724098965
+    },
+    "ChickWeight d_z": {
+      "app": 2.471723049552585,
+      "independent": 2.4717230495525855
+    },
+    "ChickWeight Wilcoxon V": {
+      "app": 1035.0,
+      "independent": 1035.0
+    },
+    "ChickWeight Wilcoxon p": {
+      "app": 5.3502074646466835e-09,
+      "independent": 5.350207464646697e-09
+    },
+    "ChickWeight Wilcoxon zero differences": {
+      "app": 0,
+      "independent": 0
+    }
+  },
+  "published_reference": {
+    "sleep mean": {
+      "app": 1.58,
+      "published": 1.58,
+      "rule": "equal after rounding to the printed 2 decimals",
+      "agrees": true
+    },
+    "sleep sd_n": {
+      "app": 1.1668761716651856,
+      "published": 1.17,
+      "rule": "equal after rounding to the printed 2 decimals",
+      "agrees": true
+    },
+    "sleep z": {
+      "app": 1.3540425611273454,
+      "published": 1.35,
+      "rule": "equal after rounding to the printed 2 decimals",
+      "agrees": true
+    },
+    "sleep probability": {
+      "app": 0.9985835549013079,
+      "published": 0.9985,
+      "rule": "absolute difference at most 0.0005 (set after inspection)",
+      "agrees": true
+    },
+    "sleep pairs": {
+      "app": 10,
+      "published": 10,
+      "rule": "equal",
+      "agrees": true
+    }
+  },
+  "failures": []
+}

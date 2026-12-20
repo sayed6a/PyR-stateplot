@@ -1,0 +1,50 @@
+Code inside Python 3.13.15 that its licence page does not name
+
+Taken on 2026-12-20 from the repository of Python at version 3.13.15
+(https://github.com/python/cpython/tree/v3.13.15) and from https://www.sqlite.org/copyright.html.
+
+================================================================================
+HACL* (https://github.com/hacl-star/hacl-star), in Python's MD5, SHA-1, SHA-2 and SHA-3 modules.
+From Modules/_hacl/Hacl_Hash_*.c:
+
+MIT License
+
+Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation
+Copyright (c) 2022-2023 HACL* Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+BLAKE2 reference code, in Python's BLAKE2 module. From Modules/_blake2/impl/blake2.h:
+
+BLAKE2 reference source code package - optimized C implementations
+
+Written in 2012 by Samuel Neves <sneves@dei.uc.pt>
+
+To the extent possible under law, the author(s) have dedicated all copyright
+and related and neighboring rights to this software to the public domain
+worldwide. This software is distributed without any warranty.
+
+You should have received a copy of the CC0 Public Domain Dedication along with
+this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
+
+================================================================================
+SQLite 3.50.4, in Python's sqlite3 module. From the page "SQLite Copyright":
+
+All of the code and documentation in SQLite has been dedicated to the public domain by the authors. All code authors, and representatives of the companies they work for, have signed affidavits dedicating their contributions to the public domain and originals of those signed affidavits are stored in a firesafe at the main offices of Hwaci. All contributors are citizens of countries that allow creative works to be dedicated into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute the original SQLite code, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.

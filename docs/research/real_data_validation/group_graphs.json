@@ -1,0 +1,235 @@
+{
+  "run_on": "2026-12-18",
+  "relative_tolerance": 1e-09,
+  "checks": [
+    {
+      "case": "PlantGrowth",
+      "check": "every value of every group, unchanged",
+      "passed": true,
+      "detail": {
+        "ctrl": 10,
+        "trt1": 10,
+        "trt2": 10
+      }
+    },
+    {
+      "case": "PlantGrowth",
+      "check": "means and 95% intervals equal SciPy's",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "case": "PlantGrowth",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "F(2, 27) = 4.846, p = 0.016",
+        "reference": "F(2, 27) = 4.846, p = 0.016"
+      }
+    },
+    {
+      "case": "PlantGrowth",
+      "check": "p-values above the brackets equal SciPy's Tukey HSD, rounded",
+      "passed": true,
+      "detail": [
+        "p = 0.39",
+        "p = 0.2",
+        "p = 0.012"
+      ]
+    },
+    {
+      "case": "PlantGrowth",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 11614,
+        "png": 43439,
+        "svg": 29629,
+        "tiff": 89340
+      }
+    },
+    {
+      "case": "pbc interaction graph",
+      "check": "every value of every group, unchanged",
+      "passed": true,
+      "detail": {
+        "1 × f": 137,
+        "1 × m": 21,
+        "2 × f": 139,
+        "2 × m": 15
+      }
+    },
+    {
+      "case": "pbc interaction graph",
+      "check": "means and 95% intervals equal SciPy's",
+      "passed": true,
+      "detail": 2.220446049250313e-16
+    },
+    {
+      "case": "pbc interaction graph",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "trt: F(1, 308) = 0.04369, p = 0.83\nsex: F(1, 308) = 0.8237, p = 0.36\ntrt × sex: F(1, 308) = 1.092, p = 0.3",
+        "reference": "trt: F(1, 308) = 0.04369, p = 0.83\nsex: F(1, 308) = 0.8237, p = 0.36\ntrt × sex: F(1, 308) = 1.092, p = 0.3"
+      }
+    },
+    {
+      "case": "pbc interaction graph",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 16763,
+        "png": 78313,
+        "svg": 72483,
+        "tiff": 102640
+      }
+    },
+    {
+      "case": "pbc bars, factors swapped",
+      "check": "every value of every group, unchanged",
+      "passed": true,
+      "detail": {
+        "1 × f": 137,
+        "1 × m": 21,
+        "2 × f": 139,
+        "2 × m": 15
+      }
+    },
+    {
+      "case": "pbc bars, factors swapped",
+      "check": "means and 95% intervals equal SciPy's",
+      "passed": true,
+      "detail": 2.220446049250313e-16
+    },
+    {
+      "case": "pbc bars, factors swapped",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "trt: F(1, 308) = 0.04369, p = 0.83\nsex: F(1, 308) = 0.8237, p = 0.36\ntrt × sex: F(1, 308) = 1.092, p = 0.3",
+        "reference": "trt: F(1, 308) = 0.04369, p = 0.83\nsex: F(1, 308) = 0.8237, p = 0.36\ntrt × sex: F(1, 308) = 1.092, p = 0.3"
+      }
+    },
+    {
+      "case": "pbc bars, factors swapped",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 16253,
+        "png": 73875,
+        "svg": 70266,
+        "tiff": 133592
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "every complete pair is one line, unchanged",
+      "passed": true,
+      "detail": {
+        "pairs": 10
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "Mean difference 1.58, 95% CI 0.7001 to 2.46\nt(9) = 4.062, p = 0.0028, 10 pairs",
+        "reference": "Mean difference 1.58, 95% CI 0.7001 to 2.46\nt(9) = 4.062, p = 0.0028, 10 pairs"
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "nothing is left out",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "sleep",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 15962,
+        "png": 68566,
+        "svg": 32601,
+        "tiff": 90898
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "every complete pair is one line, unchanged",
+      "passed": true,
+      "detail": {
+        "pairs": 45
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "Mean difference 177.6, 95% CI 156 to 199.2\nt(44) = 16.58, p < 0.001, 45 pairs",
+        "reference": "Mean difference 177.6, 95% CI 156 to 199.2\nt(44) = 16.58, p < 0.001, 45 pairs"
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "pairs without both values are reported",
+      "passed": true,
+      "detail": [
+        "5 pair(s) are not drawn because a value is missing: 8, 15, 16 and 2 more"
+      ]
+    },
+    {
+      "case": "ChickWeight",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 16904,
+        "png": 128648,
+        "svg": 49080,
+        "tiff": 140608
+      }
+    },
+    {
+      "case": "InsectSprays",
+      "check": "every value of every group, unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "InsectSprays",
+      "check": "quartiles equal NumPy's",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "InsectSprays",
+      "check": "printed test equals the independent one, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "H(5) = 54.69, p < 0.001",
+        "reference": "H(5) = 54.69, p < 0.001"
+      }
+    },
+    {
+      "case": "InsectSprays",
+      "check": "bars of means are refused",
+      "passed": true,
+      "detail": "A rank test does not compare means, and none are stored with its result"
+    },
+    {
+      "case": "InsectSprays",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 13242,
+        "png": 42751,
+        "svg": 37577,
+        "tiff": 74662
+      }
+    }
+  ],
+  "failed": 0
+}

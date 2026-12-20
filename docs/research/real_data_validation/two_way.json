@@ -1,0 +1,656 @@
+{
+  "run_at": "2026-12-12T19:24:45+00:00",
+  "tolerances": {
+    "relative": 1e-09,
+    "eta_interval_absolute": 1e-07,
+    "shapiro_w_absolute": 1e-06,
+    "shapiro_p_absolute": 0.0001
+  },
+  "pbc": {
+    "rows_before_filter": 418,
+    "rows_after_filter": 312,
+    "design_validation": "valid_with_warnings",
+    "type_ii": {
+      "analysis": "d6e34cb2-d12b-4934-8998-8284adb685c1/1",
+      "status": "completed",
+      "sums_of_squares": "type_ii",
+      "balanced": false,
+      "terms": [
+        {
+          "term": "factor_a",
+          "df": 1,
+          "sum_sq": 0.007729775050947296,
+          "mean_sq": 0.007729775050947296,
+          "f": 0.04369281526518429,
+          "p_value": 0.8345643515355436
+        },
+        {
+          "term": "factor_b",
+          "df": 1,
+          "sum_sq": 0.14572926436187572,
+          "mean_sq": 0.14572926436187572,
+          "f": 0.8237396023205507,
+          "p_value": 0.36479861222925103
+        },
+        {
+          "term": "interaction",
+          "df": 1,
+          "sum_sq": 0.19316957185044714,
+          "mean_sq": 0.19316957185044714,
+          "f": 1.0918975470938161,
+          "p_value": 0.2968705551883831
+        }
+      ],
+      "residual": {
+        "df": 308,
+        "sum_sq": 54.48883760962033,
+        "mean_sq": 0.17691181042084525
+      },
+      "effect_sizes": [
+        {
+          "term": "factor_a",
+          "name": "partial_eta_squared",
+          "value": 0.00014183966847646843,
+          "ci_lower": 0.0,
+          "ci_upper": 0.012219203604184676,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        },
+        {
+          "term": "factor_b",
+          "name": "partial_eta_squared",
+          "value": 0.0026673454682638684,
+          "ci_lower": 0.0,
+          "ci_upper": 0.025825828500867707,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        },
+        {
+          "term": "interaction",
+          "name": "partial_eta_squared",
+          "value": 0.003532598414125212,
+          "ci_lower": 0.0,
+          "ci_upper": 0.028310945750887082,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        }
+      ],
+      "cells": [
+        {
+          "level_a": "1",
+          "level_b": "f",
+          "n": 137,
+          "mean": 3.4983211678832116,
+          "sd": 0.4440696973367397,
+          "ci_lower": 3.4232936300385837,
+          "ci_upper": 3.5733487057278395,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "1",
+          "level_b": "m",
+          "n": 21,
+          "mean": 3.6333333333333333,
+          "sd": 0.4302828527066044,
+          "ci_lower": 3.437470927019081,
+          "ci_upper": 3.8291957396475858,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "2",
+          "level_b": "f",
+          "n": 139,
+          "mean": 3.526043165467626,
+          "sd": 0.38668906489044824,
+          "ci_lower": 3.4611904993024556,
+          "ci_upper": 3.590895831632796,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "2",
+          "level_b": "m",
+          "n": 15,
+          "mean": 3.5033333333333334,
+          "sd": 0.48786219756148747,
+          "ci_lower": 3.2331642534965086,
+          "ci_upper": 3.773502413170158,
+          "conf_level": 0.95
+        }
+      ],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9799882222420838,
+          "df": [],
+          "p_value": 0.00023963884641828892,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from cell medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 1.3767482791915764,
+          "df": [
+            3.0,
+            308.0
+          ],
+          "p_value": 0.24988641284988355,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "cell_sd_ratio",
+          "label": "Largest / smallest cell standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.261639497614711,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "model": {
+        "centring": 3.52,
+        "conf_level": 0.95,
+        "contrasts": "contr.treatment",
+        "family": "two_way_anova",
+        "fit": "stats::lm.fit",
+        "formula": "response ~ A + B + A:B",
+        "levels_a": [
+          "1",
+          "2"
+        ],
+        "levels_b": [
+          "f",
+          "m"
+        ],
+        "sums_of_squares": "type_ii"
+      },
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "type_iii": {
+      "analysis": "905be527-bc06-4892-999d-ecf1010b3b3d/1",
+      "status": "completed",
+      "sums_of_squares": "type_iii",
+      "balanced": false,
+      "terms": [
+        {
+          "term": "factor_a",
+          "df": 1,
+          "sum_sq": 0.08123041163045741,
+          "mean_sq": 0.08123041163045741,
+          "f": 0.4591576528283957,
+          "p_value": 0.49852659029942925
+        },
+        {
+          "term": "factor_b",
+          "df": 1,
+          "sum_sq": 0.09793360443083543,
+          "mean_sq": 0.09793360443083543,
+          "f": 0.5535730158312601,
+          "p_value": 0.4574286583871098
+        },
+        {
+          "term": "interaction",
+          "df": 1,
+          "sum_sq": 0.19316957185045425,
+          "mean_sq": 0.19316957185045425,
+          "f": 1.0918975470938563,
+          "p_value": 0.2968705551883744
+        }
+      ],
+      "residual": {
+        "df": 308,
+        "sum_sq": 54.488837609620326,
+        "mean_sq": 0.17691181042084522
+      },
+      "effect_sizes": [
+        {
+          "term": "factor_a",
+          "name": "partial_eta_squared",
+          "value": 0.0014885525082875928,
+          "ci_lower": 0.0,
+          "ci_upper": 0.021820840227564146,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        },
+        {
+          "term": "factor_b",
+          "name": "partial_eta_squared",
+          "value": 0.0017940904408287547,
+          "ci_lower": 0.0,
+          "ci_upper": 0.022964732781724815,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        },
+        {
+          "term": "interaction",
+          "name": "partial_eta_squared",
+          "value": 0.003532598414125342,
+          "ci_lower": 0.0,
+          "ci_upper": 0.02831094575088749,
+          "conf_level": 0.95,
+          "basis": "SS(term) / (SS(term) + SS(residual)); interval from the noncentral F distribution"
+        }
+      ],
+      "cells": [
+        {
+          "level_a": "1",
+          "level_b": "f",
+          "n": 137,
+          "mean": 3.4983211678832116,
+          "sd": 0.4440696973367397,
+          "ci_lower": 3.4232936300385837,
+          "ci_upper": 3.5733487057278395,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "1",
+          "level_b": "m",
+          "n": 21,
+          "mean": 3.6333333333333333,
+          "sd": 0.4302828527066044,
+          "ci_lower": 3.437470927019081,
+          "ci_upper": 3.8291957396475858,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "2",
+          "level_b": "f",
+          "n": 139,
+          "mean": 3.526043165467626,
+          "sd": 0.38668906489044824,
+          "ci_lower": 3.4611904993024556,
+          "ci_upper": 3.590895831632796,
+          "conf_level": 0.95
+        },
+        {
+          "level_a": "2",
+          "level_b": "m",
+          "n": 15,
+          "mean": 3.5033333333333334,
+          "sd": 0.48786219756148747,
+          "ci_lower": 3.2331642534965086,
+          "ci_upper": 3.773502413170158,
+          "conf_level": 0.95
+        }
+      ],
+      "warnings": [],
+      "diagnostics": [
+        {
+          "diagnostic_id": "shapiro_wilk_residuals",
+          "label": "Shapiro-Wilk test of the residuals",
+          "computed": true,
+          "statistic_name": "W",
+          "statistic": 0.9799882222420833,
+          "df": [],
+          "p_value": 0.00023963884641822156,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "brown_forsythe",
+          "label": "Brown-Forsythe test (ANOVA of absolute deviations from cell medians)",
+          "computed": true,
+          "statistic_name": "F",
+          "statistic": 1.3767482791915764,
+          "df": [
+            3.0,
+            308.0
+          ],
+          "p_value": 0.24988641284988355,
+          "note": "Review information only"
+        },
+        {
+          "diagnostic_id": "cell_sd_ratio",
+          "label": "Largest / smallest cell standard deviation",
+          "computed": true,
+          "statistic_name": "ratio",
+          "statistic": 1.261639497614711,
+          "df": [],
+          "p_value": null,
+          "note": "Review information only"
+        }
+      ],
+      "model": {
+        "centring": 3.52,
+        "conf_level": 0.95,
+        "contrasts": "contr.sum",
+        "family": "two_way_anova",
+        "fit": "stats::lm.fit",
+        "formula": "response ~ A + B + A:B",
+        "levels_a": [
+          "1",
+          "2"
+        ],
+        "levels_b": [
+          "f",
+          "m"
+        ],
+        "sums_of_squares": "type_iii"
+      },
+      "environment": {
+        "engine": "R",
+        "packages": {
+          "jsonlite": "2.0.0",
+          "stats": "4.5.2"
+        },
+        "platform": "aarch64-apple-darwin20",
+        "r_version": "4.5.2",
+        "r_version_string": "R version 4.5.2 (2025-10-31)"
+      }
+    },
+    "draft_text_type_ii": "[Draft: this result has not been scientifically reviewed]\n\nMethods\nAlbumin was analysed with a two-way analysis of variance with factors trt (1, 2) and sex (f, m) and their interaction, using Type II sums of squares (each main effect adjusted for the other, the interaction for both). F tests assume equal variances in all combinations of levels. The experimental unit was the patient, with one value per unit (n = 312; unbalanced: 1 × f 137, 1 × m 21, 2 × f 139, 2 × m 15). No values were transformed or excluded during the analysis. Partial η² is reported for each term with a 95% confidence interval. The Shapiro–Wilk and Brown–Forsythe statistics were computed for review; the software does not use them to select a test. No pairwise comparisons were computed. Analyses used R 4.5.2 through PyR stateplot 0.1.0.\n\nResults\nMean (SD) albumin: 1 × f 3.498 (0.4441), n = 137; 1 × m 3.633 (0.4303), n = 21; 2 × f 3.526 (0.3867), n = 139; 2 × m 3.503 (0.4879), n = 15. trt: F(1, 308) = 0.04369, p = 0.83, partial η² = 0.0001418 (95% CI 0 to 0.01222); sex: F(1, 308) = 0.8237, p = 0.36, partial η² = 0.002667 (95% CI 0 to 0.02583); trt × sex: F(1, 308) = 1.092, p = 0.3, partial η² = 0.003533 (95% CI 0 to 0.02831). Each main effect averages over the levels of the other factor. When the effect of one factor differs between levels of the other (an interaction), look at the cell means before interpreting a main effect.\n\nTo complete before submission\n- How units were allocated to groups (randomisation method, or why there was none)\n- Who was blinded to group, and at which stages\n- How the sample size was decided\n- Any units or values excluded before import, with reasons\n- Whether this test and these comparisons were planned before the data were seen\n- Whether other outcomes or analyses were run and are not reported here\n- Units of measurement for the outcome, and where the data are available\n- Why this type of sums of squares was chosen, if the design is unbalanced\n- Which follow-up comparisons, if any, were planned (none were computed here)"
+  },
+  "checks": {
+    "pbc rows after filter": {
+      "app": 312,
+      "independent": 312
+    },
+    "pbc cell sizes": {
+      "app": [
+        137,
+        21,
+        139,
+        15
+      ],
+      "independent": [
+        137,
+        21,
+        139,
+        15
+      ]
+    },
+    "pbc Brown-Forsythe F": {
+      "app": 1.3767482791915764,
+      "independent": 1.3767482791915775
+    },
+    "pbc Brown-Forsythe p": {
+      "app": 0.24988641284988355,
+      "independent": 0.24988641284988306
+    },
+    "pbc cell SD ratio": {
+      "app": 1.261639497614711,
+      "independent": 1.2616394976147112
+    },
+    "pbc mean 1 × f": {
+      "app": 3.4983211678832116,
+      "independent": 3.4983211678832116
+    },
+    "pbc SD 1 × f": {
+      "app": 0.4440696973367397,
+      "independent": 0.4440696973367398
+    },
+    "pbc CI lower 1 × f": {
+      "app": 3.4232936300385837,
+      "independent": 3.4232936300385832
+    },
+    "pbc CI upper 1 × f": {
+      "app": 3.5733487057278395,
+      "independent": 3.57334870572784
+    },
+    "pbc mean 1 × m": {
+      "app": 3.6333333333333333,
+      "independent": 3.6333333333333333
+    },
+    "pbc SD 1 × m": {
+      "app": 0.4302828527066044,
+      "independent": 0.4302828527066044
+    },
+    "pbc CI lower 1 × m": {
+      "app": 3.437470927019081,
+      "independent": 3.437470927019081
+    },
+    "pbc CI upper 1 × m": {
+      "app": 3.8291957396475858,
+      "independent": 3.8291957396475858
+    },
+    "pbc mean 2 × f": {
+      "app": 3.526043165467626,
+      "independent": 3.526043165467626
+    },
+    "pbc SD 2 × f": {
+      "app": 0.38668906489044824,
+      "independent": 0.38668906489044813
+    },
+    "pbc CI lower 2 × f": {
+      "app": 3.4611904993024556,
+      "independent": 3.4611904993024556
+    },
+    "pbc CI upper 2 × f": {
+      "app": 3.590895831632796,
+      "independent": 3.590895831632796
+    },
+    "pbc mean 2 × m": {
+      "app": 3.5033333333333334,
+      "independent": 3.5033333333333334
+    },
+    "pbc SD 2 × m": {
+      "app": 0.48786219756148747,
+      "independent": 0.48786219756148747
+    },
+    "pbc CI lower 2 × m": {
+      "app": 3.2331642534965086,
+      "independent": 3.2331642534965086
+    },
+    "pbc CI upper 2 × m": {
+      "app": 3.773502413170158,
+      "independent": 3.773502413170158
+    },
+    "pbc type_ii status": {
+      "app": "completed",
+      "independent": "completed"
+    },
+    "pbc type_ii factor_a df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_ii factor_a SS": {
+      "app": 0.007729775050947296,
+      "independent": 0.007729775050947296
+    },
+    "pbc type_ii factor_a F": {
+      "app": 0.04369281526518429,
+      "independent": 0.04369281526518429
+    },
+    "pbc type_ii factor_a p": {
+      "app": 0.8345643515355436,
+      "independent": 0.8345643515355435
+    },
+    "pbc type_ii factor_a partial eta squared": {
+      "app": 0.00014183966847646843,
+      "independent": 0.00014183966847646843
+    },
+    "pbc type_ii factor_a eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_ii factor_a eta CI upper": {
+      "app": 0.012219203604184676,
+      "independent": 0.012219203618256182
+    },
+    "pbc type_ii factor_b df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_ii factor_b SS": {
+      "app": 0.14572926436187572,
+      "independent": 0.1457292643618544
+    },
+    "pbc type_ii factor_b F": {
+      "app": 0.8237396023205507,
+      "independent": 0.8237396023204302
+    },
+    "pbc type_ii factor_b p": {
+      "app": 0.36479861222925103,
+      "independent": 0.3647986122292861
+    },
+    "pbc type_ii factor_b partial eta squared": {
+      "app": 0.0026673454682638684,
+      "independent": 0.0026673454682634794
+    },
+    "pbc type_ii factor_b eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_ii factor_b eta CI upper": {
+      "app": 0.025825828500867707,
+      "independent": 0.02582582853862411
+    },
+    "pbc type_ii interaction df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_ii interaction SS": {
+      "app": 0.19316957185044714,
+      "independent": 0.19316957185045425
+    },
+    "pbc type_ii interaction F": {
+      "app": 1.0918975470938161,
+      "independent": 1.0918975470938563
+    },
+    "pbc type_ii interaction p": {
+      "app": 0.2968705551883831,
+      "independent": 0.2968705551883741
+    },
+    "pbc type_ii interaction partial eta squared": {
+      "app": 0.003532598414125212,
+      "independent": 0.0035325984141253417
+    },
+    "pbc type_ii interaction eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_ii interaction eta CI upper": {
+      "app": 0.028310945750887082,
+      "independent": 0.028310945767209904
+    },
+    "pbc type_ii residual df": {
+      "app": 308,
+      "independent": 308
+    },
+    "pbc type_ii residual SS": {
+      "app": 54.48883760962033,
+      "independent": 54.48883760962033
+    },
+    "pbc type_iii status": {
+      "app": "completed",
+      "independent": "completed"
+    },
+    "pbc type_iii factor_a df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_iii factor_a SS": {
+      "app": 0.08123041163045741,
+      "independent": 0.08123041163048234
+    },
+    "pbc type_iii factor_a F": {
+      "app": 0.4591576528283957,
+      "independent": 0.45915765282853654
+    },
+    "pbc type_iii factor_a p": {
+      "app": 0.49852659029942925,
+      "independent": 0.49852659029936364
+    },
+    "pbc type_iii factor_a partial eta squared": {
+      "app": 0.0014885525082875928,
+      "independent": 0.0014885525082880486
+    },
+    "pbc type_iii factor_a eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_iii factor_a eta CI upper": {
+      "app": 0.021820840227564146,
+      "independent": 0.021820840238987553
+    },
+    "pbc type_iii factor_b df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_iii factor_b SS": {
+      "app": 0.09793360443083543,
+      "independent": 0.09793360443088969
+    },
+    "pbc type_iii factor_b F": {
+      "app": 0.5535730158312601,
+      "independent": 0.5535730158315667
+    },
+    "pbc type_iii factor_b p": {
+      "app": 0.4574286583871098,
+      "independent": 0.4574286583869852
+    },
+    "pbc type_iii factor_b partial eta squared": {
+      "app": 0.0017940904408287547,
+      "independent": 0.0017940904408297468
+    },
+    "pbc type_iii factor_b eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_iii factor_b eta CI upper": {
+      "app": 0.022964732781724815,
+      "independent": 0.02296473283619155
+    },
+    "pbc type_iii interaction df": {
+      "app": 1,
+      "independent": 1
+    },
+    "pbc type_iii interaction SS": {
+      "app": 0.19316957185045425,
+      "independent": 0.19316957185044714
+    },
+    "pbc type_iii interaction F": {
+      "app": 1.0918975470938563,
+      "independent": 1.0918975470938161
+    },
+    "pbc type_iii interaction p": {
+      "app": 0.2968705551883744,
+      "independent": 0.29687055518838307
+    },
+    "pbc type_iii interaction partial eta squared": {
+      "app": 0.003532598414125342,
+      "independent": 0.003532598414125212
+    },
+    "pbc type_iii interaction eta CI lower": {
+      "app": 0.0,
+      "independent": 0.0
+    },
+    "pbc type_iii interaction eta CI upper": {
+      "app": 0.02831094575088749,
+      "independent": 0.02831094576720953
+    },
+    "pbc type_iii residual df": {
+      "app": 308,
+      "independent": 308
+    },
+    "pbc type_iii residual SS": {
+      "app": 54.488837609620326,
+      "independent": 54.48883760962033
+    },
+    "pbc Shapiro-Wilk W": {
+      "app": 0.9799882222420838,
+      "independent": 0.9799882222420846,
+      "absolute_tolerance": 1e-06
+    },
+    "pbc Shapiro-Wilk p": {
+      "app": 0.00023963884641828892,
+      "independent": 0.00023963884641836644,
+      "absolute_tolerance": 0.0001
+    }
+  },
+  "failures": []
+}

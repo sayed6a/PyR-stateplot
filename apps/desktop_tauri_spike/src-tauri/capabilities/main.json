@@ -1,0 +1,25 @@
+{
+  "identifier": "main",
+  "description": "Everything the window may do: these commands, and listening to two events. No files, no shell, no network, no dialogs of its own.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-backend-status",
+    "allow-backend-info",
+    "allow-restart-backend",
+    "allow-choose-project",
+    "allow-reopen-project",
+    "allow-close-project",
+    "allow-list-datasets",
+    "allow-read-rows",
+    "allow-list-experiments",
+    "allow-run-analysis",
+    "allow-stop-analysis",
+    "allow-list-analyses",
+    "allow-get-analysis",
+    "allow-graph-from-analysis",
+    "allow-graph-from-dataset",
+    "allow-preview-image"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "run_at": "2026-12-18T15:23:24+00:00",
+  "criterion": "LRE >= 6.0 for every certified quantity, declared before the run",
+  "sets": {
+    "Norris": {
+      "sha256": "5ab6906c68a9c4b2eb1661c0cd7d2a09f5a469a6d4e05b6b691f190f5f7b944f",
+      "difficulty": "Lower",
+      "observed": true,
+      "lre": {
+        "estimates": [
+          12.07098709866351,
+          14.399205620161055
+        ],
+        "standard_deviations": [
+          13.465784855995873,
+          13.494349232259705
+        ],
+        "residual_sd": 13.496599398614645,
+        "r_squared": 15.0,
+        "f": 13.180749389115924
+      },
+      "minimum_lre": 12.07098709866351,
+      "outcome": "meets the criterion",
+      "warnings": []
+    },
+    "Pontius": {
+      "sha256": "de60baa5dc66fd804f9316f895bc5aa2b8f791c09d1ecc1ec39f8b199b8c15c7",
+      "difficulty": "Lower",
+      "observed": true,
+      "lre": {
+        "estimates": [
+          12.608294557290266,
+          15.0,
+          14.140401156396338
+        ],
+        "standard_deviations": [
+          12.661106770945594,
+          12.657628502937294,
+          12.661647936802249
+        ],
+        "residual_sd": 12.658448271824328,
+        "r_squared": 15.0,
+        "f": 12.36330005528595
+      },
+      "minimum_lre": 12.36330005528595,
+      "outcome": "meets the criterion",
+      "warnings": []
+    },
+    "NoInt1": {
+      "sha256": "d8234c428dedaa9de23b67df7d04aeee83befae73ceb6b38321b224955a9b667",
+      "difficulty": "Average",
+      "observed": false,
+      "outcome": "not applicable: the model has no intercept"
+    },
+    "NoInt2": {
+      "sha256": "a71c2810b1edcef8fec6b864c20c5f9d9908e530282a174772ce610999ca7c69",
+      "difficulty": "Average",
+      "observed": false,
+      "outcome": "not applicable: the model has no intercept"
+    },
+    "Filip": {
+      "sha256": "403b34689e401d915cb28bd69311d3ca5c3007d88d3b670b00e3203042315072",
+      "difficulty": "Higher",
+      "observed": true,
+      "refusal": "Linearly dependent predictors: x_power_10 can be calculated from the intercept and the other predictors (to R's tolerance of 1e-7), so the coefficients are not unique. Choose which predictor to leave out; none is dropped automatically",
+      "outcome": "FAILED: refused"
+    },
+    "Longley": {
+      "sha256": "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea",
+      "difficulty": "Higher",
+      "observed": true,
+      "lre": {
+        "estimates": [
+          14.727662853839403,
+          12.83879686499847,
+          13.793747291319928,
+          15.0,
+          14.667755465208254,
+          13.312071096596434,
+          14.458351455674931
+        ],
+        "standard_deviations": [
+          14.281524958943848,
+          15.0,
+          14.268664620894306,
+          14.272297280110713,
+          14.39625787534444,
+          14.20332866721867,
+          14.32400409352476
+        ],
+        "residual_sd": 14.267013813900867,
+        "r_squared": 15.0,
+        "f": 13.986057855408719
+      },
+      "minimum_lre": 12.83879686499847,
+      "outcome": "meets the criterion",
+      "warnings": []
+    },
+    "Wampler1": {
+      "sha256": "8bcd6f00dbe8c307ebc5c971e12b950eb3cdb75afbc2b38573082b5fcb0d7fbc",
+      "difficulty": "Higher",
+      "observed": false,
+      "refusal": "The predictors fit the response exactly, so there is no residual variation to base standard errors on. Check that the response is not calculated from the predictors",
+      "outcome": "refused, as required"
+    },
+    "Wampler2": {
+      "sha256": "01ba5f08b5b9f84431f3754216e006939a80264a1caa69fe08b3cbc543f9ee3e",
+      "difficulty": "Higher",
+      "observed": false,
+      "refusal": "The predictors fit the response exactly, so there is no residual variation to base standard errors on. Check that the response is not calculated from the predictors",
+      "outcome": "refused, as required"
+    },
+    "Wampler3": {
+      "sha256": "c5b025f6ebf0365de92d80e478ad826b01a6dfdafb71964ea8bae7eec993ce53",
+      "difficulty": "Higher",
+      "observed": false,
+      "lre": {
+        "estimates": [
+          9.510156782319223,
+          9.62240812493042,
+          9.888213149033007,
+          10.738265491504336,
+          11.982850179303226,
+          13.675836169238174
+        ],
+        "standard_deviations": [
+          13.516775431898404,
+          13.220250597491914,
+          13.237228237934485,
+          13.262676425723402,
+          13.343822409401671,
+          13.396272261599439
+        ],
+        "residual_sd": 13.785749586384894,
+        "r_squared": 15.0,
+        "f": 13.52059288606341
+      },
+      "minimum_lre": 9.510156782319223,
+      "outcome": "meets the criterion",
+      "warnings": []
+    },
+    "Wampler4": {
+      "sha256": "dcff32075a52ecf31af70dad340776237544b1a29b5034a40f8b3e6b607cf9c1",
+      "difficulty": "Higher",
+      "observed": false,
+      "lre": {
+        "estimates": [
+          8.920714583146616,
+          8.413715528801779,
+          8.805377680226579,
+          9.65673694030457,
+          10.896361197195414,
+          12.59097779029886
+        ],
+        "standard_deviations": [
+          13.804499960782849,
+          13.34141323698748,
+          13.36332079015883,
+          13.400178088651394,
+          13.514161339568261,
+          13.594119776898594
+        ],
+        "residual_sd": 14.795045185808462,
+        "r_squared": 15.0,
+        "f": 15.0
+      },
+      "minimum_lre": 8.413715528801779,
+      "outcome": "meets the criterion",
+      "warnings": []
+    },
+    "Wampler5": {
+      "sha256": "c4e260a6638db61287bfea75a2dd3b324c86c5d40931ddc6d8fab0c0305ffa39",
+      "difficulty": "Higher",
+      "observed": false,
+      "lre": {
+        "estimates": [
+          6.750330590234187,
+          6.392194755385796,
+          6.79969588485705,
+          7.655391104540268,
+          8.897412008633268,
+          10.594320210371796
+        ],
+        "standard_deviations": [
+          13.802706588040804,
+          13.341507148650058,
+          13.363920230532678,
+          13.400021614327272,
+          13.515076607519042,
+          13.593365138165014
+        ],
+        "residual_sd": 14.80177856846743,
+        "r_squared": 14.459100231069682,
+        "f": 14.347372773326923
+      },
+      "minimum_lre": 6.392194755385796,
+      "outcome": "meets the criterion",
+      "warnings": []
+    }
+  }
+}

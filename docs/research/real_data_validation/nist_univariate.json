@@ -1,0 +1,168 @@
+{
+  "run_at": "2026-12-18T15:46:11+00:00",
+  "criterion": "LRE >= 6.0 for the mean and the SD, declared before the run",
+  "sets": {
+    "PiDigits": {
+      "sha256": "e9421a2f4c0a31c505099332b4d22e507e808953c3c57bddae9226f25587d7d2",
+      "difficulty": "Lower",
+      "observed": false,
+      "lre": {
+        "mean": 15.0,
+        "sd": 14.906918842789631
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "Lottery": {
+      "sha256": "956cb33392ee28683aa7978326fc356d1461e4a3b0e5a69d317fd481d02d6255",
+      "difficulty": "Lower",
+      "observed": true,
+      "lre": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "Lew": {
+      "sha256": "081b231f686d01fa00247b8072909206947c8321bd62e060d9aaae5f4866c44e",
+      "difficulty": "Lower",
+      "observed": true,
+      "lre": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "Mavro": {
+      "sha256": "6b967538d6a607fdf30df054c6fbf4ca6bfb4fa6dc2ecbe613d4f93237a0b1dd",
+      "difficulty": "Lower",
+      "observed": true,
+      "lre": {
+        "mean": 15.0,
+        "sd": 13.121800790316476
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 13.121800790316476
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "Michelso": {
+      "sha256": "68cad435641539ca020adafb4c9a6b7fcc4fefe1d6ab8f2af8fb858d4f1b12ab",
+      "difficulty": null,
+      "observed": true,
+      "lre": {
+        "mean": 15.0,
+        "sd": 13.857737738876958
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 13.841550977783683
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "NumAcc1": {
+      "sha256": "ce7c7a0fc6d7cedd0d5e1f9911afb9337544be6836730beb9968ca0a4571d375",
+      "difficulty": "Lower",
+      "observed": false,
+      "lre": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "outcome": "meets the criterion"
+    },
+    "NumAcc2": {
+      "sha256": "5be29522dfbe299541f0ec98ec1c22a51a5587bf06561ba21a92c209fb7ef0f9",
+      "difficulty": "Average",
+      "observed": false,
+      "lre": {
+        "mean": 15.0,
+        "sd": 14.204467243407603
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 15.0
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 14.22421130160336
+      },
+      "outcome": "meets the criterion"
+    },
+    "NumAcc3": {
+      "sha256": "66df1b96596735936f37fd889e7c1c6ce998eb2b523bfc46c98ec1737e992aec",
+      "difficulty": "Average",
+      "observed": false,
+      "lre": {
+        "mean": 15.0,
+        "sd": 9.456863321486285
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 9.456868671220972
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 14.36631806350035
+      },
+      "outcome": "meets the criterion"
+    },
+    "NumAcc4": {
+      "sha256": "ca310dc767f5130f980f8280bbe69e26ba414a4d85a89fc11b6c767b828e5fe4",
+      "difficulty": "Higher",
+      "observed": false,
+      "lre": {
+        "mean": 15.0,
+        "sd": 8.252748753279983
+      },
+      "ceiling": {
+        "mean": 15.0,
+        "sd": 8.25274862385012
+      },
+      "against_exact_stored": {
+        "mean": 15.0,
+        "sd": 14.778498513562132
+      },
+      "outcome": "meets the criterion"
+    }
+  }
+}

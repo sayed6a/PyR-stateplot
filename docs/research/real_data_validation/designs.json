@@ -1,0 +1,248 @@
+{
+  "run_at": "2026-12-12T15:29:35+00:00",
+  "independent_counts": {
+    "chickweight": {
+      "rows": 578,
+      "chicks": 50,
+      "rows_day_0_or_21": 95,
+      "complete_pairs": 45,
+      "day_0_only": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ]
+    },
+    "penguins": {
+      "rows": 344,
+      "ids": 190,
+      "ids_with_several_rows": 114,
+      "ids_under_several_species": 94,
+      "ids_with_conflicting_sex": 31
+    }
+  },
+  "chickweight": {
+    "filtered_rows": 95,
+    "proposal_issues": [
+      {
+        "severity": "Severity.WARNING",
+        "code": "incomplete_pair",
+        "units": [
+          "8",
+          "15",
+          "16",
+          "18",
+          "44"
+        ],
+        "message": "5 unit(s) have rows under only one condition (8, 15, 16, 18, 44); they are declared, but cannot contribute to a paired comparison",
+        "action": null
+      }
+    ],
+    "validation_status": "valid_with_warnings",
+    "validation_summary": {
+      "data_rows": 95,
+      "declared_units": 50,
+      "design_type": "paired",
+      "independent_unit_kind": "unit",
+      "independent_units": 50,
+      "outcomes": {
+        "weight": {
+          "complete_pairs": 45,
+          "incomplete_pairs": 5,
+          "units_missing_value": 0
+        }
+      },
+      "rows_per_level": {
+        "0": 50,
+        "21": 45
+      },
+      "rows_without_unit_id": 0,
+      "undeclared_unit_ids": 0,
+      "units_with_one_condition": 5,
+      "units_with_rows": 50
+    },
+    "validation_issues": [
+      {
+        "severity": "Severity.WARNING",
+        "code": "incomplete_pair",
+        "units": [
+          "8",
+          "15",
+          "16",
+          "18",
+          "44"
+        ],
+        "message": "5 unit(s) have rows under only one condition (8, 15, 16, 18, 44); they cannot contribute to a paired comparison",
+        "action": "Check whether a measurement was lost, and record why; an analysis must report these units, never drop them silently."
+      }
+    ],
+    "one_way_anova": [
+      {
+        "severity": "Severity.WARNING",
+        "code": "design_warnings",
+        "units": [],
+        "message": "The design validation reported warnings: 5 unit(s) have rows under only one condition (8, 15, 16, 18, 44); they cannot contribute to a paired comparison",
+        "action": null
+      },
+      {
+        "severity": "Severity.ERROR",
+        "code": "design_not_one_way",
+        "units": [],
+        "message": "This is a paired design: each unit (or matched pair) is measured under both conditions, so the two groups are not independent. One-way ANOVA would ignore the pairing and misstate the uncertainty",
+        "action": "Use a paired method (paired t-test or Wilcoxon signed-rank), planned for M5."
+      }
+    ],
+    "as_independent_groups": [
+      {
+        "severity": "Severity.ERROR",
+        "code": "conflicting_assignment",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "message": "45 unit(s) appear with different Time values in different rows: 1, 2, 3, 4, 5 and 40 more",
+        "action": "Each unit with several rows appears once under each of two levels: if the units were measured under both conditions, choose a paired design instead."
+      },
+      {
+        "severity": "Severity.ERROR",
+        "code": "duplicate_unit_rows",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "message": "50 unit(s) in 95 rows: 45 unit(s) have more than one row (1, 2, 3, 4, 5 and 40 more). They are proposed as 50 units, not 95; an independent-groups design expects one row per unit",
+        "action": "If these are repeated measurements, wait for repeated-measures designs; if the rows are duplicates, correct the data."
+      },
+      {
+        "severity": "Severity.WARNING",
+        "code": "unbalanced_design",
+        "units": [],
+        "message": "Time: groups have different numbers of units (0 50, 21 45); this is allowed, but the analysis must account for it",
+        "action": null
+      }
+    ]
+  },
+  "penguins": {
+    "rows": 344,
+    "units": 190,
+    "refused": true,
+    "issues": [
+      {
+        "severity": "Severity.ERROR",
+        "code": "conflicting_assignment",
+        "units": [
+          "N1A1",
+          "N1A2",
+          "N2A1",
+          "N2A2",
+          "N4A1"
+        ],
+        "message": "94 unit(s) appear with different Species values in different rows: N1A1, N1A2, N2A1, N2A2, N4A1 and 89 more",
+        "action": "Correct the data: a unit receives exactly one level."
+      },
+      {
+        "severity": "Severity.ERROR",
+        "code": "conflicting_assignment",
+        "units": [
+          "N1A1",
+          "N1A2",
+          "N8A1",
+          "N8A2",
+          "N13A1"
+        ],
+        "message": "31 unit(s) appear with different Sex values in different rows: N1A1, N1A2, N8A1, N8A2, N13A1 and 26 more",
+        "action": "Correct the data: a unit receives exactly one level."
+      },
+      {
+        "severity": "Severity.ERROR",
+        "code": "duplicate_unit_rows",
+        "units": [
+          "N1A1",
+          "N1A2",
+          "N2A1",
+          "N2A2",
+          "N4A1"
+        ],
+        "message": "190 unit(s) in 344 rows: 114 unit(s) have more than one row (N1A1, N1A2, N2A1, N2A2, N4A1 and 109 more). They are proposed as 190 units, not 344; a two-factor design expects one row per unit",
+        "action": "If these are repeated measurements, they need a design that represents them (not in Release 1); if the rows are duplicates, correct the data."
+      },
+      {
+        "severity": "Severity.WARNING",
+        "code": "unbalanced_cells",
+        "units": [],
+        "message": "Combinations have different numbers of units (Species Adelie Penguin (Pygoscelis adeliae) × Sex MALE 19, Species Adelie Penguin (Pygoscelis adeliae) × Sex FEMALE 19, Species Gentoo penguin (Pygoscelis papua) × Sex MALE 47, Species Gentoo penguin (Pygoscelis papua) × Sex FEMALE 47, Species Chinstrap penguin (Pygoscelis antarctica) × Sex MALE 29, Species Chinstrap penguin (Pygoscelis antarctica) × Sex FEMALE 29); this is allowed, but the analysis must account for it",
+        "action": null
+      }
+    ]
+  },
+  "checks": {
+    "rows after filter": {
+      "app": 95,
+      "independent": 95
+    },
+    "independent units": {
+      "app": 50,
+      "independent": 50
+    },
+    "complete pairs": {
+      "app": 45,
+      "independent": 45
+    },
+    "incomplete pairs": {
+      "app": 5,
+      "independent": 5
+    },
+    "incomplete chicks": {
+      "app": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ],
+      "independent": [
+        "8",
+        "15",
+        "16",
+        "18",
+        "44"
+      ]
+    },
+    "one-way ANOVA refused": {
+      "app": true,
+      "independent": true
+    },
+    "refused as independent groups": {
+      "app": true,
+      "independent": true
+    },
+    "penguin units": {
+      "app": 190,
+      "independent": 190
+    },
+    "penguin IDs with several rows": {
+      "app": 114,
+      "independent": 114
+    },
+    "penguin IDs under several species": {
+      "app": 94,
+      "independent": 94
+    },
+    "penguin IDs with conflicting sex": {
+      "app": 31,
+      "independent": 31
+    },
+    "penguin design refused": {
+      "app": true,
+      "independent": true
+    }
+  },
+  "failures": []
+}

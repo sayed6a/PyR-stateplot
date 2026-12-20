@@ -1,0 +1,22 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build -- --mode benchmark"
+  },
+  "app": {
+    "security": {
+      "capabilities": [
+        "main",
+        {
+          "identifier": "benchmark",
+          "windows": ["main"],
+          "permissions": [
+            "allow-bench-scenario",
+            "allow-bench-mark",
+            "allow-bench-snapshot",
+            "allow-bench-exit"
+          ]
+        }
+      ]
+    }
+  }
+}

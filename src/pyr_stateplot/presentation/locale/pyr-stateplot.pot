@@ -1,0 +1,4060 @@
+# The texts of the window of PyR stateplot. Written by scripts/update_window_texts.py.
+# Keep every {name} in a translation; & marks the key of a menu item.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: analysis_view.py
+#, python-brace-format
+msgid " · levels {levels}"
+msgstr ""
+
+#: analysis_view.py
+#, python-brace-format
+msgid "<b>{run_name}</b> · revision {revision} · {created_at}"
+msgstr ""
+
+#: analysis_view.py
+#, python-brace-format
+msgid "<span style='color:{colour}'><b>{text}</b></span>{detail}<br>Scientific review: <b>not reviewed</b> (a completed run is not a reviewed result) · alpha {alpha:g}"
+msgstr ""
+
+#: analysis_view.py
+msgid "Alpha (family-wise)"
+msgstr ""
+
+#: analysis_view.py
+msgid "Analysis of"
+msgstr ""
+
+#: analysis_view.py
+msgid "Cancelled"
+msgstr ""
+
+#: analysis_view.py
+msgid "Choose one-sided only if a difference in the other direction would not matter and the direction was decided before the data were seen"
+msgstr ""
+
+#: analysis_view.py
+msgid "Classical F test with Dunnett: each group against the control (assumes equal variances)"
+msgstr ""
+
+#: analysis_view.py
+msgid "Classical F test with Tukey HSD (assumes equal variances)"
+msgstr ""
+
+#: analysis_view.py
+msgid "Completed"
+msgstr ""
+
+#: analysis_view.py
+msgid "Completed with warnings"
+msgstr ""
+
+#: analysis_view.py
+msgid "Copy text"
+msgstr ""
+
+#: analysis_view.py
+msgid "Diagnostics"
+msgstr ""
+
+#: analysis_view.py
+msgid "Direction"
+msgstr ""
+
+#: analysis_view.py
+msgid "Draft text for a manuscript"
+msgstr ""
+
+#: analysis_view.py
+#, python-brace-format
+msgid "Engine: {version_string} ({platform}); packages: {packages}<br>Executable: {executable}<br>Run files: {folder} ({n_artifacts} checksummed files)"
+msgstr ""
+
+#: analysis_view.py
+#, python-brace-format
+msgid "Error: {message}"
+msgstr ""
+
+#: analysis_view.py
+msgid "Failed"
+msgstr ""
+
+#: analysis_view.py
+msgid "No analysis selected"
+msgstr ""
+
+#: analysis_view.py
+msgid "Notes on this analysis"
+msgstr ""
+
+#: analysis_view.py
+msgid "One-way ANOVA"
+msgstr ""
+
+#: analysis_view.py
+msgid "Provenance"
+msgstr ""
+
+#: analysis_view.py
+msgid "Reading the design…"
+msgstr ""
+
+#: analysis_view.py
+msgid "Ready: the design validation and the input checks passed."
+msgstr ""
+
+#: analysis_view.py
+msgid "Run in R"
+msgstr ""
+
+#: analysis_view.py
+msgid "Running"
+msgstr ""
+
+#: analysis_view.py
+msgid "Starting…"
+msgstr ""
+
+#: analysis_view.py
+msgid "Statistics engine"
+msgstr ""
+
+#: analysis_view.py
+msgid "Stopping R…"
+msgstr ""
+
+#: analysis_view.py
+msgid "The analysis could not start."
+msgstr ""
+
+#: analysis_view.py
+msgid "Timed out"
+msgstr ""
+
+#: analysis_view.py
+msgid "Warnings from R"
+msgstr ""
+
+#: analysis_view.py
+msgid "Welch's F test with Games–Howell (recommended; unequal variances allowed)"
+msgstr ""
+
+#: analysis_view.py
+#, python-brace-format
+msgid "{n_values} experimental units in {n_levels} groups"
+msgstr ""
+
+#: analysis_view.py archive_dialogs.py
+msgid "Stop"
+msgstr ""
+
+#: analysis_view.py archive_dialogs.py export_dialog.py guidance_view.py project_check.py
+msgid "Close"
+msgstr ""
+
+#: analysis_view.py comparison_view.py graph_view.py
+msgid "Test"
+msgstr ""
+
+#: analysis_view.py design_view.py graph_view.py import_dialog.py project_check.py
+msgid "Error"
+msgstr ""
+
+#: analysis_view.py design_view.py graph_view.py import_dialog.py project_check.py transform_dialogs.py
+msgid "Warning"
+msgstr ""
+
+#: analysis_view.py design_view.py import_dialog.py
+#, python-brace-format
+msgid "Error: {exc}"
+msgstr ""
+
+#: analysis_view.py inspector.py
+msgid "Method"
+msgstr ""
+
+#: analysis_view.py settings_dialog.py
+msgid "Checking R…"
+msgstr ""
+
+#: archive_dialogs.py
+#, python-brace-format
+msgid "<b>{project_name}</b><br>Archived {created_at} with version {app_version}: {n_project_files} project files, {size_text} when unpacked."
+msgstr ""
+
+#: archive_dialogs.py
+#, python-brace-format
+msgid "<br>and {more} more"
+msgstr ""
+
+#: archive_dialogs.py
+#, python-brace-format
+msgid "<span style='color:#1b7f3b'><b>Exported and checked</b></span><br>{name}: {n_project_files} project files, {size_text}"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Archive file"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Choose an archive made with File › Export Archive."
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Clears the original location of each imported file and the name of your home folder from the copy in the archive. Your project keeps them."
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Export project archive"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Import project archive"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Include exported graphs, figures and reports"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Leave out where files were on this computer"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "New folder name"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Not included, because it is not part of the project:"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Please note:"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Preparing…"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Project archives (*.zip)"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Reading…"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Replace the archive?"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Stopping…"
+msgstr ""
+
+#: archive_dialogs.py
+msgid "The archive holds the whole project: the original data files, analyses, graphs and figures. Anyone who receives it can read all of it; it is not encrypted."
+msgstr ""
+
+#: archive_dialogs.py
+msgid "Unpacking and checking…"
+msgstr ""
+
+#: archive_dialogs.py
+#, python-brace-format
+msgid "{path_name} already exists. Replace it?"
+msgstr ""
+
+#: archive_dialogs.py export_dialog.py
+msgid "Export"
+msgstr ""
+
+#: archive_dialogs.py export_dialog.py
+msgid "Show in Folder"
+msgstr ""
+
+#: archive_dialogs.py guidance_view.py main_window.py
+msgid "Choose…"
+msgstr ""
+
+#: archive_dialogs.py import_dialog.py main_window.py
+msgid "Import"
+msgstr ""
+
+#: archive_dialogs.py inspector.py main_window.py
+msgid "Project"
+msgstr ""
+
+#: archive_dialogs.py main_window.py
+msgid "Create in folder"
+msgstr ""
+
+#: archive_dialogs.py main_window.py
+msgid "Create the project in"
+msgstr ""
+
+#: comparison_view.py
+#, python-brace-format
+msgid " ({n_excluded_pairs} incomplete pair(s) left out)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Compare two groups"
+msgstr ""
+
+#: comparison_view.py
+msgid "Incomplete pairs"
+msgstr ""
+
+#: comparison_view.py
+msgid "Leave out pairs without a value under both conditions (listed with the result)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Mann–Whitney test (ranks; Hodges–Lehmann shift)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Paired t-test (mean of the within-pair differences)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Refuse to run if any pair is incomplete"
+msgstr ""
+
+#: comparison_view.py
+msgid "Student's t-test (assumes equal variances)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Welch's t-test (recommended; unequal variances allowed)"
+msgstr ""
+
+#: comparison_view.py
+msgid "Wilcoxon signed-rank test (ranks of the differences)"
+msgstr ""
+
+#: comparison_view.py
+#, python-brace-format
+msgid "{method}.<br>Effect size: {effect_size}."
+msgstr ""
+
+#: comparison_view.py
+#, python-brace-format
+msgid "{n_pairs} complete pairs"
+msgstr ""
+
+#: comparison_view.py
+#, python-brace-format
+msgid "{n_values} experimental units in 2 groups"
+msgstr ""
+
+#: comparison_view.py two_way_view.py variables_view.py
+msgid "Alpha (confidence level 1 − alpha)"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid " (and {more} more)"
+msgstr ""
+
+#: data_studio.py
+msgid "&Copy"
+msgstr ""
+
+#: data_studio.py
+msgid "&Find…"
+msgstr ""
+
+#: data_studio.py
+msgid "&Paste"
+msgstr ""
+
+#: data_studio.py
+msgid "Column Details…"
+msgstr ""
+
+#: data_studio.py
+msgid "Discard Changes"
+msgstr ""
+
+#: data_studio.py
+msgid "Edit cell"
+msgstr ""
+
+#: data_studio.py
+msgid "Edit cells, then save them as a new version; this version never changes."
+msgstr ""
+
+#: data_studio.py
+msgid "Every version is kept; earlier ones are read-only"
+msgstr ""
+
+#: data_studio.py
+msgid "Find in this version"
+msgstr ""
+
+#: data_studio.py
+msgid "Find in this version…"
+msgstr ""
+
+#: data_studio.py
+msgid "Next"
+msgstr ""
+
+#: data_studio.py
+msgid "Not found"
+msgstr ""
+
+#: data_studio.py
+msgid "Nothing was pasted: "
+msgstr ""
+
+#: data_studio.py
+msgid "Paste"
+msgstr ""
+
+#: data_studio.py
+msgid "Previous"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "Read-only: version {version_number} is not the latest version of this dataset. Earlier versions are kept unchanged."
+msgstr ""
+
+#: data_studio.py
+msgid "Reason for these changes (kept with the new version; optional):"
+msgstr ""
+
+#: data_studio.py
+msgid "Save as New Version…"
+msgstr ""
+
+#: data_studio.py
+msgid "Save as a new version"
+msgstr ""
+
+#: data_studio.py
+msgid "Saving the new version…"
+msgstr ""
+
+#: data_studio.py
+msgid "Set to &Missing"
+msgstr ""
+
+#: data_studio.py
+msgid "Set to missing"
+msgstr ""
+
+#: data_studio.py
+msgid "Show Stored Order"
+msgstr ""
+
+#: data_studio.py
+msgid "Show all rows"
+msgstr ""
+
+#: data_studio.py
+msgid "Sort Ascending"
+msgstr ""
+
+#: data_studio.py
+msgid "Sort Descending"
+msgstr ""
+
+#: data_studio.py
+msgid "The changes were not saved; they are still here. "
+msgstr ""
+
+#: data_studio.py
+msgid "The pasted cells reach beyond the table; nothing was pasted."
+msgstr ""
+
+#: data_studio.py
+msgid "View only: "
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "row {number}: {exc}"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "sorted by {name} {direction}"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "{count} changed cell(s), not saved yet"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "{n_order:,} of {row_count:,} rows"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "{number} of {total:,}"
+msgstr ""
+
+#: data_studio.py
+#, python-brace-format
+msgid "• … and {more} more"
+msgstr ""
+
+#: data_studio.py figure_controls.py figure_view.py report_view.py
+msgid "&Redo"
+msgstr ""
+
+#: data_studio.py figure_controls.py figure_view.py report_view.py
+msgid "&Undo"
+msgstr ""
+
+#: data_studio.py inspector.py
+msgid "Version"
+msgstr ""
+
+#: data_studio.py main_window.py
+msgid "Data"
+msgstr ""
+
+#: data_studio.py main_window.py
+msgid "No dataset selected"
+msgstr ""
+
+#: descriptives_view.py
+msgid "Alpha (interval of the mean is at 1 − alpha)"
+msgstr ""
+
+#: descriptives_view.py
+msgid "Descriptive statistics"
+msgstr ""
+
+#: descriptives_view.py
+msgid "Mean and standard deviation"
+msgstr ""
+
+#: descriptives_view.py
+msgid "Median and quartiles"
+msgstr ""
+
+#: descriptives_view.py
+msgid "Report in the draft text"
+msgstr ""
+
+#: descriptives_view.py
+msgid "The table always shows both"
+msgstr ""
+
+#: descriptives_view.py
+msgid "experimental units"
+msgstr ""
+
+#: descriptives_view.py guidance_view.py
+msgid "matched pairs"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid " · reference {reference_level}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "<span style='color:{colour}'><b>{text}</b></span> (validated {created_at})"
+msgstr ""
+
+#: design_view.py
+msgid "Choose the column of unit IDs."
+msgstr ""
+
+#: design_view.py
+msgid "Choose the identifier and group columns."
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "Choose {n_columns} different columns for {what}."
+msgstr ""
+
+#: design_view.py
+msgid "Combination / unit"
+msgstr ""
+
+#: design_view.py
+msgid "Condition column"
+msgstr ""
+
+#: design_view.py
+msgid "Create design"
+msgstr ""
+
+#: design_view.py
+msgid "Design and data agree"
+msgstr ""
+
+#: design_view.py
+msgid "Each pair is two different units matched before assignment, one under each condition, each measured once, and the pairs are independent of one another"
+msgstr ""
+
+#: design_view.py
+msgid "Each unit received one combination of levels independently of the others and was measured once (independent experimental units, not repeated or technical measurements)"
+msgstr ""
+
+#: design_view.py
+msgid "Each unit was assigned to one group independently of the others and measured once (independent experimental units, not repeated or technical measurements)"
+msgstr ""
+
+#: design_view.py
+msgid "Each unit was measured once on each variable, and the units are independent of one another (no unit is a repeated or technical measurement of another)"
+msgstr ""
+
+#: design_view.py
+msgid "Each unit was measured once under each of the two conditions, and the units are independent of one another (no unit is a repeated or technical measurement of another)"
+msgstr ""
+
+#: design_view.py
+msgid "Expected levels"
+msgstr ""
+
+#: design_view.py
+msgid "Expected levels (second)"
+msgstr ""
+
+#: design_view.py
+msgid "Experiment name"
+msgstr ""
+
+#: design_view.py
+msgid "Experimental-unit ID column"
+msgstr ""
+
+#: design_view.py
+msgid "First factor column"
+msgstr ""
+
+#: design_view.py
+msgid "Group column"
+msgstr ""
+
+#: design_view.py
+msgid "Independent groups"
+msgstr ""
+
+#: design_view.py
+msgid "Level / unit"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "Mapped to {dataset}: unit ID ← {unit}; {pair}{measured} ← {outcomes}"
+msgstr ""
+
+#: design_view.py
+msgid "Measured under"
+msgstr ""
+
+#: design_view.py
+msgid "Measured variables (for correlation and regression)"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "New design from {dataset_name}"
+msgstr ""
+
+#: design_view.py
+msgid "No experiment selected"
+msgstr ""
+
+#: design_view.py
+msgid "No problems found."
+msgstr ""
+
+#: design_view.py
+msgid "Not mapped to a dataset."
+msgstr ""
+
+#: design_view.py
+msgid "Not valid: the data do not match the design"
+msgstr ""
+
+#: design_view.py
+msgid "Not validated yet."
+msgstr ""
+
+#: design_view.py
+msgid "Outcome column"
+msgstr ""
+
+#: design_view.py
+msgid "Pair / unit"
+msgstr ""
+
+#: design_view.py
+msgid "Pair ID column"
+msgstr ""
+
+#: design_view.py
+msgid "Paired: each unit measured under both conditions"
+msgstr ""
+
+#: design_view.py
+msgid "Paired: matched units, one per condition"
+msgstr ""
+
+#: design_view.py
+msgid "Reading the identifier columns…"
+msgstr ""
+
+#: design_view.py
+msgid "Reference level (second)"
+msgstr ""
+
+#: design_view.py
+msgid "Replicate role"
+msgstr ""
+
+#: design_view.py
+msgid "Second factor column"
+msgstr ""
+
+#: design_view.py
+msgid "Two crossed factors"
+msgstr ""
+
+#: design_view.py
+msgid "Unit type (your term)"
+msgstr ""
+
+#: design_view.py
+msgid "Units / condition"
+msgstr ""
+
+#: design_view.py
+msgid "Valid, with warnings to review"
+msgstr ""
+
+#: design_view.py
+msgid "Validate again"
+msgstr ""
+
+#: design_view.py
+msgid "Variables"
+msgstr ""
+
+#: design_view.py
+msgid "Variables (two or more)"
+msgstr ""
+
+#: design_view.py
+msgid "expected levels of the second factor, comma-separated"
+msgstr ""
+
+#: design_view.py
+msgid "expected levels, comma-separated"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "pair ← {column}; "
+msgstr ""
+
+#: design_view.py
+msgid "unit IDs and groups"
+msgstr ""
+
+#: design_view.py
+msgid "unit IDs and the two factors"
+msgstr ""
+
+#: design_view.py
+msgid "unit IDs, pair IDs and conditions"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{dataset_name} experiment"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{factors}; outcome"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{independent_units} pairs of {unit_type}s · paired"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{independent_units} pairs of {units}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{n_units} experimental units identified by distinct values of the unit-ID column ({rows} data rows)"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{name} · independent groups · {units} {role} in {n_levels} levels of {factor_name}{reference}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{name} · measured variables · {units} {role}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{name} · paired ({how}) · {independent} {role}, {factor_name}: {levels}{reference}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{name} · two crossed factors · {units} {role} in {n_levels_a} × {n_levels_b} combinations of {a_name} and {b_name}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, each measured once on the ticked variables"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, each measured under both conditions ({levels}). Independent units: {independent_units}; the two measurements of a unit are a pair, never two units"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, in {independent_units} pairs ({levels}). Independent units: {independent_units} pairs; the two units of a pair are not independent"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, in {n_levels_a} × {n_levels_b} combinations of {a_name} and {b_name}: "
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, in {n_levels} groups: "
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{units} · measured variables"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{units} · paired, measured under both conditions"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{units} · {groups} groups"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{units} · {sizes} combinations"
+msgstr ""
+
+#: design_view.py guidance_view.py inspector.py main_window.py
+msgid "Design"
+msgstr ""
+
+#: design_view.py import_dialog.py
+msgid "Cancel"
+msgstr ""
+
+#: design_view.py import_dialog.py transform_dialogs.py
+msgid "Findings"
+msgstr ""
+
+#: design_view.py import_dialog.py transform_dialogs.py
+msgid "Unit"
+msgstr ""
+
+#: design_view.py inspector.py
+msgid "Experiment"
+msgstr ""
+
+#: design_view.py inspector.py
+msgid "Reference level"
+msgstr ""
+
+#: design_view.py inspector.py
+msgid "Units"
+msgstr ""
+
+#: export_dialog.py
+#, python-brace-format
+msgid "<span style='color:#1b7f3b'><b>Exported</b></span><br>{names}"
+msgstr ""
+
+#: export_dialog.py
+#, python-brace-format
+msgid "<span style='color:#9a6700'><b>Please check</b></span><br>{lines}"
+msgstr ""
+
+#: export_dialog.py
+msgid "Exporting…"
+msgstr ""
+
+#: export_dialog.py
+msgid "Files are written to the project's exports folder."
+msgstr ""
+
+#: export_dialog.py
+msgid "Formats"
+msgstr ""
+
+#: export_dialog.py
+msgid "I have read this; export anyway"
+msgstr ""
+
+#: export_dialog.py
+msgid "PDF (vector, editable text)"
+msgstr ""
+
+#: export_dialog.py
+msgid "PNG (pixels)"
+msgstr ""
+
+#: export_dialog.py
+msgid "Resolution"
+msgstr ""
+
+#: export_dialog.py
+msgid "SVG (vector, text as outlines)"
+msgstr ""
+
+#: export_dialog.py
+msgid "TIFF (pixels, LZW)"
+msgstr ""
+
+#: figure_controls.py
+msgid "&Align"
+msgstr ""
+
+#: figure_controls.py
+msgid "&Distribute"
+msgstr ""
+
+#: figure_controls.py
+msgid "&Group"
+msgstr ""
+
+#: figure_controls.py
+msgid "&Order"
+msgstr ""
+
+#: figure_controls.py
+msgid "&Ungroup"
+msgstr ""
+
+#: figure_controls.py
+msgid "Add Next Object to Selection"
+msgstr ""
+
+#: figure_controls.py
+msgid "Add Previous Object to Selection"
+msgstr ""
+
+#: figure_controls.py
+msgid "Bottom Edges"
+msgstr ""
+
+#: figure_controls.py
+msgid "Bring Forward"
+msgstr ""
+
+#: figure_controls.py
+msgid "Bring to Front"
+msgstr ""
+
+#: figure_controls.py
+msgid "Centres, Left to Right"
+msgstr ""
+
+#: figure_controls.py
+msgid "Equal Gaps, Left to Right"
+msgstr ""
+
+#: figure_controls.py
+msgid "Equal Gaps, Top to Bottom"
+msgstr ""
+
+#: figure_controls.py
+msgid "Left Edges"
+msgstr ""
+
+#: figure_controls.py
+msgid "Middles, Top to Bottom"
+msgstr ""
+
+#: figure_controls.py
+msgid "Right Edges"
+msgstr ""
+
+#: figure_controls.py
+msgid "Select &Previous Object"
+msgstr ""
+
+#: figure_controls.py
+msgid "Select A&ll"
+msgstr ""
+
+#: figure_controls.py
+msgid "Select Ne&xt Object"
+msgstr ""
+
+#: figure_controls.py
+msgid "Send Backward"
+msgstr ""
+
+#: figure_controls.py
+msgid "Send to Back"
+msgstr ""
+
+#: figure_controls.py
+msgid "Top Edges"
+msgstr ""
+
+#: figure_controls.py figure_view.py
+msgid "Loc&k"
+msgstr ""
+
+#: figure_items.py
+msgid "Drawing…"
+msgstr ""
+
+#: figure_items.py
+msgid "Figure page"
+msgstr ""
+
+#: figure_items.py
+msgid "Resize"
+msgstr ""
+
+#: figure_items.py figure_view.py
+msgid "Move"
+msgstr ""
+
+#: figure_view.py
+msgid "A line, arrow, rectangle or ellipse"
+msgstr ""
+
+#: figure_view.py
+msgid "Add Graph"
+msgstr ""
+
+#: figure_view.py
+msgid "Add Image…"
+msgstr ""
+
+#: figure_view.py
+msgid "Add Panel Label"
+msgstr ""
+
+#: figure_view.py
+msgid "Add Shape"
+msgstr ""
+
+#: figure_view.py
+msgid "Add Text"
+msgstr ""
+
+#: figure_view.py
+msgid "Add image"
+msgstr ""
+
+#: figure_view.py
+#, python-brace-format
+msgid "Add {kind}"
+msgstr ""
+
+#: figure_view.py
+msgid "Align"
+msgstr ""
+
+#: figure_view.py
+msgid "Area"
+msgstr ""
+
+#: figure_view.py
+msgid "Arrow"
+msgstr ""
+
+#: figure_view.py
+msgid "Arrow head"
+msgstr ""
+
+#: figure_view.py
+msgid "Bold"
+msgstr ""
+
+#: figure_view.py
+msgid "Change Appearance"
+msgstr ""
+
+#: figure_view.py
+msgid "Change Order"
+msgstr ""
+
+#: figure_view.py
+msgid "Change Position and Size"
+msgstr ""
+
+#: figure_view.py
+msgid "Distribute"
+msgstr ""
+
+#: figure_view.py
+msgid "Ellipse"
+msgstr ""
+
+#: figure_view.py
+msgid "Equal gaps between three or more objects"
+msgstr ""
+
+#: figure_view.py
+msgid "Export figure"
+msgstr ""
+
+#: figure_view.py
+msgid "Fill colour"
+msgstr ""
+
+#: figure_view.py
+msgid "Filled"
+msgstr ""
+
+#: figure_view.py
+msgid "From left"
+msgstr ""
+
+#: figure_view.py
+msgid "From top"
+msgstr ""
+
+#: figure_view.py
+msgid "Graph to add"
+msgstr ""
+
+#: figure_view.py
+msgid "Group"
+msgstr ""
+
+#: figure_view.py
+msgid "Images (*.png *.jpg *.jpeg)"
+msgstr ""
+
+#: figure_view.py
+msgid "Line"
+msgstr ""
+
+#: figure_view.py
+msgid "Line colour"
+msgstr ""
+
+#: figure_view.py
+msgid "Line objects up with each other, or one with the page"
+msgstr ""
+
+#: figure_view.py
+msgid "Line width"
+msgstr ""
+
+#: figure_view.py
+msgid "Lock"
+msgstr ""
+
+#: figure_view.py
+msgid "New two-panel figure"
+msgstr ""
+
+#: figure_view.py
+msgid "No figure selected"
+msgstr ""
+
+#: figure_view.py
+msgid "Order"
+msgstr ""
+
+#: figure_view.py
+msgid "Own size"
+msgstr ""
+
+#: figure_view.py
+msgid "Page height"
+msgstr ""
+
+#: figure_view.py
+msgid "Page width"
+msgstr ""
+
+#: figure_view.py
+msgid "Panel A"
+msgstr ""
+
+#: figure_view.py
+msgid "Panel B"
+msgstr ""
+
+#: figure_view.py
+msgid "Put the head at the other end"
+msgstr ""
+
+#: figure_view.py
+msgid "Rectangle"
+msgstr ""
+
+#: figure_view.py
+msgid "Remove from Figure"
+msgstr ""
+
+#: figure_view.py
+msgid "Reverse"
+msgstr ""
+
+#: figure_view.py
+msgid "Reverse Arrow"
+msgstr ""
+
+#: figure_view.py
+msgid "Save Figure"
+msgstr ""
+
+#: figure_view.py
+msgid "Save the figure before exporting it"
+msgstr ""
+
+#: figure_view.py
+msgid "Select an object to edit it"
+msgstr ""
+
+#: figure_view.py
+msgid "Swap the width and height of the page"
+msgstr ""
+
+#: figure_view.py
+msgid "Text"
+msgstr ""
+
+#: figure_view.py
+msgid "Turn"
+msgstr ""
+
+#: figure_view.py
+msgid "Ungroup"
+msgstr ""
+
+#: figure_view.py
+msgid "Unloc&k"
+msgstr ""
+
+#: figure_view.py
+msgid "Unlock"
+msgstr ""
+
+#: figure_view.py
+msgid "What lies in front of what"
+msgstr ""
+
+#: figure_view.py
+msgid "optional; can be edited later"
+msgstr ""
+
+#: figure_view.py
+#, python-brace-format
+msgid "{n_chosen} objects selected"
+msgstr ""
+
+#: figure_view.py
+#, python-brace-format
+msgid "{name} (locked)"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "<b>Draft figure legend</b>"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Copy legend"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Draft figure legend"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Export…"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Height"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Text size"
+msgstr ""
+
+#: figure_view.py graph_view.py
+msgid "Width"
+msgstr ""
+
+#: figure_view.py graph_view.py import_dialog.py main_window.py report_view.py transform_dialogs.py
+msgid "Name"
+msgstr ""
+
+#: figure_view.py graph_view.py settings_dialog.py
+msgid "Ready"
+msgstr ""
+
+#: figure_view.py inspector.py report_view.py
+msgid "Title"
+msgstr ""
+
+#: figure_view.py levels_dialog.py report_view.py transform_dialogs.py
+msgid "Remove"
+msgstr ""
+
+#: figure_view.py report_view.py
+msgid "Change Page Size"
+msgstr ""
+
+#: figure_view.py report_view.py
+msgid "Edit Text"
+msgstr ""
+
+#: figure_view.py report_view.py
+msgid "Page size"
+msgstr ""
+
+#: graph_view.py
+msgid " · not linked to an analysis"
+msgstr ""
+
+#: graph_view.py
+#, python-brace-format
+msgid " · {run_name}, revision {revision}"
+msgstr ""
+
+#: graph_view.py
+msgid "A line joins the two values of each pair. Choose the column that says which values belong together, for example the subject."
+msgstr ""
+
+#: graph_view.py
+msgid "Axis from"
+msgstr ""
+
+#: graph_view.py
+msgid "Axis to"
+msgstr ""
+
+#: graph_view.py
+msgid "Bars count how many values fall in bins of equal width. The width can be changed afterwards."
+msgstr ""
+
+#: graph_view.py
+msgid "Bin width"
+msgstr ""
+
+#: graph_view.py
+msgid "Centre"
+msgstr ""
+
+#: graph_view.py
+msgid "Centre at"
+msgstr ""
+
+#: graph_view.py
+msgid "Choose a different column for each of these."
+msgstr ""
+
+#: graph_view.py
+msgid "Colour"
+msgstr ""
+
+#: graph_view.py
+msgid "Colour label"
+msgstr ""
+
+#: graph_view.py
+msgid "Colour scale"
+msgstr ""
+
+#: graph_view.py
+msgid "Colours"
+msgstr ""
+
+#: graph_view.py
+msgid "Colours from"
+msgstr ""
+
+#: graph_view.py
+msgid "Colours to"
+msgstr ""
+
+#: graph_view.py
+msgid "Column label"
+msgstr ""
+
+#: graph_view.py
+msgid "Confidence interval of the mean"
+msgstr ""
+
+#: graph_view.py
+msgid "Each cell shows one value as a colour; values are never averaged. Colours are read less exactly than positions, so use a line graph or print the values when exact numbers matter. If the values stand in several columns, reshape the data first."
+msgstr ""
+
+#: graph_view.py
+msgid "Error bars"
+msgstr ""
+
+#: graph_view.py
+msgid "Export graph"
+msgstr ""
+
+#: graph_view.py
+msgid "First bin at"
+msgstr ""
+
+#: graph_view.py
+msgid "Fitted line"
+msgstr ""
+
+#: graph_view.py
+msgid "Greys (up to 4 groups)"
+msgstr ""
+
+#: graph_view.py
+msgid "Grid"
+msgstr ""
+
+#: graph_view.py
+msgid "Group label"
+msgstr ""
+
+#: graph_view.py
+msgid "Horizontal"
+msgstr ""
+
+#: graph_view.py
+msgid "Horizontal axis"
+msgstr ""
+
+#: graph_view.py
+msgid "Horizontal label"
+msgstr ""
+
+#: graph_view.py
+msgid "Line at"
+msgstr ""
+
+#: graph_view.py
+msgid "Line label"
+msgstr ""
+
+#: graph_view.py
+msgid "Linear"
+msgstr ""
+
+#: graph_view.py
+msgid "Lines join the values of each series in order of the horizontal axis. Choose the column that separates them, for example the subject; values are never averaged."
+msgstr ""
+
+#: graph_view.py
+msgid "Logarithmic"
+msgstr ""
+
+#: graph_view.py
+msgid "Median"
+msgstr ""
+
+#: graph_view.py
+msgid "New graph from dataset"
+msgstr ""
+
+#: graph_view.py
+msgid "No graph selected"
+msgstr ""
+
+#: graph_view.py
+msgid "Okabe–Ito (up to 4 groups)"
+msgstr ""
+
+#: graph_view.py
+msgid "One colour"
+msgstr ""
+
+#: graph_view.py
+msgid "Own colours (up to 4)"
+msgstr ""
+
+#: graph_view.py
+msgid "Pair"
+msgstr ""
+
+#: graph_view.py
+msgid "Point size"
+msgstr ""
+
+#: graph_view.py
+msgid "Print the values"
+msgstr ""
+
+#: graph_view.py
+msgid "Put the other factor along the horizontal axis"
+msgstr ""
+
+#: graph_view.py
+msgid "Regression line"
+msgstr ""
+
+#: graph_view.py
+msgid "Regression line with confidence band"
+msgstr ""
+
+#: graph_view.py
+msgid "Result"
+msgstr ""
+
+#: graph_view.py
+msgid "Row label"
+msgstr ""
+
+#: graph_view.py
+msgid "Save Graph"
+msgstr ""
+
+#: graph_view.py
+msgid "Save the graph before exporting it"
+msgstr ""
+
+#: graph_view.py
+msgid "Show every value"
+msgstr ""
+
+#: graph_view.py
+msgid "Show grid lines"
+msgstr ""
+
+#: graph_view.py
+msgid "Show the overall test"
+msgstr ""
+
+#: graph_view.py
+msgid "Show the stored result"
+msgstr ""
+
+#: graph_view.py
+msgid "Show the stored tests"
+msgstr ""
+
+#: graph_view.py
+msgid "Standard deviation"
+msgstr ""
+
+#: graph_view.py
+msgid "Standard error of the mean"
+msgstr ""
+
+#: graph_view.py
+msgid "Swap Factors"
+msgstr ""
+
+#: graph_view.py
+msgid "The graph cannot be drawn. See the message above."
+msgstr ""
+
+#: graph_view.py
+msgid "Tick every"
+msgstr ""
+
+#: graph_view.py
+#, python-brace-format
+msgid "Use Revision {latest}"
+msgstr ""
+
+#: graph_view.py
+msgid "Value axis"
+msgstr ""
+
+#: graph_view.py
+msgid "Value label"
+msgstr ""
+
+#: graph_view.py
+msgid "Vertical"
+msgstr ""
+
+#: graph_view.py
+msgid "Vertical axis"
+msgstr ""
+
+#: graph_view.py
+msgid "Vertical label"
+msgstr ""
+
+#: graph_view.py
+msgid "automatic"
+msgstr ""
+
+#: graph_view.py
+msgid "for example: detection limit"
+msgstr ""
+
+#: graph_view.py
+msgid "p-values"
+msgstr ""
+
+#: graph_view.py
+#, python-brace-format
+msgid "{typed!r} is not a number"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Dataset"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Groups"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Mean"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "None"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Rows"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Series"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "Values"
+msgstr ""
+
+#: graph_view.py inspector.py
+msgid "none"
+msgstr ""
+
+#: graph_view.py inspector.py main_window.py
+msgid "Graph"
+msgstr ""
+
+#: graph_view.py inspector.py transform_dialogs.py
+msgid "Columns"
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "<b>Check first</b><ul>{items}</ul>"
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "<b>Limits.</b> {limits}"
+msgstr ""
+
+#: guidance_view.py
+msgid "<b>No method is recommended.</b> "
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "<b>Recommended: {label}.</b> "
+msgstr ""
+
+#: guidance_view.py
+msgid "<b>Sources.</b> No source is catalogued for this advice yet."
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "<b>Sources.</b> {sources}"
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "<i>{basis}</i><br>Rule {rule_id}, rule set version {rules_version}."
+msgstr ""
+
+#: guidance_view.py
+msgid "About the method"
+msgstr ""
+
+#: guidance_view.py
+msgid "Alternative"
+msgstr ""
+
+#: guidance_view.py
+msgid "Choose a method"
+msgstr ""
+
+#: guidance_view.py
+msgid "Filled in from the measurement level declared in the dataset"
+msgstr ""
+
+#: guidance_view.py
+msgid "Methods that can answer the question"
+msgstr ""
+
+#: guidance_view.py
+msgid "Open this method…"
+msgstr ""
+
+#: guidance_view.py
+msgid "Recommended"
+msgstr ""
+
+#: guidance_view.py
+msgid "Select an alternative to read when it would suit."
+msgstr ""
+
+#: guidance_view.py
+msgid "This advice follows from the design and your answers only. It does not look at the measured values: choosing a test after testing its assumptions on the same data distorts the error rate. Decide before you look at any result."
+msgstr ""
+
+#: guidance_view.py
+msgid "Tick anything that is true of your experiment:"
+msgstr ""
+
+#: guidance_view.py
+msgid "What do you want to do?"
+msgstr ""
+
+#: guidance_view.py
+msgid "What is the outcome?"
+msgstr ""
+
+#: guidance_view.py
+msgid "conditions"
+msgstr ""
+
+#: guidance_view.py
+msgid "independent units"
+msgstr ""
+
+#: guidance_view.py
+#, python-brace-format
+msgid "{method} is not offered for this design"
+msgstr ""
+
+#: guidance_view.py inspector.py
+msgid "levels"
+msgstr ""
+
+#: help_view.py
+msgid "Show Licence Files"
+msgstr ""
+
+#: help_view.py
+msgid "This text is missing from the installation. Install the program again."
+msgstr ""
+
+#: help_view.py main_window.py
+msgid "Contents"
+msgstr ""
+
+#: import_dialog.py
+msgid " (more rows follow)"
+msgstr ""
+
+#: import_dialog.py
+#, python-brace-format
+msgid " {left_out} left out (unticked); the original file keeps them."
+msgstr ""
+
+#: import_dialog.py
+msgid "(no header)"
+msgstr ""
+
+#: import_dialog.py
+msgid "Columns to import"
+msgstr ""
+
+#: import_dialog.py
+#, python-brace-format
+msgid "Columns: {chosen} of {total} will be imported."
+msgstr ""
+
+#: import_dialog.py
+msgid "Comma  (1,5)"
+msgstr ""
+
+#: import_dialog.py
+msgid "Comma  ,"
+msgstr ""
+
+#: import_dialog.py
+msgid "Dataset name"
+msgstr ""
+
+#: import_dialog.py
+msgid "Date format"
+msgstr ""
+
+#: import_dialog.py
+msgid "Decimal separator"
+msgstr ""
+
+#: import_dialog.py
+msgid "Delimited text"
+msgstr ""
+
+#: import_dialog.py
+msgid "Delimiter"
+msgstr ""
+
+#: import_dialog.py
+msgid "Encoding"
+msgstr ""
+
+#: import_dialog.py
+msgid "Excel workbook (.xlsx)"
+msgstr ""
+
+#: import_dialog.py
+msgid "First row contains column names"
+msgstr ""
+
+#: import_dialog.py
+msgid "First rows of the file"
+msgstr ""
+
+#: import_dialog.py
+#, python-brace-format
+msgid "First {shown} data row(s) as text, {column_count} column(s){more}"
+msgstr ""
+
+#: import_dialog.py
+msgid "How the dates are written; the day/month order is not guessed"
+msgstr ""
+
+#: import_dialog.py
+msgid "How to read the file"
+msgstr ""
+
+#: import_dialog.py
+#, python-brace-format
+msgid "Import data — {source_name}"
+msgstr ""
+
+#: import_dialog.py
+msgid "Import stopped; nothing was added to the project."
+msgstr ""
+
+#: import_dialog.py
+msgid "Import · source header"
+msgstr ""
+
+#: import_dialog.py
+msgid "Missing-value tokens"
+msgstr ""
+
+#: import_dialog.py
+msgid "No problems found in the preview rows."
+msgstr ""
+
+#: import_dialog.py
+msgid "Note: this exact file was already imported as "
+msgstr ""
+
+#: import_dialog.py
+msgid "Point  (1.5)"
+msgstr ""
+
+#: import_dialog.py
+msgid "Reading the file…"
+msgstr ""
+
+#: import_dialog.py
+msgid "Rows to skip before the data"
+msgstr ""
+
+#: import_dialog.py
+msgid "Semicolon  ;"
+msgstr ""
+
+#: import_dialog.py
+msgid "Sheet"
+msgstr ""
+
+#: import_dialog.py
+msgid "Stop import"
+msgstr ""
+
+#: import_dialog.py
+msgid "Stopping the import…"
+msgstr ""
+
+#: import_dialog.py
+msgid "Tab"
+msgstr ""
+
+#: import_dialog.py
+msgid "The allowed values of a nominal or ordinal column"
+msgstr ""
+
+#: import_dialog.py
+msgid "The file could not be previewed"
+msgstr ""
+
+#: import_dialog.py
+msgid "The import failed; nothing was added to the project."
+msgstr ""
+
+#: import_dialog.py
+msgid "Tick to import this column; untick to leave it out"
+msgstr ""
+
+#: import_dialog.py
+msgid "Trim spaces around values"
+msgstr ""
+
+#: import_dialog.py
+msgid "Vertical bar  |"
+msgstr ""
+
+#: import_dialog.py
+msgid "Why"
+msgstr ""
+
+#: import_dialog.py
+msgid "for example: NA, n/a   (comma-separated)"
+msgstr ""
+
+#: import_dialog.py
+#, python-brace-format
+msgid "{n_levels} level(s)"
+msgstr ""
+
+#: import_dialog.py inspector.py
+#, python-brace-format
+msgid "column {number}"
+msgstr ""
+
+#: import_dialog.py inspector.py main_window.py transform_dialogs.py
+msgid "Description"
+msgstr ""
+
+#: import_dialog.py inspector.py main_window.py transform_dialogs.py
+msgid "Type"
+msgstr ""
+
+#: import_dialog.py project_check.py
+msgid "File"
+msgstr ""
+
+#: import_dialog.py transform_dialogs.py
+msgid "Levels"
+msgstr ""
+
+#: import_dialog.py transform_dialogs.py
+msgid "Measurement level"
+msgstr ""
+
+#: import_dialog.py transform_dialogs.py
+msgid "Role"
+msgstr ""
+
+#: import_dialog.py transform_dialogs.py
+msgid "Set…"
+msgstr ""
+
+#: inspector.py
+msgid " (incomplete pairs left out)"
+msgstr ""
+
+#: inspector.py
+msgid " (incomplete units left out)"
+msgstr ""
+
+#: inspector.py
+msgid " (within units)"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid " from {source_dataset_name} version {source}"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid " in version {source}"
+msgstr ""
+
+#: inspector.py
+msgid " · record written when the project was upgraded"
+msgstr ""
+
+#: inspector.py
+msgid "Absent combinations (missing)"
+msgstr ""
+
+#: inspector.py
+msgid "Accepted"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Analysis {analysis_id}, revision {revision}"
+msgstr ""
+
+#: inspector.py
+msgid "Blocks"
+msgstr ""
+
+#: inspector.py
+msgid "Cells changed"
+msgstr ""
+
+#: inspector.py
+msgid "Changed"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Changed: {column_name} · {field}"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Column: {name}"
+msgstr ""
+
+#: inspector.py
+msgid "Columns left out"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Columns left out ({n_excluded} of {total})"
+msgstr ""
+
+#: inspector.py
+msgid "Confirmed"
+msgstr ""
+
+#: inspector.py
+msgid "Data file"
+msgstr ""
+
+#: inspector.py
+msgid "Data › Reproduce This Version re-runs this record"
+msgstr ""
+
+#: inspector.py
+msgid "Dataset version"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Descriptive statistics of {variables}"
+msgstr ""
+
+#: inspector.py
+msgid "Drafts edited by you"
+msgstr ""
+
+#: inspector.py
+msgid "Engine"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Factor: {factor_name}{within}"
+msgstr ""
+
+#: inspector.py
+msgid "Folder"
+msgstr ""
+
+#: inspector.py
+msgid "Graphs and figures"
+msgstr ""
+
+#: inspector.py
+msgid "Graphs shown"
+msgstr ""
+
+#: inspector.py
+msgid "Import of the preserved original file"
+msgstr ""
+
+#: inspector.py
+msgid "Import warning"
+msgstr ""
+
+#: inspector.py
+msgid "Independent units"
+msgstr ""
+
+#: inspector.py
+msgid "Inspector"
+msgstr ""
+
+#: inspector.py
+msgid "Kruskal–Wallis test with Dunn's comparisons (Holm)"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Linear regression of {response_name} on {predictor_names}"
+msgstr ""
+
+#: inspector.py
+msgid "Made by"
+msgstr ""
+
+#: inspector.py
+msgid "Metadata revision"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Metadata revision of version {source}"
+msgstr ""
+
+#: inspector.py
+msgid "Missing results (missing inputs)"
+msgstr ""
+
+#: inspector.py
+msgid "None (drawn from the data only)"
+msgstr ""
+
+#: inspector.py
+msgid "Not confirmed"
+msgstr ""
+
+#: inspector.py
+msgid "Not recorded (an early version)"
+msgstr ""
+
+#: inspector.py
+msgid "Not reviewed (a completed run is not a reviewed result)"
+msgstr ""
+
+#: inspector.py
+msgid "Objects"
+msgstr ""
+
+#: inspector.py
+msgid "Original SHA-256"
+msgstr ""
+
+#: inspector.py
+msgid "Original file (preserved)"
+msgstr ""
+
+#: inspector.py
+msgid "Page"
+msgstr ""
+
+#: inspector.py
+msgid "Pairing"
+msgstr ""
+
+#: inspector.py
+msgid "Pairs independent"
+msgstr ""
+
+#: inspector.py
+msgid "R environment"
+msgstr ""
+
+#: inspector.py
+msgid "Recorded"
+msgstr ""
+
+#: inspector.py
+msgid "Rejected"
+msgstr ""
+
+#: inspector.py
+msgid "Removed rows (stored numbering)"
+msgstr ""
+
+#: inspector.py
+msgid "Reproducible"
+msgstr ""
+
+#: inspector.py
+msgid "Results shown"
+msgstr ""
+
+#: inspector.py
+msgid "Revision"
+msgstr ""
+
+#: inspector.py
+msgid "Rows kept"
+msgstr ""
+
+#: inspector.py
+msgid "Rows removed"
+msgstr ""
+
+#: inspector.py
+msgid "Saved revision"
+msgstr ""
+
+#: inspector.py
+msgid "Scientific review"
+msgstr ""
+
+#: inspector.py
+msgid "Select an item to see its details."
+msgstr ""
+
+#: inspector.py
+msgid "Shared with the earlier version (values unchanged)"
+msgstr ""
+
+#: inspector.py
+msgid "Side by side"
+msgstr ""
+
+#: inspector.py
+msgid "Size"
+msgstr ""
+
+#: inspector.py
+msgid "Standard deviation (n − 1)"
+msgstr ""
+
+#: inspector.py
+msgid "Statistics from"
+msgstr ""
+
+#: inspector.py
+msgid "Stored SHA-256"
+msgstr ""
+
+#: inspector.py
+msgid "Stored copy"
+msgstr ""
+
+#: inspector.py
+msgid "Stored type before"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "Two-way ANOVA ({kind} sums of squares)"
+msgstr ""
+
+#: inspector.py
+msgid "Units independent"
+msgstr ""
+
+#: inspector.py
+msgid "Updated"
+msgstr ""
+
+#: inspector.py
+msgid "Values converted"
+msgstr ""
+
+#: inspector.py
+msgid "Values used (n)"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "date and time written {date_format} HH:MM[:SS]"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "date written {date_format}"
+msgstr ""
+
+#: inspector.py
+msgid "description"
+msgstr ""
+
+#: inspector.py
+msgid "limits"
+msgstr ""
+
+#: inspector.py
+msgid "measurement level"
+msgstr ""
+
+#: inspector.py
+msgid "name"
+msgstr ""
+
+#: inspector.py
+msgid "not recorded"
+msgstr ""
+
+#: inspector.py
+msgid "role"
+msgstr ""
+
+#: inspector.py
+msgid "unit"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{created_at} · app {app_version}"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{independent_units} pairs"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{measurement_level} levels: {levels}"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{method} of {x_name} and {y_name}"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{row_count:,} rows × {column_count} columns"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "{width_mm:g} × {height_mm:g} mm"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "… and {more} more"
+msgstr ""
+
+#: inspector.py
+#, python-brace-format
+msgid "… and {more} more with details"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Analysis"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Created"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Figure"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Imported"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Report"
+msgstr ""
+
+#: inspector.py main_window.py
+msgid "Run"
+msgstr ""
+
+#: inspector.py transform_dialogs.py
+msgid "Column"
+msgstr ""
+
+#: inspector.py transform_dialogs.py
+msgid "Reason"
+msgstr ""
+
+#: inspector.py variables_view.py
+msgid "Missing values"
+msgstr ""
+
+#: kruskal_view.py
+msgid "Alpha (recorded; no intervals are computed)"
+msgstr ""
+
+#: kruskal_view.py
+msgid "Kruskal–Wallis test"
+msgstr ""
+
+#: kruskal_view.py
+#, python-brace-format
+msgid "{method_description}.<br>{posthoc_description}.<br>Effect size: {effect_description}."
+msgstr ""
+
+#: levels_dialog.py
+#, python-brace-format
+msgid "Levels of {column}"
+msgstr ""
+
+#: levels_dialog.py
+msgid "Levels, in order"
+msgstr ""
+
+#: levels_dialog.py
+msgid "Move Down"
+msgstr ""
+
+#: levels_dialog.py
+msgid "Move Up"
+msgstr ""
+
+#: levels_dialog.py
+msgid "New level"
+msgstr ""
+
+#: levels_dialog.py
+msgid "Only these values will be accepted."
+msgstr ""
+
+#: levels_dialog.py
+msgid "Order them from lowest to highest: the order is part of an ordinal measurement."
+msgstr ""
+
+#: levels_dialog.py
+msgid "Use Preview Values"
+msgstr ""
+
+#: levels_dialog.py
+#, python-brace-format
+msgid "Values in the first {preview_rows} preview rows: {n_found}. Rows after those were not read, so add any level they use; a value that is not listed stops the import and the rows are shown."
+msgstr ""
+
+#: levels_dialog.py report_view.py
+msgid "Add"
+msgstr ""
+
+#: library.py
+msgid "Project sections"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "\n• … and {more} more"
+msgstr ""
+
+#: main_window.py
+msgid " (latest)"
+msgstr ""
+
+#: main_window.py
+msgid " (not found)"
+msgstr ""
+
+#: main_window.py
+msgid " · from the data"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid " · from {original_name}"
+msgstr ""
+
+#: main_window.py
+msgid " · linked to an analysis"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "&About {app_display_name}"
+msgstr ""
+
+#: main_window.py
+msgid "&Analysis"
+msgstr ""
+
+#: main_window.py
+msgid "&Calculate New Column…"
+msgstr ""
+
+#: main_window.py
+msgid "&Close Project"
+msgstr ""
+
+#: main_window.py
+msgid "&Data"
+msgstr ""
+
+#: main_window.py
+msgid "&Describe the Data…"
+msgstr ""
+
+#: main_window.py
+msgid "&Edit"
+msgstr ""
+
+#: main_window.py
+msgid "&Export Archive…"
+msgstr ""
+
+#: main_window.py
+msgid "&Export Figure…"
+msgstr ""
+
+#: main_window.py
+msgid "&Export Graph…"
+msgstr ""
+
+#: main_window.py
+msgid "&Export PDF…"
+msgstr ""
+
+#: main_window.py
+msgid "&File"
+msgstr ""
+
+#: main_window.py
+msgid "&Filter Rows…"
+msgstr ""
+
+#: main_window.py
+msgid "&Graph"
+msgstr ""
+
+#: main_window.py
+msgid "&Help"
+msgstr ""
+
+#: main_window.py
+msgid "&Import Archive…"
+msgstr ""
+
+#: main_window.py
+msgid "&Import Data…"
+msgstr ""
+
+#: main_window.py
+msgid "&New Design from Dataset…"
+msgstr ""
+
+#: main_window.py
+msgid "&New Project…"
+msgstr ""
+
+#: main_window.py
+msgid "&New Two-panel Figure…"
+msgstr ""
+
+#: main_window.py
+msgid "&New from Selected Analysis"
+msgstr ""
+
+#: main_window.py
+msgid "&Next Pane"
+msgstr ""
+
+#: main_window.py
+msgid "&Open Project…"
+msgstr ""
+
+#: main_window.py
+msgid "&Previous Pane"
+msgstr ""
+
+#: main_window.py
+msgid "&Quit"
+msgstr ""
+
+#: main_window.py
+msgid "&Report"
+msgstr ""
+
+#: main_window.py
+msgid "&Reshape…"
+msgstr ""
+
+#: main_window.py
+msgid "&Save"
+msgstr ""
+
+#: main_window.py
+msgid "&Save Figure"
+msgstr ""
+
+#: main_window.py
+msgid "&Save Graph"
+msgstr ""
+
+#: main_window.py
+msgid "&Save Report"
+msgstr ""
+
+#: main_window.py
+msgid "&Sort the List by"
+msgstr ""
+
+#: main_window.py
+msgid "&Third-party Notices"
+msgstr ""
+
+#: main_window.py
+msgid "&Validate Design"
+msgstr ""
+
+#: main_window.py
+msgid "&View"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "; removed partial files from {n_discarded} interrupted import(s)"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "; {left_out} source column(s) left out"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "; {n_interrupted} unfinished analysis run(s) recorded as interrupted"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "; {n_warnings} warning(s), shown in the inspector"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "About {app_display_name}"
+msgstr ""
+
+#: main_window.py
+msgid "Analyse"
+msgstr ""
+
+#: main_window.py
+msgid "Analyses"
+msgstr ""
+
+#: main_window.py
+msgid "Analysis results"
+msgstr ""
+
+#: main_window.py
+msgid "Archive"
+msgstr ""
+
+#: main_window.py
+msgid "Cannot be reproduced"
+msgstr ""
+
+#: main_window.py
+msgid "Change Column &Type…"
+msgstr ""
+
+#: main_window.py
+msgid "Chec&k Project…"
+msgstr ""
+
+#: main_window.py
+msgid "Check Data &Quality…"
+msgstr ""
+
+#: main_window.py
+msgid "Check project folder"
+msgstr ""
+
+#: main_window.py
+msgid "Checking R installation…"
+msgstr ""
+
+#: main_window.py
+msgid "Choose a &Method…"
+msgstr ""
+
+#: main_window.py
+msgid "Clear Menu"
+msgstr ""
+
+#: main_window.py
+msgid "Column details can be changed in the latest version, with no unsaved cells"
+msgstr ""
+
+#: main_window.py
+msgid "Compare &Two Groups…"
+msgstr ""
+
+#: main_window.py
+msgid "Create or open a project to begin."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Created dataset {dataset_name}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Created experiment {design_name}"
+msgstr ""
+
+#: main_window.py
+msgid "Data files (*.csv *.tsv *.tab *.txt *.xlsx *.xlsm);;All files (*)"
+msgstr ""
+
+#: main_window.py
+msgid "Datasets"
+msgstr ""
+
+#: main_window.py
+msgid "Discard the changed cells?"
+msgstr ""
+
+#: main_window.py
+msgid "E&xperiment"
+msgstr ""
+
+#: main_window.py
+msgid "Edit Column &Details…"
+msgstr ""
+
+#: main_window.py
+msgid "Experiments"
+msgstr ""
+
+#: main_window.py
+msgid "F&igure"
+msgstr ""
+
+#: main_window.py
+msgid "Figure 1"
+msgstr ""
+
+#: main_window.py
+msgid "Figure saved"
+msgstr ""
+
+#: main_window.py
+msgid "Figures"
+msgstr ""
+
+#: main_window.py
+msgid "Graph saved"
+msgstr ""
+
+#: main_window.py
+msgid "Graphs"
+msgstr ""
+
+#: main_window.py
+msgid "Import data"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Imported {dataset_name}: {row_count:,} rows × {column_count} columns"
+msgstr ""
+
+#: main_window.py
+msgid "Interrupted work from the last session could not be tidied up"
+msgstr ""
+
+#: main_window.py
+msgid "Main toolbar"
+msgstr ""
+
+#: main_window.py
+msgid "New"
+msgstr ""
+
+#: main_window.py
+msgid "New E&mpty Report"
+msgstr ""
+
+#: main_window.py
+msgid "New from &Dataset…"
+msgstr ""
+
+#: main_window.py
+msgid "New project"
+msgstr ""
+
+#: main_window.py
+msgid "No analyses yet. Select an experiment, then click Analyse in the toolbar."
+msgstr ""
+
+#: main_window.py
+msgid "No datasets yet — use Data › Import Data…"
+msgstr ""
+
+#: main_window.py
+msgid "No datasets yet. Click Import in the toolbar to add a CSV or Excel file."
+msgstr ""
+
+#: main_window.py
+msgid "No experiments yet. Select a dataset, then click Design in the toolbar."
+msgstr ""
+
+#: main_window.py
+msgid "No figures yet. Save two graphs, then click Figure in the toolbar."
+msgstr ""
+
+#: main_window.py
+msgid "No graphs yet. Select an analysis or dataset, then click Graph in the toolbar."
+msgstr ""
+
+#: main_window.py
+msgid "No project open"
+msgstr ""
+
+#: main_window.py
+msgid "No recent projects"
+msgstr ""
+
+#: main_window.py
+msgid "No reports yet. Select an analysis, then click Report in the toolbar."
+msgstr ""
+
+#: main_window.py
+msgid "Not the same"
+msgstr ""
+
+#: main_window.py
+msgid "Only the latest version can be changed"
+msgstr ""
+
+#: main_window.py
+msgid "Open"
+msgstr ""
+
+#: main_window.py
+msgid "Open &Recent"
+msgstr ""
+
+#: main_window.py
+msgid "Open project folder"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Opened project {identity_name}"
+msgstr ""
+
+#: main_window.py
+msgid "PROJECT"
+msgstr ""
+
+#: main_window.py
+msgid "Project closed"
+msgstr ""
+
+#: main_window.py
+msgid "Project name"
+msgstr ""
+
+#: main_window.py
+msgid "Project not found"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "R could not be checked: {exc}"
+msgstr ""
+
+#: main_window.py
+msgid "Re&produce This Version"
+msgstr ""
+
+#: main_window.py
+msgid "Report 1"
+msgstr ""
+
+#: main_window.py
+msgid "Report saved"
+msgstr ""
+
+#: main_window.py
+msgid "Reports"
+msgstr ""
+
+#: main_window.py
+msgid "Reproduced"
+msgstr ""
+
+#: main_window.py
+msgid "Reproducing this version from its record…"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Reproduction: {outcome}"
+msgstr ""
+
+#: main_window.py
+msgid "Revision and status"
+msgstr ""
+
+#: main_window.py
+msgid "Run &Correlation…"
+msgstr ""
+
+#: main_window.py
+msgid "Run &Kruskal–Wallis Test…"
+msgstr ""
+
+#: main_window.py
+msgid "Run &Linear Regression…"
+msgstr ""
+
+#: main_window.py
+msgid "Run A&gain (new revision)"
+msgstr ""
+
+#: main_window.py
+msgid "Run One-way &ANOVA…"
+msgstr ""
+
+#: main_window.py
+msgid "Run T&wo-way ANOVA…"
+msgstr ""
+
+#: main_window.py
+msgid "Run again"
+msgstr ""
+
+#: main_window.py
+msgid "Running the analysis in R…"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Save the {what}?"
+msgstr ""
+
+#: main_window.py
+msgid "Saved"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Saved as version {version_number} of {dataset_name}; the earlier version is unchanged"
+msgstr ""
+
+#: main_window.py
+msgid "Saved settings could not be read"
+msgstr ""
+
+#: main_window.py
+msgid "Se&ttings…"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Setup warning: {summary}"
+msgstr ""
+
+#: main_window.py
+msgid "Showing the matching rows only: a view, nothing is changed"
+msgstr ""
+
+#: main_window.py
+msgid "The Kruskal–Wallis test cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The analyses could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The analysis cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The analysis could not be run"
+msgstr ""
+
+#: main_window.py
+msgid "The analysis could not be shown"
+msgstr ""
+
+#: main_window.py
+msgid "The comparison cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The correlation cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The datasets could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The description cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The design could not be validated"
+msgstr ""
+
+#: main_window.py
+msgid "The experiment could not be shown"
+msgstr ""
+
+#: main_window.py
+msgid "The experiment is not mapped to a dataset"
+msgstr ""
+
+#: main_window.py
+msgid "The experiments could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The figure could not be made"
+msgstr ""
+
+#: main_window.py
+msgid "The figure could not be shown"
+msgstr ""
+
+#: main_window.py
+msgid "The figures could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The graph could not be made"
+msgstr ""
+
+#: main_window.py
+msgid "The graph could not be shown"
+msgstr ""
+
+#: main_window.py
+msgid "The graphs could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The linear regression cannot be started"
+msgstr ""
+
+#: main_window.py
+msgid "The method cannot be chosen"
+msgstr ""
+
+#: main_window.py
+msgid "The project could not be created"
+msgstr ""
+
+#: main_window.py
+msgid "The project could not be opened"
+msgstr ""
+
+#: main_window.py
+msgid "The project could not be upgraded"
+msgstr ""
+
+#: main_window.py
+msgid "The report could not be made"
+msgstr ""
+
+#: main_window.py
+msgid "The report could not be shown"
+msgstr ""
+
+#: main_window.py
+msgid "The reports could not be listed"
+msgstr ""
+
+#: main_window.py
+msgid "The reproduction could not run"
+msgstr ""
+
+#: main_window.py
+msgid "The two-way ANOVA cannot be started"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "The {what} has changes that are not saved."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "There is no folder at\n{root}\n\nIt may have been moved, renamed or be on a disk that is not connected. Remove it from the recent projects?"
+msgstr ""
+
+#: main_window.py
+msgid "Third-party Notices"
+msgstr ""
+
+#: main_window.py
+msgid "This dataset cannot be displayed"
+msgstr ""
+
+#: main_window.py
+msgid "Transform"
+msgstr ""
+
+#: main_window.py
+msgid "Untitled report"
+msgstr ""
+
+#: main_window.py
+msgid "Upgrade project?"
+msgstr ""
+
+#: main_window.py
+msgid "User &Guide"
+msgstr ""
+
+#: main_window.py
+msgid "User Guide"
+msgstr ""
+
+#: main_window.py
+msgid "Validate"
+msgstr ""
+
+#: main_window.py
+msgid "Validating…"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Version {version_number}"
+msgstr ""
+
+#: main_window.py
+msgid "Wait for it to finish."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Welcome to {app_display_name} {version}"
+msgstr ""
+
+#: main_window.py
+msgid "Work in progress"
+msgstr ""
+
+#: main_window.py
+msgid "figure"
+msgstr ""
+
+#: main_window.py
+msgid "graph"
+msgstr ""
+
+#: main_window.py
+msgid "report"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "revision {revision} · {status} · {review}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "v{version_number} · {row_count:,} rows × {column_count} columns"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{app_display_name} {version}\nPrototype build.\n\n{copyright}\n{license_notice}\n\nThe window uses Qt for Python under the GNU Lesser General Public License, version 3. Help › Third-party Notices lists all parts and their licences."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{app_display_name} — Prototype"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{count} changed cell(s) are not saved. Save them as a new version first (Save as New Version… below the table), or discard them."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{dataset_name} · version {version_number} · {row_count:,} rows × {column_count} columns{source}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{n_blocks} blocks · {page_size}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{n_objects} objects · {width_mm:g} × {height_mm:g} mm"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{root_name} was made with an earlier version of {app_display_name}. Upgrade it now? A backup of its database is kept in the project's backups folder. Earlier versions of the program cannot open it afterwards."
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{run_name}: revision {revision} {status}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "{title} · report"
+msgstr ""
+
+#: main_window.py project_check.py
+msgid "Details"
+msgstr ""
+
+#: main_window.py settings_dialog.py transform_dialogs.py
+msgid "Check"
+msgstr ""
+
+#: own_colours.py
+msgid "Add a colour"
+msgstr ""
+
+#: own_colours.py
+msgid "Choose a colour"
+msgstr ""
+
+#: own_colours.py
+#, python-brace-format
+msgid "Colour {number}"
+msgstr ""
+
+#: own_colours.py
+msgid "Remove the last colour"
+msgstr ""
+
+#: project_check.py
+msgid "<b style='color:#1b7f3b'>No problems found</b>"
+msgstr ""
+
+#: project_check.py
+#, python-brace-format
+msgid "<b style='color:#9a6700'>No errors, {n_warnings} warning(s)</b>"
+msgstr ""
+
+#: project_check.py
+#, python-brace-format
+msgid "<b style='color:#b00020'>{n_errors} problem(s) found</b>"
+msgstr ""
+
+#: project_check.py
+msgid "<br>Close the project to repair it."
+msgstr ""
+
+#: project_check.py
+msgid "<br>Recovered. Copies of the files as they were found are in "
+msgstr ""
+
+#: project_check.py
+msgid "<br>The file list was rebuilt."
+msgstr ""
+
+#: project_check.py
+msgid "<br>The project is from an earlier version; opening it offers to upgrade it."
+msgstr ""
+
+#: project_check.py
+#, python-brace-format
+msgid "<br>{n_restored} file(s) put back; {n_unresolved} still to find."
+msgstr ""
+
+#: project_check.py
+msgid "Changed file"
+msgstr ""
+
+#: project_check.py
+msgid "Check Again"
+msgstr ""
+
+#: project_check.py
+msgid "Check project"
+msgstr ""
+
+#: project_check.py
+msgid "Checking every file…"
+msgstr ""
+
+#: project_check.py
+msgid "Find Files in Folder…"
+msgstr ""
+
+#: project_check.py
+msgid "Look for files in"
+msgstr ""
+
+#: project_check.py
+msgid "Looking for files with the recorded checksums…"
+msgstr ""
+
+#: project_check.py
+msgid "Looks through a folder, for example an imported archive or a backup, for files whose checksum is the recorded one. A changed file is moved to the project's backups folder; nothing is deleted."
+msgstr ""
+
+#: project_check.py
+msgid "Missing file"
+msgstr ""
+
+#: project_check.py
+msgid "Open Project"
+msgstr ""
+
+#: project_check.py
+msgid "Problems"
+msgstr ""
+
+#: project_check.py
+msgid "Rebuild File List"
+msgstr ""
+
+#: project_check.py
+msgid "Rebuilding the file list…"
+msgstr ""
+
+#: project_check.py
+msgid "Recover Database"
+msgstr ""
+
+#: project_check.py
+msgid "Recovering the database…"
+msgstr ""
+
+#: project_check.py
+msgid "Undoes the unfinished change and keeps everything saved before it. Copies of the files are kept in the project's backups folder first."
+msgstr ""
+
+#: project_check.py
+msgid "Writes manifest.json again from the database."
+msgstr ""
+
+#: project_check.py
+#, python-brace-format
+msgid "backups/{copies_name}."
+msgstr ""
+
+#: project_check.py settings_dialog.py transform_dialogs.py
+msgid "Problem"
+msgstr ""
+
+#: report_view.py
+msgid " (edited)"
+msgstr ""
+
+#: report_view.py
+msgid " — newer result"
+msgstr ""
+
+#: report_view.py
+msgid "<b>Blocks</b>"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "<b>Only you can add</b><ul>{entries}</ul>"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "<br>… and {more} more"
+msgstr ""
+
+#: report_view.py
+msgid "Add a block after the selected one"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "Add {block}"
+msgstr ""
+
+#: report_view.py
+msgid "Authors"
+msgstr ""
+
+#: report_view.py
+msgid "Blocks of the report"
+msgstr ""
+
+#: report_view.py
+msgid "Change Authors"
+msgstr ""
+
+#: report_view.py
+msgid "Change Title"
+msgstr ""
+
+#: report_view.py
+msgid "Choose Tables"
+msgstr ""
+
+#: report_view.py
+msgid "Down"
+msgstr ""
+
+#: report_view.py
+msgid "Export PDF…"
+msgstr ""
+
+#: report_view.py
+msgid "Export report"
+msgstr ""
+
+#: report_view.py
+msgid "Generated draft. Type to make it your own text."
+msgstr ""
+
+#: report_view.py
+msgid "Keep My Text"
+msgstr ""
+
+#: report_view.py
+msgid "Keep Text"
+msgstr ""
+
+#: report_view.py
+msgid "Keep at least one table, or remove the block."
+msgstr ""
+
+#: report_view.py
+msgid "Making the pages…"
+msgstr ""
+
+#: report_view.py
+msgid "Move Block"
+msgstr ""
+
+#: report_view.py
+msgid "No report selected"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "Page {number}"
+msgstr ""
+
+#: report_view.py
+msgid "Remove Block"
+msgstr ""
+
+#: report_view.py
+msgid "Replace your text by the generated draft"
+msgstr ""
+
+#: report_view.py
+msgid "Report pages"
+msgstr ""
+
+#: report_view.py
+msgid "Save Report"
+msgstr ""
+
+#: report_view.py
+msgid "Save the report before exporting it"
+msgstr ""
+
+#: report_view.py
+msgid "Tables to show"
+msgstr ""
+
+#: report_view.py
+msgid "Text of the block"
+msgstr ""
+
+#: report_view.py
+msgid "The draft changed after you edited it. Compare your text with it."
+msgstr ""
+
+#: report_view.py
+msgid "Up"
+msgstr ""
+
+#: report_view.py
+msgid "Use Ne&west Results"
+msgstr ""
+
+#: report_view.py
+msgid "Use Newest Result"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "Use Revision {newer}"
+msgstr ""
+
+#: report_view.py
+msgid "Use the Draft"
+msgstr ""
+
+#: report_view.py
+msgid "You compared your text with the new draft and it is right"
+msgstr ""
+
+#: report_view.py
+msgid "Your text, edited from the draft."
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: report_view.py
+#, python-brace-format
+msgid "{label} (empty)"
+msgstr ""
+
+#: report_view.py
+#, python-brace-format
+msgid "{name}, revision {revision}"
+msgstr ""
+
+#: settings_dialog.py
+msgid "<b>R installation</b>"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Automatic"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Browse…"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Choose Rscript"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Enter the full path to Rscript, or leave it empty"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Leave empty to search automatically: the PYR_STATEPLOT_RSCRIPT environment variable, then PATH, then the usual install folders. When the app is opened from Finder or the Start menu, PATH is short, so the install folders matter."
+msgstr ""
+
+#: settings_dialog.py
+msgid "Not checked yet. Press Check to try this R."
+msgstr ""
+
+#: settings_dialog.py
+msgid "Rscript path"
+msgstr ""
+
+#: settings_dialog.py
+#, python-brace-format
+msgid "Rscript: {path}"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Settings"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Settings not saved"
+msgstr ""
+
+#: settings_dialog.py
+#, python-brace-format
+msgid "The check could not run: {exc}"
+msgstr ""
+
+#: settings_dialog.py
+#, python-brace-format
+msgid "There is no file at {rscript}"
+msgstr ""
+
+#: settings_dialog.py
+msgid "Use Automatic"
+msgstr ""
+
+#: table_model.py
+#, python-brace-format
+msgid "Changed, not saved yet (was {was})"
+msgstr ""
+
+#: table_model.py
+msgid "Missing value: a blank cell or a declared missing-value token in the source"
+msgstr ""
+
+#: table_model.py
+msgid "TRUE/FALSE"
+msgstr ""
+
+#: table_model.py
+msgid "date"
+msgstr ""
+
+#: table_model.py
+msgid "date and time (no time zone)"
+msgstr ""
+
+#: table_model.py
+msgid "decimal number (float64)"
+msgstr ""
+
+#: table_model.py
+msgid "text"
+msgstr ""
+
+#: table_model.py
+msgid "whole number (int64)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Add (a + b)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Add Condition"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Base-10 logarithm, log10(a)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Base-2 logarithm, log2(a)"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Calculate a new column · {dataset_name}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Calculation"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Change column type · {dataset_name}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Changes make a new version that shares the same data file: values and types never change here. Levels must include every value stored in the column."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Checking…"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Column details · {dataset_name}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Concern"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Condition"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Count Matching Rows"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Create Dataset"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Data quality · {dataset_name} v{version_number}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Divide (a ÷ b)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Every value must convert exactly; otherwise nothing changes and the rows are listed. Text is the way between other types (for example TRUE/FALSE to text)."
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Filter rows · {dataset_name}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Finding"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Give the number b, or choose a column"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Identifier columns"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Identifier columns (one output row per combination)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Identifier columns (repeated on each row)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Keep the declared levels"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Keep the detection and quantification limits"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Keep the rows that meet the conditions"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Long to wide: the values of one column become columns"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Measurement"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Measurement level after"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Multiply (a × b)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Name of the column holding the former column names"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Name of the column holding the values"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Natural logarithm, ln(a)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "New column name"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "New column names from"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "New dataset name"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "No findings in {row_count:,} rows."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Note"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Now stored as"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Number"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Optional"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Remove the rows that meet the conditions"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Required: why this is done"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "Reshape · {dataset_name}"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Rows must meet every condition. A missing value never meets a comparison, only 'is missing'. Showing the rows changes nothing; saving makes a new version and records the reason and every removed row."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Save as New Version"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Second column"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Select Rows in Table"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Show Matching Rows (view only)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Standardise: (a − mean) ÷ SD (sample SD, n − 1)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Store as"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Subtract (a − b)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Text is written"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "The checks could not run: "
+msgstr ""
+
+#: transform_dialogs.py
+msgid "The checks only report; nothing is changed. Double-click a finding, or choose Select Rows in Table, to select its rows."
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "The column holds {n_found} different value(s); every one must be a level."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "The new column is added at the end as a decimal number. A missing input gives a missing result; a value the calculation is not defined for (a logarithm of zero, a division by zero) stops it with the rows listed, and nothing is made up. Units are never guessed: give the new column's unit."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "The result is a new dataset; columns not chosen are left out of it (they stay in this dataset). Values are never combined: a repeated identifier and name stops the reshape with the rows listed."
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Unit of the result"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Value"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Value columns"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Value columns (same type, unit and limits)"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Values from"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Wide to long: several columns become rows"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "Working…"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "for example 1000"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is at least"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is at most"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is less than"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is missing"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is more than"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is not"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "is not missing"
+msgstr ""
+
+#: transform_dialogs.py
+msgid "value, as shown in the table"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{column_name} {condition}: give a value"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{dataset_name} (reshaped)"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{label} must be finite"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{label}: {text!r} is not a number (use '.' for decimals)"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{n_levels} levels"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{n_rows:,} of {row_count:,} rows meet them"
+msgstr ""
+
+#: transform_dialogs.py
+#, python-brace-format
+msgid "{row_count:,} rows checked: {problems} problem(s), {warnings} warning(s), {notes} note(s)."
+msgstr ""
+
+#: two_way_view.py
+msgid "Sums of squares"
+msgstr ""
+
+#: two_way_view.py
+msgid "Two-way ANOVA"
+msgstr ""
+
+#: two_way_view.py
+msgid "Type II (main effects adjusted for each other)"
+msgstr ""
+
+#: two_way_view.py
+msgid "Type III (every term adjusted for all others)"
+msgstr ""
+
+#: two_way_view.py
+#, python-brace-format
+msgid "{method_description}.<br>{ss_descriptions}.<br>Effect size: {effect_description}.<br>{interaction_note} No pairwise comparisons are computed."
+msgstr ""
+
+#: two_way_view.py
+#, python-brace-format
+msgid "{n_values} experimental units in {n_levels} combinations of levels ({n_levels_a} × {n_levels_b})"
+msgstr ""
+
+#: variables_view.py
+#, python-brace-format
+msgid " ({n_excluded_units} incomplete unit(s) left out)"
+msgstr ""
+
+#: variables_view.py
+msgid "Alpha (Pearson's interval is at 1 − alpha)"
+msgstr ""
+
+#: variables_view.py
+msgid "Coefficient"
+msgstr ""
+
+#: variables_view.py
+msgid "Correlation"
+msgstr ""
+
+#: variables_view.py
+msgid "First variable"
+msgstr ""
+
+#: variables_view.py
+msgid "Leave out units without a value of every chosen variable (listed with the result)"
+msgstr ""
+
+#: variables_view.py
+msgid "Linear regression"
+msgstr ""
+
+#: variables_view.py
+msgid "Pearson (linear association; t test and interval)"
+msgstr ""
+
+#: variables_view.py
+msgid "Predictors"
+msgstr ""
+
+#: variables_view.py
+msgid "Predictors (all entered together)"
+msgstr ""
+
+#: variables_view.py
+msgid "Refuse to run if any unit lacks a value"
+msgstr ""
+
+#: variables_view.py
+msgid "Response"
+msgstr ""
+
+#: variables_view.py
+msgid "Second variable"
+msgstr ""
+
+#: variables_view.py
+msgid "Spearman (monotonic association of ranks)"
+msgstr ""
+
+#: variables_view.py
+msgid "regression of"
+msgstr ""
+
+#: variables_view.py
+#, python-brace-format
+msgid "{n_units} experimental units"
+msgstr ""

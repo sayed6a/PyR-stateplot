@@ -1,0 +1,63 @@
+[project]
+name = "pyr-stateplot"
+version = "0.1.0"
+description = "Cross-platform scientific data analysis and figure composition desktop application"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+license = { text = "GPL-3.0-or-later" }
+
+# Runtime pins, locked in uv.lock and tested on macOS arm64 (ADR-004). Since 2026-12-11
+# (owner approval, ADR-003/ADR-004): PySide6-Essentials instead of the PySide6
+# meta-package, Polars removed, pandas and SciPy used only by tests and validation.
+dependencies = [
+  "PySide6-Essentials==6.12.0",
+  "numpy==2.5.4",
+  "pyarrow==26.0.1",
+  "matplotlib==3.11.2",
+  "pydantic==2.14.3",
+  "openpyxl==3.1.5",
+]
+
+[project.scripts]
+pyr-stateplot = "pyr_stateplot.__main__:main"
+
+[dependency-groups]
+dev = [
+  "pandas==3.1.1",  # scripts/validation only
+  "scipy==1.18.1",  # independent cross-checks in tests and validation
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.16.8",
+]
+# Builds the desktop app (M0 packaging prototype, owner approval 2026-12-11). Not installed by
+# default: use `uv run --group packaging ...`.
+packaging = [
+  "pyinstaller==6.22.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyr_stateplot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+# Specifications and instruction documents are not project code; their Markdown code
+# examples (for example PRD v1.1 section 9.5) must not be reformatted.
+extend-exclude = ["prompt", "prompts", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["pyr_stateplot"]

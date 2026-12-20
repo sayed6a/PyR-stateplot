@@ -1,0 +1,189 @@
+{
+  "run_on": "2026-12-18",
+  "relative_tolerance": 1e-08,
+  "checks": [
+    {
+      "case": "penguins",
+      "check": "every complete row is one point of its own series, unchanged",
+      "passed": true,
+      "detail": {
+        "series": 3,
+        "points": 342,
+        "rows": 344
+      }
+    },
+    {
+      "case": "penguins",
+      "check": "rows left out are reported",
+      "passed": true,
+      "detail": [
+        "2 row(s) are not drawn: they lack a value on one of the axes"
+      ]
+    },
+    {
+      "case": "penguins",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 13302,
+        "png": 58803,
+        "svg": 71980,
+        "tiff": 97140
+      }
+    },
+    {
+      "case": "orange trees",
+      "check": "every complete row is one point of its own series, unchanged",
+      "passed": true,
+      "detail": {
+        "series": 5,
+        "points": 35,
+        "rows": 35
+      }
+    },
+    {
+      "case": "orange trees",
+      "check": "rows left out are reported",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "orange trees",
+      "check": "each series is one unbroken line",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "orange trees",
+      "check": "refused without the series column",
+      "passed": true,
+      "detail": [
+        "repeated_position"
+      ]
+    },
+    {
+      "case": "orange trees",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 10466,
+        "png": 94992,
+        "svg": 23813,
+        "tiff": 103248
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "every complete row is one point of its own series, unchanged",
+      "passed": true,
+      "detail": {
+        "series": 18,
+        "points": 180,
+        "rows": 180
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "rows left out are reported",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "sleepstudy",
+      "check": "each series is one unbroken line",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "sleepstudy",
+      "check": "refused without the series column",
+      "passed": true,
+      "detail": [
+        "repeated_position"
+      ]
+    },
+    {
+      "case": "sleepstudy",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 17320,
+        "png": 184409,
+        "svg": 48021,
+        "tiff": 177646
+      }
+    },
+    {
+      "case": "concrete",
+      "check": "every row is one point, unchanged",
+      "passed": true,
+      "detail": {
+        "points": 1030
+      }
+    },
+    {
+      "case": "concrete",
+      "check": "line equals the textbook formula",
+      "passed": true,
+      "detail": 3.3306690738754696e-16
+    },
+    {
+      "case": "concrete",
+      "check": "lower band equals the textbook formula",
+      "passed": true,
+      "detail": 3.3306690738754696e-16
+    },
+    {
+      "case": "concrete",
+      "check": "upper band equals the textbook formula",
+      "passed": true,
+      "detail": 4.440892098500626e-16
+    },
+    {
+      "case": "concrete",
+      "check": "drawn over the observed range only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "concrete",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 26452,
+        "png": 150938,
+        "svg": 171411,
+        "tiff": 184092
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "every row is one point, unchanged",
+      "passed": true,
+      "detail": {
+        "points": 10
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "printed correlation equals SciPy's, rounded",
+      "passed": true,
+      "detail": {
+        "printed": "r = 0.7952, 95% CI 0.3315 to 0.9494\np = 0.006, n = 10",
+        "reference": "r = 0.7952, 95% CI 0.3315 to 0.9494\np = 0.006, n = 10"
+      }
+    },
+    {
+      "case": "sleep",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 13061,
+        "png": 35275,
+        "svg": 23223,
+        "tiff": 53802
+      }
+    }
+  ],
+  "failed": 0
+}

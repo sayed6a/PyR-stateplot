@@ -1,0 +1,77 @@
+{
+  "run_on": "2026-12-11",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "dataset": "PlantGrowth (R datasets)",
+      "groups": 3,
+      "observations_drawn": 30,
+      "observations_in_dataset": 30,
+      "warnings": [],
+      "box_largest_relative_difference": 1.952040482857418e-16
+    },
+    {
+      "dataset": "InsectSprays (R datasets)",
+      "groups": 6,
+      "observations_drawn": 72,
+      "observations_in_dataset": 72,
+      "warnings": [],
+      "box_largest_relative_difference": 0.0
+    }
+  ],
+  "plantgrowth_figure": {
+    "analysis_revision": 2,
+    "result_id": "37a4d435-54a1-43f5-b922-3662ca895619",
+    "interval_largest_relative_difference": 1.7049526892223829e-16,
+    "annotations": [
+      "Welch's F(2, 17.1) = 5.181, p = 0.017",
+      "p = 0.47",
+      "p = 0.11",
+      "p = 0.024"
+    ],
+    "warnings": [],
+    "notes": [
+      "The linked result has not been scientifically reviewed"
+    ],
+    "legend": "(A) Points: one plant each (ctrl n = 10, trt1 n = 10, trt2 n = 10). (B) Points: one plant each (ctrl n = 10, trt1 n = 10, trt2 n = 10). Larger symbols: mean. Error bars: 95% confidence interval of each mean (Student's t with that group's SD; not adjusted for the number of groups). Overall test: Welch's one-way ANOVA, Welch's F(2, 17.1) = 5.181, p = 0.017. p-values above brackets: Games–Howell, adjusted for all 3 pairwise comparisons.",
+    "exports": [
+      {
+        "format": "pdf",
+        "size_bytes": 19862,
+        "width_mm": 180.0,
+        "height_mm": 95.0,
+        "dpi": null
+      },
+      {
+        "format": "png",
+        "size_bytes": 97086,
+        "width_mm": 180.0,
+        "height_mm": 95.0,
+        "dpi": 300
+      },
+      {
+        "format": "svg",
+        "size_bytes": 49488,
+        "width_mm": 180.0,
+        "height_mm": 95.0,
+        "dpi": null
+      },
+      {
+        "format": "tiff",
+        "size_bytes": 155284,
+        "width_mm": 180.0,
+        "height_mm": 95.0,
+        "dpi": 300
+      }
+    ],
+    "renderer": {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "libraries": {
+        "backend": "Agg/PDF/SVG"
+      },
+      "font": "DejaVu Sans"
+    }
+  },
+  "failures": []
+}

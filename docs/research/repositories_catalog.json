@@ -1,0 +1,461 @@
+{
+  "snapshot_date": "2026-11-13",
+  "method": "Unauthenticated GitHub REST API (repository, latest release, .github/workflows listing) plus an HTTP check for citation files on the default branch. This is a metadata snapshot only: no source code, tests, security history or governance were audited, supported platforms were not checked, and CI results were not inspected (only whether workflow files exist).",
+  "caveats": [
+    "A recent push and a workflow count do not show that tests pass or that a project is suitable.",
+    "R packages are released through CRAN, so GitHub release fields can be stale or empty.",
+    "No repository here is labelled a gold standard; 'kind' and 'recommended_use' are this project's reasons for studying it."
+  ],
+  "repositories": [
+    {
+      "full_name": "jasp-stats/jasp-desktop",
+      "url": "https://github.com/jasp-stats/jasp-desktop",
+      "kind": "comparator: GUI statistics desktop application",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-10",
+      "primary_language_reported": "C++",
+      "license_spdx_reported_by_github": "AGPL-3.0",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "v0.99.0",
+      "latest_github_release_date": "2026-10-21",
+      "ci_workflow_files_in_.github/workflows": 5,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": "Love et al. 2019, doi:10.18637/jss.v088.i02",
+      "relevance": [
+        "MVP workflow and results UX",
+        "P8 architecture evidence"
+      ],
+      "recommended_use": "Study how analyses, options and results are linked and how R is run from a Qt/C++ shell. AGPL-3.0: read for ideas only. PyR stateplot is GPL-3.0-or-later (ADR-015); copying AGPL code would keep those parts under AGPL terms, so it needs a deliberate decision."
+    },
+    {
+      "full_name": "jamovi/jamovi",
+      "url": "https://github.com/jamovi/jamovi",
+      "kind": "comparator: GUI statistics desktop application",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-12",
+      "primary_language_reported": "TypeScript",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "v2.7.30",
+      "latest_github_release_date": "2026-05-23",
+      "ci_workflow_files_in_.github/workflows": null,
+      "citation_file_found": [],
+      "linked_paper": null,
+      "relevance": [
+        "MVP workflow and results UX",
+        "P7/P8 web-shell architecture evidence"
+      ],
+      "recommended_use": "Study the spreadsheet-plus-analysis workflow and the R-backed module model with a web-technology front end. Licence not classified by GitHub; read the licence file before any reuse."
+    },
+    {
+      "full_name": "scipy/scipy",
+      "url": "https://github.com/scipy/scipy",
+      "kind": "numerical library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": "BSD-3-Clause",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "v1.18.1",
+      "latest_github_release_date": "2026-08-21",
+      "ci_workflow_files_in_.github/workflows": 16,
+      "citation_file_found": [
+        "CITATION.bib"
+      ],
+      "linked_paper": "Virtanen et al. 2020, doi:10.1038/s41592-019-0686-2",
+      "relevance": [
+        "P4 independent reference for R results",
+        "MVP statistics"
+      ],
+      "recommended_use": "Candidate independent cross-check for the R ANOVA and Tukey results, and a model for reference-value test suites."
+    },
+    {
+      "full_name": "statsmodels/statsmodels",
+      "url": "https://github.com/statsmodels/statsmodels",
+      "kind": "statistical modelling library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-11",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": "BSD-3-Clause",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "v0.15.0",
+      "latest_github_release_date": "2026-08-27",
+      "ci_workflow_files_in_.github/workflows": 7,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": null,
+      "relevance": [
+        "P4 independent reference for R results",
+        "MVP statistics"
+      ],
+      "recommended_use": "Second Python cross-check for ANOVA, Tukey HSD and later mixed models; its test suite compares against R and other packages."
+    },
+    {
+      "full_name": "pandas-dev/pandas",
+      "url": "https://github.com/pandas-dev/pandas",
+      "kind": "tabular data library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": "BSD-3-Clause",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "v3.1.1",
+      "latest_github_release_date": "2026-11-04",
+      "ci_workflow_files_in_.github/workflows": 14,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": null,
+      "relevance": [
+        "P2 import"
+      ],
+      "recommended_use": "CSV parsing semantics, missing-value handling and dtype inference to test against during import."
+    },
+    {
+      "full_name": "apache/arrow",
+      "url": "https://github.com/apache/arrow",
+      "kind": "format specification and reference implementation",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "C++",
+      "license_spdx_reported_by_github": "Apache-2.0",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "apache-arrow-26.0.1",
+      "latest_github_release_date": "2026-11-03",
+      "ci_workflow_files_in_.github/workflows": 27,
+      "citation_file_found": [],
+      "linked_paper": null,
+      "relevance": [
+        "P2 Parquet storage",
+        "P4 data hand-off to R"
+      ],
+      "recommended_use": "Authoritative implementation of Parquet and Arrow for Python and R; use for the Parquet copy and for passing data to R without JSON arrays."
+    },
+    {
+      "full_name": "matplotlib/matplotlib",
+      "url": "https://github.com/matplotlib/matplotlib",
+      "kind": "rendering library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "v3.11.2",
+      "latest_github_release_date": "2026-09-11",
+      "ci_workflow_files_in_.github/workflows": 22,
+      "citation_file_found": [
+        "CITATION.cff",
+        "CITATION.bib"
+      ],
+      "linked_paper": "Hunter 2007, doi:10.1109/MCSE.2007.55",
+      "relevance": [
+        "P5 graph and figure export"
+      ],
+      "recommended_use": "PRD renderer candidate; study backends, PDF/PNG export and the image-comparison test approach. Licence not classified by GitHub; read LICENSE before distribution."
+    },
+    {
+      "full_name": "mwaskom/seaborn",
+      "url": "https://github.com/mwaskom/seaborn",
+      "kind": "statistical visualisation library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-10-08",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": "BSD-3-Clause",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "v0.13.2",
+      "latest_github_release_date": "2024-01-25",
+      "ci_workflow_files_in_.github/workflows": 1,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": "Waskom 2021, doi:10.21105/joss.03021",
+      "relevance": [
+        "P5 graph defaults",
+        "MVP graph types"
+      ],
+      "recommended_use": "Conventions for showing distributions and individual observations. Last release is from January 2024, so check maintenance status before depending on it."
+    },
+    {
+      "full_name": "tidyverse/ggplot2",
+      "url": "https://github.com/tidyverse/ggplot2",
+      "kind": "grammar-of-graphics library (R)",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-11",
+      "primary_language_reported": "R",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "v4.0.3",
+      "latest_github_release_date": "2026-04-22",
+      "ci_workflow_files_in_.github/workflows": 4,
+      "citation_file_found": [
+        "inst/CITATION"
+      ],
+      "linked_paper": null,
+      "relevance": [
+        "MVP graph specification model"
+      ],
+      "recommended_use": "Reference for a declarative, layered graph specification. Licence not classified by GitHub; read the licence file before reuse."
+    },
+    {
+      "full_name": "lme4/lme4",
+      "url": "https://github.com/lme4/lme4",
+      "kind": "mixed-model library (R)",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-05",
+      "primary_language_reported": "HTML",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "b6fb1ac83885ff06",
+      "latest_github_release_date": "2017-11-13",
+      "ci_workflow_files_in_.github/workflows": 5,
+      "citation_file_found": [
+        "inst/CITATION"
+      ],
+      "linked_paper": "Bates et al. 2015, J Stat Softw 67 (cited in Jensen et al. 2018; not reviewed here)",
+      "relevance": [
+        "MVP mixed models"
+      ],
+      "recommended_use": "Engine used in Jensen et al. 2018 for designs with blocks and sub-samples. Released through CRAN; the GitHub 'latest release' is a 2017 tag and is not the current version. Licence not classified by GitHub."
+    },
+    {
+      "full_name": "rvlenth/emmeans",
+      "url": "https://github.com/rvlenth/emmeans",
+      "kind": "post-hoc comparison library (R)",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-10-09",
+      "primary_language_reported": "R",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": null,
+      "latest_github_release_date": null,
+      "ci_workflow_files_in_.github/workflows": 1,
+      "citation_file_found": [],
+      "linked_paper": null,
+      "relevance": [
+        "P4 post-hoc comparisons",
+        "MVP"
+      ],
+      "recommended_use": "Estimated marginal means and multiplicity-adjusted comparisons. Released through CRAN (no GitHub releases). GitHub reports no licence metadata; check the DESCRIPTION file."
+    },
+    {
+      "full_name": "pyqtgraph/pyqtgraph",
+      "url": "https://github.com/pyqtgraph/pyqtgraph",
+      "kind": "Qt-native plotting library",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-09",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "pyqtgraph-0.14.0",
+      "latest_github_release_date": "2025-11-16",
+      "ci_workflow_files_in_.github/workflows": 4,
+      "citation_file_found": [],
+      "linked_paper": null,
+      "relevance": [
+        "P5 interactive preview candidate"
+      ],
+      "recommended_use": "Comparison candidate for fast interactive preview inside PySide6. Licence not classified by GitHub."
+    },
+    {
+      "full_name": "datalad/datalad",
+      "url": "https://github.com/datalad/datalad",
+      "kind": "data provenance and versioning system",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-12",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": null,
+      "license_status": "UNVERIFIED: GitHub could not classify the licence; read the repository licence file before any reuse",
+      "latest_github_release": "1.8.0",
+      "latest_github_release_date": "2026-11-03",
+      "ci_workflow_files_in_.github/workflows": 13,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": "Halchenko et al. 2021, doi:10.21105/joss.03262",
+      "relevance": [
+        "P1/P6 provenance and archive design"
+      ],
+      "recommended_use": "Reference for linking data versions, code and provenance records. Licence not classified by GitHub."
+    },
+    {
+      "full_name": "psychopy/psychopy",
+      "url": "https://github.com/psychopy/psychopy",
+      "kind": "comparator: long-lived scientific desktop application",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "Python",
+      "license_spdx_reported_by_github": "GPL-3.0",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "2026.2.5",
+      "latest_github_release_date": "2026-10-26",
+      "ci_workflow_files_in_.github/workflows": 6,
+      "citation_file_found": [
+        "CITATION.cff"
+      ],
+      "linked_paper": "Peirce et al. 2019, doi:10.3758/s13428-018-01193-y",
+      "relevance": [
+        "MVP GUI-to-specification design",
+        "P5 rendering tests",
+        "P8 architecture evidence"
+      ],
+      "recommended_use": "GUI that stores an open specification and generates code; version pinning; image-comparison tests. GPL-3.0: read for ideas only."
+    },
+    {
+      "full_name": "tauri-apps/tauri",
+      "url": "https://github.com/tauri-apps/tauri",
+      "kind": "desktop framework",
+      "archived": false,
+      "is_fork": false,
+      "last_push": "2026-11-13",
+      "primary_language_reported": "Rust",
+      "license_spdx_reported_by_github": "Apache-2.0",
+      "license_status": "reported by GitHub API; licence file not read",
+      "latest_github_release": "tauri-v3.0.0-alpha.6",
+      "latest_github_release_date": "2026-11-06",
+      "ci_workflow_files_in_.github/workflows": 23,
+      "citation_file_found": [],
+      "linked_paper": null,
+      "relevance": [
+        "P7 Tauri comparison spike"
+      ],
+      "recommended_use": "Comparison shell candidate. The tag GitHub marks as latest is an alpha pre-release; pick a stable release line for the spike."
+    }
+  ],
+  "graphics_development_coverage": {
+    "checked_on": "2026-11-15",
+    "scope": "Supplement to the 2026-11-13 repository metadata snapshot. Focused on graphics specifications, rendering/export, interaction, multi-panel composition and desktop canvas architecture.",
+    "method": "Checked canonical public GitHub repository pages/API, available READMEs and package metadata, and the identified citation files or software-paper DOI metadata. This is a source-selection review, not a code, security, compatibility, output-fidelity or full license audit.",
+    "citation_guidance": "Cite a software paper when it describes the software being discussed; for software behavior, cite a release/archived DOI or tag/commit and access date. A repository URL alone is not a reproducible version citation. Citation does not grant code or asset reuse rights.",
+    "projects": [
+      {
+        "full_name": "vega/vega-lite",
+        "url": "https://github.com/vega/vega-lite",
+        "category": "declarative graphics specification",
+        "project_description": "Higher-level grammar of interactive graphics that generates Vega specifications.",
+        "citation": "Satyanarayan A, Moritz D, Wongsuphasawat K, Heer J (2017), Vega-Lite: A Grammar of Interactive Graphics. IEEE Transactions on Visualization and Computer Graphics 23(1):341-350. DOI:10.1109/TVCG.2016.2599030.",
+        "citation_source": "Paper metadata verified with Crossref; repository README includes a BibTeX citation.",
+        "relevance": [
+          "Versioned graph specification and validation",
+          "Encoding, faceting, layering and composition concepts",
+          "Potential web-shell renderer comparison"
+        ],
+        "limitations": "A grammar/specification is not the application's scientific graph model; statistical annotations must reference stored analysis results rather than be recalculated by the renderer.",
+        "license_status": "Repository LICENSE is present; not reviewed for product reuse."
+      },
+      {
+        "full_name": "vega/vega",
+        "url": "https://github.com/vega/vega",
+        "category": "declarative visualization runtime",
+        "project_description": "Runtime for evaluating Vega visualization specifications.",
+        "citation": "No dedicated repository citation file or separate paper citation verified in this check; cite a specific release/commit and access date when referencing implementation behavior.",
+        "relevance": [
+          "Runtime boundary between a graph specification and rendered view",
+          "Interaction and layout implementation concepts"
+        ],
+        "limitations": "Web-oriented runtime; does not establish scientific correctness, publication fidelity or native Qt integration.",
+        "license_status": "Repository license not independently reviewed."
+      },
+      {
+        "full_name": "vega/altair",
+        "url": "https://github.com/vega/altair",
+        "category": "declarative Python visualization API",
+        "project_description": "Python API that builds Vega-Lite specifications.",
+        "citation": "VanderPlas J et al. (2018), Altair: Interactive Statistical Visualizations for Python. Journal of Open Source Software 3(32):1057. DOI:10.21105/joss.01057.",
+        "citation_source": "JOSS DOI metadata verified with Crossref; project README links the JOSS paper.",
+        "relevance": [
+          "Typed/declarative chart authoring and serializable specifications",
+          "Potential comparison for graph configuration UX"
+        ],
+        "limitations": "Python authoring API and browser renderer are not a GUI-first figure editor; its output does not define the product's persisted graph contract.",
+        "license_status": "Repository LICENSE is present; not reviewed for product reuse."
+      },
+      {
+        "full_name": "plotly/plotly.py",
+        "url": "https://github.com/plotly/plotly.py",
+        "category": "interactive Python graphing library",
+        "project_description": "Python bindings and APIs for creating interactive Plotly visualizations.",
+        "citation": "Repository CITATION.cff specifies Kruchten N, Seier A, Parmer C, An interactive, open-source, and browser-based graphing library for Python; version 7.1.0, DOI:10.5281/zenodo.14503524 (CFF checked 2026-11-15).",
+        "citation_source": "CITATION.cff at the repository default branch.",
+        "relevance": [
+          "Interactive graph configuration and rendering",
+          "HTML and static-export comparison against the PRD's Plotly candidate"
+        ],
+        "limitations": "Check the selected version's static export dependencies, typography, clipping, physical dimensions and rasterization; a successful export is not proof of publication fidelity.",
+        "license_status": "MIT text present in LICENSE.txt; dependency and bundled-asset licenses still require review."
+      },
+      {
+        "full_name": "bokeh/bokeh",
+        "url": "https://github.com/bokeh/bokeh",
+        "category": "interactive browser visualization",
+        "project_description": "Python tools for interactive data visualization in a browser.",
+        "citation": "No CITATION.cff was found at the checked default-branch root; cite a versioned release or commit and access date unless the project documents another preferred citation.",
+        "citation_source": "GitHub repository API and default-branch citation-file check.",
+        "relevance": [
+          "Browser interaction and client/server visualization boundary",
+          "Alternative architecture comparison for interactive views"
+        ],
+        "limitations": "Browser-focused and not a native desktop figure composer; do not assume its interactive output maps to static publication formats.",
+        "license_status": "BSD-style license file present; verify the exact version and bundled components before reuse."
+      },
+      {
+        "full_name": "vega/vl-convert",
+        "url": "https://github.com/vega/vl-convert",
+        "category": "static graphics conversion",
+        "project_description": "Converts Vega/Vega-Lite specifications and SVG to document and web formats, including SVG, PNG, JPEG and PDF.",
+        "citation": "No dedicated paper or citation file verified; cite the exact release/commit and access date when referencing the converter.",
+        "citation_source": "Repository README checked 2026-11-15.",
+        "relevance": [
+          "SVG/PDF export architecture and reproducible headless rendering",
+          "Possible renderer comparison fixture for vector/raster output"
+        ],
+        "limitations": "Does not list TIFF output in the checked README; must be evaluated against the PRD's TIFF requirement, fonts, clipping, physical sizing and cross-platform rendering.",
+        "license_status": "Not assessed in this check."
+      },
+      {
+        "full_name": "thomasp85/patchwork",
+        "url": "https://github.com/thomasp85/patchwork",
+        "category": "multi-panel figure composition",
+        "project_description": "R package for composing and aligning multiple ggplot objects into complex layouts.",
+        "citation": "Package DESCRIPTION identifies Thomas Lin Pedersen as author and gives the development version; no separate paper or inst/CITATION file verified. Cite a release/commit and access date.",
+        "citation_source": "Repository README and DESCRIPTION checked 2026-11-15.",
+        "relevance": [
+          "Panel layout, alignment, nesting and annotations",
+          "Comparison for reusable graph composition semantics"
+        ],
+        "limitations": "R/ggplot-specific composition API, not a GUI editor or renderer-independent figure model.",
+        "license_status": "DESCRIPTION states MIT + file LICENSE; review the bundled license text for the exact version before reuse."
+      },
+      {
+        "full_name": "qt/qtbase",
+        "url": "https://github.com/qt/qtbase",
+        "category": "desktop canvas and graphics framework",
+        "project_description": "Qt Base repository, including Core, Gui and Widgets.",
+        "citation": "No repository citation file or scholarly citation verified; cite the applicable Qt version documentation/release and access date.",
+        "citation_source": "GitHub repository API description checked 2026-11-15.",
+        "relevance": [
+          "Prototype figure-canvas and item/scene interaction investigation",
+          "Qt Graphics View feasibility, selection, transforms and editing"
+        ],
+        "limitations": "A low-level desktop framework is not a scientific figure-composition model; separately test SVG/PDF export fidelity and cross-platform behavior.",
+        "license_status": "Qt licensing depends on version, module and distribution model; review Qt and PySide6 terms before selection or distribution."
+      }
+    ]
+  }
+}

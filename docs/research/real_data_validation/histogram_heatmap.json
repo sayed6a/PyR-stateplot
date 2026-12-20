@@ -1,0 +1,401 @@
+{
+  "run_on": "2026-12-18",
+  "rule": "exact equality",
+  "checks": [
+    {
+      "case": "penguins flipper_length_mm",
+      "check": "every bar equals an exact count",
+      "passed": true,
+      "detail": [
+        2,
+        6,
+        24,
+        45,
+        62,
+        51,
+        19,
+        19,
+        35,
+        36,
+        24,
+        11,
+        8
+      ]
+    },
+    {
+      "case": "penguins flipper_length_mm",
+      "check": "every value is in one bar and bins follow on",
+      "passed": true,
+      "detail": {
+        "values": 342
+      }
+    },
+    {
+      "case": "penguins flipper_length_mm",
+      "check": "automatic width follows from the Freedman-Diaconis rule",
+      "passed": true,
+      "detail": {
+        "rule": 6.577827240097551,
+        "used": 5.0
+      }
+    },
+    {
+      "case": "penguins flipper_length_mm",
+      "check": "missing values are reported",
+      "passed": true,
+      "detail": [
+        "2 row(s) are not counted: they have no value"
+      ]
+    },
+    {
+      "case": "penguins flipper_length_mm",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 11108,
+        "png": 39465,
+        "svg": 30239,
+        "tiff": 109862
+      }
+    },
+    {
+      "case": "penguins bill_length_mm",
+      "check": "every bar equals an exact count",
+      "passed": true,
+      "detail": [
+        1,
+        8,
+        38,
+        53,
+        44,
+        32,
+        64,
+        45,
+        45,
+        7,
+        3,
+        2
+      ]
+    },
+    {
+      "case": "penguins bill_length_mm",
+      "check": "every value is in one bar and bins follow on",
+      "passed": true,
+      "detail": {
+        "values": 342
+      }
+    },
+    {
+      "case": "penguins bill_length_mm",
+      "check": "automatic width follows from the Freedman-Diaconis rule",
+      "passed": true,
+      "detail": {
+        "rule": 2.6525803326915116,
+        "used": 2.5
+      }
+    },
+    {
+      "case": "penguins bill_length_mm",
+      "check": "missing values are reported",
+      "passed": true,
+      "detail": [
+        "2 row(s) are not counted: they have no value"
+      ]
+    },
+    {
+      "case": "penguins bill_length_mm",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 10674,
+        "png": 36727,
+        "svg": 27933,
+        "tiff": 108568
+      }
+    },
+    {
+      "case": "penguins body_mass_g",
+      "check": "every bar equals an exact count",
+      "passed": true,
+      "detail": [
+        1,
+        8,
+        19,
+        43,
+        49,
+        45,
+        28,
+        31,
+        28,
+        23,
+        18,
+        16,
+        21,
+        8,
+        3,
+        1
+      ]
+    },
+    {
+      "case": "penguins body_mass_g",
+      "check": "every value is in one bar and bins follow on",
+      "passed": true,
+      "detail": {
+        "values": 342
+      }
+    },
+    {
+      "case": "penguins body_mass_g",
+      "check": "automatic width follows from the Freedman-Diaconis rule",
+      "passed": true,
+      "detail": {
+        "rule": 343.1909864398722,
+        "used": 250.0
+      }
+    },
+    {
+      "case": "penguins body_mass_g",
+      "check": "missing values are reported",
+      "passed": true,
+      "detail": [
+        "2 row(s) are not counted: they have no value"
+      ]
+    },
+    {
+      "case": "penguins body_mass_g",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 11089,
+        "png": 36900,
+        "svg": 27311,
+        "tiff": 105308
+      }
+    },
+    {
+      "case": "penguins bill_length_mm, bins of 2.5 from 30",
+      "check": "every bar equals an exact count",
+      "passed": true,
+      "detail": [
+        1,
+        8,
+        38,
+        53,
+        44,
+        32,
+        64,
+        45,
+        45,
+        7,
+        3,
+        2
+      ]
+    },
+    {
+      "case": "penguins bill_length_mm, bins of 2.5 from 30",
+      "check": "every value is in one bar and bins follow on",
+      "passed": true,
+      "detail": {
+        "values": 342
+      }
+    },
+    {
+      "case": "penguins bill_length_mm, bins of 2.5 from 30",
+      "check": "missing values are reported",
+      "passed": true,
+      "detail": [
+        "2 row(s) are not counted: they have no value"
+      ]
+    },
+    {
+      "case": "penguins bill_length_mm, bins of 2.5 from 30",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 10695,
+        "png": 36748,
+        "svg": 27975,
+        "tiff": 108568
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "every cell equals its row of the file",
+      "passed": true,
+      "detail": {
+        "cells": 180
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "cells without a row are marked, not filled",
+      "passed": true,
+      "detail": {
+        "empty": 0
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "columns follow in numeric order",
+      "passed": true,
+      "detail": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "case": "sleepstudy",
+      "check": "nothing else is reported",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "sleepstudy",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 17692,
+        "png": 68620,
+        "svg": 71767,
+        "tiff": 229730
+      }
+    },
+    {
+      "case": "sleepstudy",
+      "check": "colours run from the lowest to the highest value",
+      "passed": true,
+      "detail": [
+        194.3322,
+        466.3535
+      ]
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "colours reach equally far on both sides of the centre",
+      "passed": true,
+      "detail": [
+        133.6465,
+        466.3535
+      ]
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "every cell equals its row of the file",
+      "passed": true,
+      "detail": {
+        "cells": 180
+      }
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "cells without a row are marked, not filled",
+      "passed": true,
+      "detail": {
+        "empty": 0
+      }
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "columns follow in numeric order",
+      "passed": true,
+      "detail": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "nothing else is reported",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "sleepstudy, centred",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 20981,
+        "png": 482663,
+        "svg": 154379,
+        "tiff": 813238
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "every cell equals its row of the file",
+      "passed": true,
+      "detail": {
+        "cells": 578
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "cells without a row are marked, not filled",
+      "passed": true,
+      "detail": {
+        "empty": 22
+      }
+    },
+    {
+      "case": "ChickWeight",
+      "check": "columns follow in numeric order",
+      "passed": true,
+      "detail": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "case": "ChickWeight",
+      "check": "nothing else is reported",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "ChickWeight",
+      "check": "exports of the four formats, read back and checked",
+      "passed": true,
+      "detail": {
+        "pdf": 26109,
+        "png": 128358,
+        "svg": 180902,
+        "tiff": 661414
+      }
+    },
+    {
+      "case": "penguins by island and species",
+      "check": "several birds in one cell are refused, not averaged",
+      "passed": true,
+      "detail": [
+        "A cell can show one value; several were found for Adelie and Torgersen (51 values), Adelie and Biscoe (44 values), Adelie and Dream (56 values) and 2 more"
+      ]
+    }
+  ],
+  "failed": 0
+}
