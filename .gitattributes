@@ -1,0 +1,3 @@
+# Keep the stored line endings on every system. Data files and their checksums must be
+# identical on Windows and macOS; git on Windows would otherwise convert LF to CRLF.
+* text=auto eol=lf
