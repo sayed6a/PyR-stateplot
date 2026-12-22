@@ -808,14 +808,14 @@ class MainWindow(QMainWindow):
         self.reproduce_action.setEnabled(shown and not self._reproducing)
         self.new_design_action.setEnabled(is_open and self._current_version is not None)
         self.validate_action.setEnabled(is_open and self._current_experiment is not None)
-        self.run_anova_action.setEnabled(is_open and self._current_experiment is not None)
-        self.compare_action.setEnabled(is_open and self._current_experiment is not None)
-        self.guidance_action.setEnabled(is_open and self._current_experiment is not None)
-        self.descriptives_action.setEnabled(is_open and self._current_experiment is not None)
-        self.two_way_action.setEnabled(is_open and self._current_experiment is not None)
-        self.kruskal_action.setEnabled(is_open and self._current_experiment is not None)
-        self.correlation_action.setEnabled(is_open and self._current_experiment is not None)
-        self.regression_action.setEnabled(is_open and self._current_experiment is not None)
+        self.run_anova_action.setEnabled(is_open)  # without a design it says what is needed
+        self.compare_action.setEnabled(is_open)  # without a design it says what is needed
+        self.guidance_action.setEnabled(is_open)  # without a design it says what is needed
+        self.descriptives_action.setEnabled(is_open)  # without a design it says what is needed
+        self.two_way_action.setEnabled(is_open)  # without a design it says what is needed
+        self.kruskal_action.setEnabled(is_open)  # without a design it says what is needed
+        self.correlation_action.setEnabled(is_open)  # without a design it says what is needed
+        self.regression_action.setEnabled(is_open)  # without a design it says what is needed
         self.rerun_action.setEnabled(is_open and self._current_run is not None)
         self.new_graph_menu.setEnabled(is_open and self._current_run is not None)
         self.dataset_graph_action.setEnabled(is_open and self._current_version is not None)
@@ -1743,8 +1743,42 @@ class MainWindow(QMainWindow):
         preselect(dialog, method)
         return dialog
 
+    def _design_missing(self) -> bool:
+        """True when an analysis cannot start: without a design it says what is needed and
+        offers to make one from the selected dataset (M10, ADR-029)."""
+        if self._session is None:
+            return True
+        if self._current_experiment is not None:
+            return False
+        if self.ask_for_design(has_dataset=self._current_version is not None):
+            self._exec_design_dialog()
+        return True
+
+    def ask_for_design(self, *, has_dataset: bool) -> bool:
+        """Explain that analyses need a design; True when the user wants to make one now."""
+        text = tr(
+            "An analysis needs to know what one independent unit is (a culture, an animal, a "
+            "patient) and which column holds the groups or the measured variables."
+        )
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setText(tr("First describe the experiment"))
+        if not has_dataset:
+            box.setInformativeText(
+                text + " " + tr("Import a dataset, or select one in the list, then make a design.")
+            )
+            box.setStandardButtons(QMessageBox.StandardButton.Close)
+            box.exec()
+            return False
+        box.setInformativeText(text + " " + tr("Make a design from the selected dataset now?"))
+        make = box.addButton(tr("New Design…"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.setDefaultButton(make)
+        box.exec()
+        return box.clickedButton() is make
+
     def _exec_guidance_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             guidance = self.guidance_dialog()
@@ -1758,7 +1792,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_descriptives_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_descriptives_dialog()
@@ -1790,7 +1824,7 @@ class MainWindow(QMainWindow):
         return self._variables_dialog(RegressionDialog)
 
     def _exec_correlation_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_correlation_dialog()
@@ -1800,7 +1834,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_regression_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_regression_dialog()
@@ -1810,7 +1844,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_kruskal_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_kruskal_dialog()
@@ -1820,7 +1854,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_two_way_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_two_way_dialog()
@@ -1830,7 +1864,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_comparison_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_comparison_dialog()
@@ -1840,7 +1874,7 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def _exec_analysis_dialog(self) -> None:
-        if self._session is None or self._current_experiment is None:
+        if self._design_missing():
             return
         try:
             dialog = self.run_analysis_dialog()

@@ -240,7 +240,7 @@ class DesignDialog(QDialog):
         form.addRow(tr("Expected levels (second)"), self.levels_b)
         form.addRow(tr("Reference level (second)"), self.reference_b)
         form.addRow(tr("Outcome column"), self.outcome_column)
-        form.addRow(tr("Variables (two or more)"), self.variables)
+        form.addRow(tr("Variables (one or more)"), self.variables)
         form.addRow(tr("Unit type (your term)"), self.unit_type)
         form.addRow(tr("Replicate role"), self.replicate_role)
         layout.addLayout(form)

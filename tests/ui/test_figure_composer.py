@@ -315,6 +315,22 @@ def test_commands_belong_to_the_view_in_front(window, panel):  # noqa: F811
     assert commands.undo in menus["&Edit"].actions()
 
 
+def widest_controls(side, count=5):
+    """Name the widest visible controls, so a failure on another system says which one."""
+    from PySide6.QtWidgets import QWidget
+
+    shown = [w for w in side.findChildren(QWidget) if w.isVisibleTo(side)]
+    shown.sort(key=lambda w: w.minimumSizeHint().width(), reverse=True)
+    return [
+        (
+            type(w).__name__,
+            w.objectName() or getattr(w, "text", lambda: "")()[:30],
+            w.minimumSizeHint().width(),
+        )
+        for w in shown[:count]
+    ]
+
+
 def test_the_controls_fit_in_their_pane(window, panel):  # noqa: F811
     from PySide6.QtWidgets import QScrollArea
 
@@ -327,6 +343,7 @@ def test_the_controls_fit_in_their_pane(window, panel):  # noqa: F811
             continue
         add = panel.add_shape if kind.value in "line arrow rectangle ellipse" else None
         _ = add(kind) if add else panel.add_text(kind, "Text")
-        assert panel._side.minimumSizeHint().width() <= pane.minimumWidth() - 16, kind
+        width = panel._side.minimumSizeHint().width()
+        assert width <= pane.minimumWidth() - 16, (kind, width, widest_controls(panel._side))
     panel.select_all()
     assert panel.properties.isHidden()  # no stale values of one of them

@@ -98,7 +98,7 @@ def test_repeated_rows_are_never_extra_units(project, tmp_path):
         assert validation.summary["independent_units"] == 5
 
 
-def test_mapping_needs_two_numeric_variables_and_independence(project, tmp_path):
+def test_mapping_needs_numeric_variables_and_independence(project, tmp_path):
     projects, root = project
     rows = [f"P{i},{i},{i * i},site{i % 2}" for i in range(1, 6)]
     source = write(tmp_path / "mixed.csv", "unit_id,x,y,site", rows)
@@ -113,9 +113,9 @@ def test_mapping_needs_two_numeric_variables_and_independence(project, tmp_path)
         with pytest.raises(InvalidDesignError, match="independen"):
             experiments.create_experiment(session, unconfirmed)
         design = dataclasses.replace(unconfirmed, independence_confirmed=True)
-        one = DatasetMapping(version.dataset_version_id, ids["unit_id"], (), (ids["x"],))
-        with pytest.raises(InvalidDesignError, match="at least two numeric variables"):
-            experiments.create_experiment(session, design, one)
+        none = DatasetMapping(version.dataset_version_id, ids["unit_id"], (), ())
+        with pytest.raises(InvalidDesignError, match="No outcome column"):
+            experiments.create_experiment(session, design, none)
         text = DatasetMapping(
             version.dataset_version_id, ids["unit_id"], (), (ids["x"], ids["site"])
         )
@@ -129,3 +129,6 @@ def test_mapping_needs_two_numeric_variables_and_independence(project, tmp_path)
         )
         with pytest.raises(InvalidDesignError, match="not in the design"):
             experiments.create_experiment(session, design, with_factor)
+        # one variable is enough for a description (ADR-029)
+        one = DatasetMapping(version.dataset_version_id, ids["unit_id"], (), (ids["x"],))
+        experiments.create_experiment(session, design, one)

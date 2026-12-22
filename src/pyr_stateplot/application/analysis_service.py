@@ -201,11 +201,26 @@ def _measured_refusal(label: str) -> AnalysisIssue:
     )
 
 
-def _not_measured_variables(design_type: DesignType, label: str) -> list[AnalysisIssue]:
+_NOT_RELATABLE = ("design_not_measured_variables", "too_few_variables")
+
+
+def _not_measured_variables(
+    design_type: DesignType, label: str, variables: int
+) -> list[AnalysisIssue]:
     """Correlation and regression relate variables measured on each unit. On a design with
-    groups or conditions they would pool the groups, which can create or hide an association."""
+    groups or conditions they would pool the groups, which can create or hide an association.
+    A measured-variables design with one variable can only be described (ADR-029)."""
     if design_type is DesignType.MEASURED_VARIABLES:
-        return []
+        if variables >= 2:
+            return []
+        return [
+            _error(
+                "too_few_variables",
+                f"{label} needs two or more variables. This design has one: it can be "
+                "described, but there is nothing to relate it to",
+                "Make a new design from the dataset and choose two or more variables.",
+            )
+        ]
     return [
         _error(
             "design_not_measured_variables",
@@ -644,9 +659,11 @@ class AnalysisService:
         gathered = self._gather(session, experiment_id, dataset_version_id, None)
         issues, names = gathered.issues, gathered.names
         issues += _not_measured_variables(
-            gathered.info.design.design_type, CORRELATION_LABELS.get(chosen, "Correlation")
+            gathered.info.design.design_type,
+            CORRELATION_LABELS.get(chosen, "Correlation"),
+            len(set(gathered.mapping.outcome_column_ids)),
         )
-        if issues and issues[-1].code == "design_not_measured_variables":
+        if issues and issues[-1].code in _NOT_RELATABLE:
             return self._plan(gathered, None, None)
         if self._unmapped(gathered, [x_column_id, y_column_id]):
             return self._plan(gathered, None, None)
@@ -686,8 +703,12 @@ class AnalysisService:
         policy, predictors = MissingValuePolicy(missing_value_policy), list(predictor_column_ids)
         gathered = self._gather(session, experiment_id, dataset_version_id, None)
         issues, names = gathered.issues, gathered.names
-        issues += _not_measured_variables(gathered.info.design.design_type, REGRESSION_LABEL)
-        if issues and issues[-1].code == "design_not_measured_variables":
+        issues += _not_measured_variables(
+            gathered.info.design.design_type,
+            REGRESSION_LABEL,
+            len(set(gathered.mapping.outcome_column_ids)),
+        )
+        if issues and issues[-1].code in _NOT_RELATABLE:
             return self._plan(gathered, None, None)
         if self._unmapped(gathered, [response_column_id, *predictors]):
             return self._plan(gathered, None, None)
@@ -853,6 +874,7 @@ class AnalysisService:
             counts=counts,
             declared_outcome=outcome_kind_for(levels),
             nominal=MeasurementLevel.NOMINAL in levels,
+            variables=len(used),
             problems=tuple(
                 i.message
                 for i in plan.issues

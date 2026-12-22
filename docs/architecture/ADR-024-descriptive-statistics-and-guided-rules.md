@@ -36,7 +36,7 @@
 - **Never from the data's values:** the rules never see an outcome value, a normality or variance test or a p-value. Testing assumptions on the same data and then choosing distorts error rates (`rasch-2011`, `zimmerman-2004`).
 - **Cautions from counts only:** missing values, groups with fewer than two units, an invalid design, and, for the rank tests of two conditions, the smallest two-sided p-value the group sizes allow without ties (2 / C(n₁ + n₂, n₁), or 2 / 2ⁿ for pairs). If that is above 0.05, the test could never fall below 0.05, whatever the data.
 
-### The rules (version 1)
+### The rules (version 2)
 Checked in this order; the first that applies decides.
 
 | Rule | When | Recommended | Alternatives |
@@ -48,6 +48,7 @@ Checked in this order; the first that applies decides.
 | `G05` | counts or categories | none: not available | descriptives |
 | `G06` | association or prediction on a design with groups | none: would pool the groups | descriptives |
 | `G07` | comparison on measured variables | none: no groups | descriptives |
+| `G08` | association or prediction on measured variables with one variable (added in version 2, M10) | none: nothing to relate | descriptives |
 | `G10` | compare, 2 independent groups, quantity | Welch's t | Student's t; Mann–Whitney |
 | `G11` | compare, 2 independent groups, ordered score | Mann–Whitney | Welch's t |
 | `G12` | compare, 3 or more groups, quantity | Welch's F with Games–Howell | classical F with Tukey; Kruskal–Wallis with Dunn |

@@ -33,12 +33,7 @@ from pyr_stateplot.shared.clock import utc_now_iso
 
 
 def _link_error(exc: sqlite3.IntegrityError) -> DatasetLinkError:
-    text = str(exc)
-    if "different experiment" in text:
-        return DatasetLinkError(
-            "The dataset is already linked to a different experiment",
-            user_action="Choose a dataset that is not used by another experiment.",
-        )
+    text = str(exc)  # a dataset may serve several experiments since migration 010
     if "UNIQUE" in text and "design_mappings" in text:
         return DatasetLinkError("This dataset version is already mapped to the experiment")
     return DatasetLinkError(f"The mapping could not be stored: {text}")

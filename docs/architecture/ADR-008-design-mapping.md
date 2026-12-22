@@ -32,7 +32,7 @@ PRD v1.1 §11 has tables for experiments, units, conditions and assignments. It 
 
 **Database rules** (migration 003, triggers):
 - an assignment's unit and condition must belong to the same experiment;
-- a dataset is linked (`datasets.experiment_id`) to at most one experiment;
+- a dataset is linked (`datasets.experiment_id`) to at most one experiment (removed by migration 010 in M10: a dataset may serve several designs, ADR-029);
 - validation records can be neither updated nor deleted.
 
 **Validation** has three layers, each issue with a stable code, a message, a suggested action, and the units and rows affected:

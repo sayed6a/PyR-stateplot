@@ -67,8 +67,18 @@ CREATE TABLE conditions (
 )"""
 
 
+def undo_migration_10(conn: sqlite3.Connection) -> None:
+    """Put back the rule of one experiment per dataset, exactly as migration 003 wrote it."""
+    sql = load_migrations()[2].sql
+    start = sql.index("CREATE TRIGGER design_mappings_one_experiment_per_dataset")
+    conn.execute(sql[start : sql.index("END;", start) + len("END;")])
+    conn.execute("DELETE FROM schema_migrations WHERE version = 10")
+
+
 def undo_migration_9(conn: sqlite3.Connection) -> None:
-    """Remove the report tables (with their indexes and triggers), which must be empty."""
+    """Remove the report tables (with their indexes and triggers), which must be empty.
+    Undoes migration 10 first."""
+    undo_migration_10(conn)
     for table in ("report_exports", "report_blocks", "reports"):
         assert conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
         conn.execute(f"DROP TABLE {table}")
@@ -191,7 +201,7 @@ def test_schema_5_project_must_be_upgraded_and_keeps_everything(schema_5_project
     }
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [6, 7, 8, 9]
+    assert projects.migrate_project(root) == [6, 7, 8, 9, 10]
     for table, old in before.items():
         after = rows(root, f"SELECT * FROM {table} ORDER BY 1")
         if table == "provenance_events":  # the upgrade itself is recorded
@@ -257,7 +267,7 @@ def test_unknown_or_damaged_import_records_still_upgrade(
     finally:
         conn.close()
     projects = services.create_project_service()
-    assert projects.migrate_project(root) == [6, 7, 8, 9]
+    assert projects.migrate_project(root) == [6, 7, 8, 9, 10]
     with projects.open_project(root) as session:
         record = services.create_dataset_service().transformation_for(session, version_id)
     assert record.kind is TransformationKind(kind) and record.backfilled
@@ -320,6 +330,6 @@ def test_a_project_without_datasets_migrates(tmp_path):
     root = tmp_path / "Empty"
     ProjectService(FileSystemProjectStore(migrations=SCHEMA_5)).create_project(root, "Empty")
     projects = services.create_project_service()
-    assert projects.migrate_project(root) == [6, 7, 8, 9]
+    assert projects.migrate_project(root) == [6, 7, 8, 9, 10]
     assert rows(root, "SELECT COUNT(*) FROM transformations") == [(0,)]
     projects.open_project(root).close()

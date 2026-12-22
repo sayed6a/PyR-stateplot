@@ -751,7 +751,7 @@ msgid "Variables"
 msgstr ""
 
 #: design_view.py
-msgid "Variables (two or more)"
+msgid "Variables (one or more)"
 msgstr ""
 
 #: design_view.py
@@ -2646,6 +2646,10 @@ msgid "About {app_display_name}"
 msgstr ""
 
 #: main_window.py
+msgid "An analysis needs to know what one independent unit is (a culture, an animal, a patient) and which column holds the groups or the measured variables."
+msgstr ""
+
+#: main_window.py
 msgid "Analyse"
 msgstr ""
 
@@ -2756,11 +2760,19 @@ msgid "Figures"
 msgstr ""
 
 #: main_window.py
+msgid "First describe the experiment"
+msgstr ""
+
+#: main_window.py
 msgid "Graph saved"
 msgstr ""
 
 #: main_window.py
 msgid "Graphs"
+msgstr ""
+
+#: main_window.py
+msgid "Import a dataset, or select one in the list, then make a design."
 msgstr ""
 
 #: main_window.py
@@ -2781,7 +2793,15 @@ msgid "Main toolbar"
 msgstr ""
 
 #: main_window.py
+msgid "Make a design from the selected dataset now?"
+msgstr ""
+
+#: main_window.py
 msgid "New"
+msgstr ""
+
+#: main_window.py
+msgid "New Design…"
 msgstr ""
 
 #: main_window.py

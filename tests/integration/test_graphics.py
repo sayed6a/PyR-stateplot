@@ -502,7 +502,7 @@ def test_migration_005_keeps_existing_rows(tmp_path):
             "INSERT INTO figure_objects (object_id, figure_id, object_type, x, y, width, height) "
             "VALUES ('o1', 'f1', 'text', 1, 2, 3, 4)"
         )
-        assert apply_migrations(conn, now=fake_clock()) == [5, 6, 7, 8, 9]
+        assert apply_migrations(conn, now=fake_clock()) == [5, 6, 7, 8, 9, 10]
         assert tuple(
             conn.execute(
                 "SELECT x, y, width, height, graph_id, asset_id FROM figure_objects"

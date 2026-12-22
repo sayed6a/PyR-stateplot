@@ -185,7 +185,7 @@ class DuplicateExperimentNameError(ExperimentError):
 
 
 class DatasetLinkError(ExperimentError):
-    """A dataset is already linked to a different experiment, or a mapping already exists."""
+    """A dataset version is already mapped to the experiment, or a mapping cannot be stored."""
 
     code = "dataset_link_conflict"
 

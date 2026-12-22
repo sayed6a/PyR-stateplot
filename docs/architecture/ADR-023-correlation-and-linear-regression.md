@@ -16,7 +16,7 @@
   The method used must therefore be stored and shown with each p-value.
 
 ## Decision 1: a fourth design type, measured variables
-- `DesignType.MEASURED_VARIABLES` ("measured variables"): independent units, **no factors**, and each unit measured once on two or more numeric variables.
+- `DesignType.MEASURED_VARIABLES` ("measured variables"): independent units, **no factors**, and each unit measured once on two or more numeric variables (one or more since M10: one variable can be described, and correlation and regression refuse it; ADR-029).
   - The design needs a unit identifier column.
   - The mapping lists the variables, stored in the mapping's existing outcome slots. Which variable is the response and which are predictors is chosen **per analysis**, because correlation is symmetric and one dataset can support several regressions.
 - **Checks:**

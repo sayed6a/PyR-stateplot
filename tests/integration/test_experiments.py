@@ -273,10 +273,15 @@ def test_invalid_designs_and_links_are_refused(project, data_files):
     with pytest.raises(InvalidDesignError) as excinfo:
         project.experiments.create_experiment(project.session, second, wrong)
     assert "inconsistent_link" in {i.code for i in excinfo.value.issues}
-    # A dataset belongs to at most one experiment.
-    with pytest.raises(DatasetLinkError):
-        project.experiments.create_experiment(project.session, second, project.mapping(version))
     assert project.rows("SELECT COUNT(*) FROM experiments") == [(1,)]
+    # Since migration 010 a dataset may serve several designs, but one version is mapped
+    # to the same design only once.
+    made = project.experiments.create_experiment(project.session, second, project.mapping(version))
+    assert project.rows("SELECT COUNT(*) FROM experiments") == [(2,)]
+    with pytest.raises(DatasetLinkError, match="already mapped"):
+        project.experiments.map_dataset(
+            project.session, made.experiment_id, project.mapping(version)
+        )
 
 
 def test_database_enforces_links_and_immutable_validations(project, data_files):

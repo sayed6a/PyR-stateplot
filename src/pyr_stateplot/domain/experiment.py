@@ -47,7 +47,9 @@ VALIDATOR_VERSION = 3  # 2: paired and two-factor checks, independent-unit count
 MAX_NAME_LENGTH = 200
 EXAMPLES = 5
 PAIR_LEVELS = 2
-MIN_MEASURED_VARIABLES = 2  # a measured-variables design relates at least two variables
+# One variable can be described; correlation and regression check that they have two
+# (since M10, ADR-029; it was two in ADR-023).
+MIN_MEASURED_VARIABLES = 1
 
 
 class DesignType(StrEnum):
@@ -801,14 +803,6 @@ def validate_mapping(
     measured = design.design_type is DesignType.MEASURED_VARIABLES
     if not mapping.outcome_column_ids:
         issues.append(error("no_outcome", "No outcome column is mapped"))
-    elif measured and len(set(mapping.outcome_column_ids)) < MIN_MEASURED_VARIABLES:
-        issues.append(
-            error(
-                "too_few_variables",
-                "A measured-variables design needs at least two numeric variables",
-                "Map two or more numeric columns as the design's variables.",
-            )
-        )
     if issues:
         return issues
 

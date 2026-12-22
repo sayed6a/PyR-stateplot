@@ -18,7 +18,7 @@ from enum import StrEnum
 from pyr_stateplot.domain.dataset import MeasurementLevel
 from pyr_stateplot.domain.experiment import DesignType
 
-RULES_VERSION = 1
+RULES_VERSION = 2  # 2 (M10): G08, a measured-variables design with one variable
 USUAL_ALPHA = 0.05
 SHOWN = 5
 
@@ -199,6 +199,7 @@ class DesignFacts:
     declared_outcome: OutcomeKind | None = None
     nominal: bool = False  # an outcome is declared nominal: its numbers are labels
     problems: tuple[str, ...] = ()  # why no analysis of this design can run yet
+    variables: int = 1  # mapped variables; a measured-variables design may have one (ADR-029)
 
     @property
     def grouped(self) -> bool:
@@ -325,6 +326,13 @@ RULES: tuple[Rule, ...] = (
         alternatives=_DESCRIBE,
         next_step="If the units belong to groups, make a new design from the dataset and choose "
         "the group column.",
+    ),
+    Rule(
+        "G08",
+        lambda f, a: a.aim in _RELATING and not f.grouped and f.variables < 2,
+        "This design has one variable. Relating variables needs two or more.",
+        alternatives=_DESCRIBE,
+        next_step="Make a new design from the dataset and choose two or more variables.",
     ),
     Rule(
         "G10",

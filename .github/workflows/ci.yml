@@ -6,6 +6,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      tests:
+        description: "Run only these tests (paths or test ids under tests/, separated by spaces); empty runs everything"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -53,7 +58,27 @@ jobs:
       - name: Environment
         run: uv run pyr-stateplot --check-environment
 
+      # A manual run can name some tests, for a fault seen on one system only.
+      # The names come in through the environment, never pasted into the script.
+      - name: Chosen tests
+        if: ${{ inputs.tests }}
+        shell: bash
+        env:
+          CHOSEN: ${{ inputs.tests }}
+        run: |
+          pattern='^tests/[][A-Za-z0-9_./:-]+$'
+          read -ra chosen <<< "$CHOSEN"
+          for name in "${chosen[@]}"; do
+            if [[ ! "$name" =~ $pattern || "$name" == *..* ]]; then
+              echo "Not a test name: $name"
+              exit 2
+            fi
+          done
+          uv run python -W error::ResourceWarning -m pytest -p no:cacheprovider -v \
+            -W error::pytest.PytestUnraisableExceptionWarning "${chosen[@]}"
+
       - name: Tests
+        if: ${{ !inputs.tests }}
         run: >-
           uv run python -W error::ResourceWarning -m pytest -p no:cacheprovider
           -W error::pytest.PytestUnraisableExceptionWarning --cov

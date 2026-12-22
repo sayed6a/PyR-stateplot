@@ -34,7 +34,7 @@ def test_schema_8_project_upgrades_and_keeps_everything(schema_8_project):
     before = {t: rows(root, f"SELECT * FROM {t} ORDER BY 1") for t in TABLES}
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [9]
+    assert projects.migrate_project(root) == [9, 10]
     assert len(list((root / "backups").glob("*schema-v8.sqlite"))) == 1
     assert projects.inspect_project(root).ok
     assert {t: rows(root, f"SELECT * FROM {t} ORDER BY 1") for t in TABLES} == before

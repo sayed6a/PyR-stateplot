@@ -28,7 +28,7 @@ The toolbar follows the order of the work, from left to right. Everything in it 
 
 1. **File › New Project**. Choose a name and a folder. A project is an ordinary folder that holds your data, results and figures.
 2. **Data › Import Data**. Choose a CSV or other text file, or an Excel workbook (.xlsx). Check the type of each column and say what each column is for, then click **Import**. Your original file is copied into the project and never changed.
-3. **Experiment › New Design from Dataset**. Choose the column that identifies each experimental unit, the group column and the outcome column. Confirm how the units were assigned and measured.
+3. **Experiment › New Design from Dataset**. Choose the column that identifies each experimental unit, the group column and the outcome column. Confirm how the units were assigned and measured. If you choose an analysis before there is a design, the app says so and offers to make one.
 4. **Analysis › Choose a Method**. Answer three questions. The program names a suitable method, its reasons and its limits. **Open this method** takes you to it.
 5. Click **Run in R**. The result appears with effect sizes, intervals, checks for you to review, and a draft text for your manuscript.
 6. **Graph › New from Selected Analysis**. Choose a type. The p-values on the graph are those of the stored result.
@@ -71,13 +71,15 @@ Removing rows needs a reason, which is kept with the new version.
 
 A design tells the program what counts as one independent unit. This decides which tests are valid, so it comes before any analysis.
 
+One dataset can have several designs, for example one by group for each outcome, and one of measured variables for a correlation. Each analysis records which design it used.
+
 | Choose | When |
 |---|---|
 | **Independent groups** | Each unit belongs to one group and was measured once |
 | **Paired: each unit measured under both conditions** | For example before and after |
 | **Paired: matched units, one per condition** | Two different units were matched beforehand |
 | **Two crossed factors** | Two factors, with units in each combination |
-| **Measured variables (for correlation and regression)** | Each unit has two or more measured values and no groups |
+| **Measured variables (for correlation and regression)** | Each unit has one or more measured values and no groups. One variable can be described; correlation and regression need two |
 
 **An experimental unit is what was assigned to a condition on its own.** Three readings of one sample are one unit, not three. If ten animals shared two cages, and the cages received the treatment, there are two units. The program counts units and never rows, and stops when a unit appears twice.
 

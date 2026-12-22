@@ -82,7 +82,10 @@ def test_the_design_dialog_asks_for_variables_not_groups(app, tmp_path):
         dialog.independent.setChecked(True)
         for i in (0, 1):
             dialog.variables.item(i).setCheckState(Qt.CheckState.Unchecked)
-        assert not dialog.create_button.isEnabled()  # one variable is not enough
+        assert dialog.create_button.isEnabled()  # one variable is enough (ADR-029)
+        dialog.variables.item(2).setCheckState(Qt.CheckState.Unchecked)
+        assert not dialog.create_button.isEnabled()  # no variable at all
+        dialog.variables.item(2).setCheckState(Qt.CheckState.Checked)
         for i in (0, 1):
             dialog.variables.item(i).setCheckState(Qt.CheckState.Checked)
         create(dialog)

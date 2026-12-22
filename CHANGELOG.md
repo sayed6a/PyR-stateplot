@@ -5,6 +5,9 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
 ## Unreleased
 
 ### Added
+- 2026-12-22 — **One dataset, several designs.** A table no longer has to be imported again for a second outcome or another view of it; each design keeps its own analyses. Older projects are upgraded once, with a backup (M10; ADR-029).
+- 2026-12-22 — **One column can be described.** A measured-variables design may have a single variable; correlation and regression say that they need two.
+- 2026-12-22 — **The analysis commands say what they need.** Without a design they explain why one is needed and offer to make it from the selected dataset, instead of staying grey.
 - 2026-12-20 — **Help › User Guide:** a guide inside the application, readable without a network.
 - 2026-12-20 — **Help › Third-party Notices** lists every part that the application is built from. A packaged copy now contains their full licence texts; before, most were missing. This includes the 55 pieces of code by others inside Qt, and OpenSSL, ncurses and other libraries that come with Python. No packaged version was released without them.
 - 2026-12-20 — `CITATION.cff`, draft release notes and a README for users.

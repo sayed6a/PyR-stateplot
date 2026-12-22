@@ -46,7 +46,8 @@ def facts(kind: DesignType = DesignType.INDEPENDENT_GROUPS, levels: int = 2, **c
 TWO, THREE = facts(), facts(levels=3)
 PAIRED = facts(DesignType.PAIRED)
 CROSSED = facts(DesignType.TWO_FACTOR)
-MEASURED = facts(DesignType.MEASURED_VARIABLES, control=None)
+MEASURED = facts(DesignType.MEASURED_VARIABLES, control=None, variables=2)
+ONE_VARIABLE = facts(DesignType.MEASURED_VARIABLES, control=None)
 M = Method
 CASES = [
     ("G01", CROSSED, Aim.DESCRIBE, None, M.DESCRIPTIVES, []),
@@ -57,6 +58,9 @@ CASES = [
     ("G06", TWO, Aim.ASSOCIATION, Q, None, [M.DESCRIPTIVES]),
     ("G06", CROSSED, Aim.PREDICT, Q, None, [M.DESCRIPTIVES]),
     ("G07", MEASURED, Aim.COMPARE, Q, None, [M.DESCRIPTIVES]),
+    ("G08", ONE_VARIABLE, Aim.ASSOCIATION, Q, None, [M.DESCRIPTIVES]),
+    ("G08", ONE_VARIABLE, Aim.PREDICT, Q, None, [M.DESCRIPTIVES]),
+    ("G01", ONE_VARIABLE, Aim.DESCRIBE, Q, M.DESCRIPTIVES, []),
     ("G10", TWO, Aim.COMPARE, Q, M.WELCH_T, [M.STUDENT_T, M.MANN_WHITNEY]),
     ("G10", TWO, Aim.COMPARE_WITH_CONTROL, Q, M.WELCH_T, [M.STUDENT_T, M.MANN_WHITNEY]),
     ("G11", TWO, Aim.COMPARE, ORD, M.MANN_WHITNEY, [M.WELCH_T]),
@@ -96,7 +100,7 @@ def test_structure_the_tests_would_ignore_stops_every_test(feature):
 
 
 def test_every_combination_has_an_answer_and_at_most_one_recommendation():
-    designs = (TWO, THREE, facts(levels=9, control=None), PAIRED, CROSSED, MEASURED)
+    designs = (TWO, THREE, facts(levels=9, control=None), PAIRED, CROSSED, MEASURED, ONE_VARIABLE)
     used = set()
     features = [frozenset(), frozenset({Feature.BLOCKED}), frozenset(Feature)]
     for design, aim, outcome, extra, nominal in itertools.product(
@@ -118,7 +122,7 @@ def test_the_rules_cannot_see_values_tests_or_p_values():
     names = {f.name for c in (DesignFacts, GroupCount, Answers) for f in dataclasses.fields(c)}
     assert names == {
         "name", "design_type", "outcome", "levels", "control", "independent_units", "unit_kind",
-        "counts", "declared_outcome", "nominal", "problems",
+        "counts", "declared_outcome", "nominal", "problems", "variables",
         "label", "with_value", "missing", "difference", "aim", "features",
     }  # fmt: skip
 

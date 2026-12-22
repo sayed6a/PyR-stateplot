@@ -64,7 +64,20 @@
 
   **Checks passed on macOS (2026-12-22):** full suite 1866 passed, 1 skipped by design, 94% branch coverage; one planted fault (the old way of running a check) caught. **Not yet shown on Windows.**
 
-  **Next:** the Windows run; then ADR-001 condition 1 and the source-code point of the licence checklist. After M9, the owner asked (2026-12-22) to plan mixed-model analysis and an easier experimental design (a data sheet with templates, time-course designs).
+  **Third Windows run (GitHub Actions run 51030460390, commit `925492b`):** 1 failed, 1836 passed, 30 skipped. The R checks no longer hang. The one failure: the figure pane is still 399 pixels wide on Windows, so the control that is widest there is not the one changed above, and Qt's Windows 11 style cannot be tried on macOS. The test now names the five widest controls when it fails, and the test workflow can be started by hand for chosen tests only (`.github/workflows/ci.yml`, input `tests`). The macOS test job of that run was cancelled by GitHub for lack of machines, not by a test.
+
+  **Packages on both systems (`.github/workflows/package.yml`, run 51030460911):** Windows and macOS both passed: 75 of 75 files match, the environment check passes, frozen smoke test 59 of 59 checks, stored numbers identical to the checkout (`docs/testing/PACKAGING_WINDOWS.md`).
+
+  **Next:** the Windows run; then ADR-001 condition 1 and the source-code point of the licence checklist. After M9, the owner asked (2026-12-22) to plan mixed-model analysis and an easier experimental design (a data sheet with templates, time-course designs). The proposal is `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (milestones M10–M12), **approved by the owner on 2026-12-22**; M10 started the same day.
+- **Started in parallel:** M10 — Data tables and replicates (Release 2, approved 2026-12-22; ADR-029). Release 1 is finished alongside.
+
+  | Slice | Content | State |
+  |---|---|---|
+  | 1 | Several designs per dataset (migration 010); a one-variable measured-variables design; guided rule G08; analysis commands that say what they need | **Done on macOS** (2026-12-22): full suite 1875 passed, 1 skipped by design, 94% branch coverage; 2 of 2 planted faults caught. Windows by the next automatic run |
+  | 2 | New data tables typed into the app, stored as preserved originals with checksums | Next |
+  | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | Planned |
+  | 4 | Typed tables propose their design; the M10 exit gate | Planned |
+
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
   - a report is a list of blocks (heading, text, methods, results, tables, graph, figure, reproducibility) linked to stored results, graphs and figures; no number is copied;
   - generated text is marked as a draft in the window and in the PDF; edited text is followed up when its draft changes; a newer revision is offered, never taken over silently;
@@ -611,7 +624,7 @@ M5's slices are all implemented on macOS (exit gate: each method passes referenc
 
 **ADR-001 conditions (M0, parked):**
 - **Windows run:** started, not passed. `.github/workflows/ci.yml` runs on every push to the public repository since 2026-12-21; the first full run failed on Windows (M9 slice 5).
-- **Packaging prototype:** **partial (macOS only)**, `docs/testing/PACKAGING_PROTOTYPE_MACOS.md`.
+- **Packaging prototype:** **partial**, `docs/testing/PACKAGING_PROTOTYPE_MACOS.md` and, since 2026-12-22, `docs/testing/PACKAGING_WINDOWS.md`: the Windows package builds on a clean GitHub machine, its files match, its environment check passes and the frozen smoke test passes all 59 checks with numbers identical to the checkout. Not shown on Windows: the window of the package, finding R without `PATH`, an installer and a signature.
   - **Done:** PyInstaller 6.22.3 builds a 250 MB app (104.5 MB as a compressed disk image). It starts through LaunchServices in about 1.1 s once Matplotlib's font cache exists. A frozen build reproduces the reference ANOVA (F = 61, p within 1e-12) and exports PDF, PNG, SVG and TIFF; the PNG and PDF are byte-identical to the development ones.
   - **Three packaging bugs found and fixed:** Qt version metadata missing; a 16 s start at every launch (Matplotlib cache); PDF and SVG export missing from the frozen build.
   - **Not done:** Developer ID signing and notarisation (needs an Apple Developer account), a clean machine, a Windows installer, the release bundle identifier and icon.
