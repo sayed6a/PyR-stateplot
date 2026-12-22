@@ -135,7 +135,22 @@ def _error(code: str, message: str, action: str | None = None) -> AnalysisIssue:
 
 # One-way ANOVA treats every unit as independent and compares the levels of one factor.
 # Running it on another design would be pseudoreplication or would ignore a factor.
+_REPEATED = (
+    "This is a repeated-measures design: each unit is measured at several times or "
+    "conditions, so its measurements are not independent. {label} would treat each "
+    "measurement as a separate unit (pseudoreplication)",
+    "Reduce each unit's measurements to one value with a summary measure, then analyse that "
+    "value. Mixed models for repeated measures are planned for a later version.",
+)
+
+
+def _repeated_refusal(label: str) -> AnalysisIssue:
+    message, action = _REPEATED
+    return _error("design_repeated_measures", message.format(label=label), action)
+
+
 _NOT_ONE_WAY = {
+    DesignType.REPEATED_MEASURES: (_REPEATED[0].format(label="One-way ANOVA"), _REPEATED[1]),
     DesignType.PAIRED: (
         "This is a paired design: each unit (or matched pair) is measured under both "
         "conditions, so the two groups are not independent. One-way ANOVA would ignore the "
@@ -158,6 +173,10 @@ _NOT_ONE_WAY = {
 # The Kruskal-Wallis test treats every unit as independent and compares the levels of one
 # factor; on other designs it would ignore the pairing or a factor.
 _NOT_KRUSKAL_WALLIS = {
+    DesignType.REPEATED_MEASURES: (
+        _REPEATED[0].format(label="The Kruskal–Wallis test"),
+        _REPEATED[1],
+    ),
     DesignType.PAIRED: (
         "This is a paired design: each unit (or matched pair) is measured under every "
         "condition, so the groups are not independent. The Kruskal–Wallis test would ignore "
@@ -237,6 +256,8 @@ def _design_issues(info: ExperimentInfo, method: AnalysisMethod) -> list[Analysi
     """Refuse a method that does not suit the declared design (never silently adapted)."""
     design = info.design
     label = METHOD_LABELS.get(method, str(method))
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        return [_repeated_refusal(label)]
     if method in TWO_SAMPLE_METHODS:
         if design.design_type is DesignType.PAIRED:
             return [
@@ -535,6 +556,9 @@ class AnalysisService:
         if design.design_type is DesignType.MEASURED_VARIABLES:
             issues.append(_measured_refusal("Two-way ANOVA"))
             return self._plan(gathered, None, None)
+        if design.design_type is DesignType.REPEATED_MEASURES:
+            issues.append(_repeated_refusal("Two-way ANOVA"))
+            return self._plan(gathered, None, None)
         if design.design_type is not DesignType.TWO_FACTOR or len(design.factors) != 2:
             issues.append(
                 _error(
@@ -748,6 +772,18 @@ class AnalysisService:
         chosen = Summary(summary)
         gathered = self._gather(session, experiment_id, dataset_version_id, outcome_column_id)
         design, mapping, issues = gathered.info.design, gathered.mapping, gathered.issues
+        if design.design_type is DesignType.REPEATED_MEASURES:
+            issues.append(
+                _error(
+                    "repeated_measures_not_described",
+                    "Descriptive statistics of a repeated-measures design, by time and "
+                    "treatment, are not available yet; describing all measurements together "
+                    "would mix the times and count each unit several times",
+                    "Reduce each unit's measurements to one value with a summary measure, "
+                    "then describe that value.",
+                )
+            )
+            return self._plan(gathered, None, None)
         measured = design.design_type is DesignType.MEASURED_VARIABLES
         described = mapping.outcome_column_ids if measured else (gathered.outcome_id,)
         variables = tuple((c, gathered.names.get(c, c)) for c in described)
@@ -852,8 +888,11 @@ class AnalysisService:
         info = self._experiments(session.root).get_experiment(experiment_id)
         version = self._datasets(session.root).get_version(dataset_version_id)
         config = plan.configuration
-        assert isinstance(config, DescriptivesConfiguration)
-        used = {c for c, _ in config.variables}
+        if isinstance(config, DescriptivesConfiguration):
+            used = {c for c, _ in config.variables}
+        else:  # a design that cannot be described yet (repeated measures, ADR-030)
+            mapped = self._experiments(session.root).mapping_for(experiment_id, dataset_version_id)
+            used = set(mapped.mapping.outcome_column_ids)
         levels = [c.measurement_level for c in version.columns if c.column_id in used]
         counts: tuple[GroupCount, ...] = ()
         if isinstance(plan.data, DescriptivesInput):

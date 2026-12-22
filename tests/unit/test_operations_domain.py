@@ -30,12 +30,15 @@ from pyr_stateplot.domain.operations import (
     EditCells,
     FilterRows,
     MissingRepeats,
+    MissingTimes,
     RepeatSet,
     RepeatStatistic,
     ReshapeLonger,
     ReshapeWider,
     RowCondition,
     SummariseRepeats,
+    SummaryMeasure,
+    SummaryMeasures,
     UnitsFromColumns,
     decode_value,
     encode_value,
@@ -181,6 +184,31 @@ OPERATIONS = [
     ),
     UnitsFromColumns("v1", ("c3", "c7"), ("A", "B"), ("c0",), "Cell", "Group", "Value", "U", "w"),
     UnitsFromColumns("v1", ("c3",), ("A",), (), "Unit", None, "Value", "One group"),
+    SummaryMeasures(
+        "v1",
+        "c0",
+        "c2",
+        "c3",
+        "c1",
+        SummaryMeasure.AREA,
+        MissingTimes.USE_PRESENT,
+        "AUC",
+        "Per unit",
+        start=0.0,
+        end=14.0,
+    ),  # fmt: skip
+    SummaryMeasures(
+        "v1",
+        "c0",
+        "c1",
+        "c3",
+        None,
+        SummaryMeasure.VALUE_AT,
+        MissingTimes.REQUIRE_ALL,
+        "At",
+        "At high",
+        at="high",
+    ),  # fmt: skip
 ]
 
 

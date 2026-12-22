@@ -39,7 +39,7 @@ from pyr_stateplot.domain.graph import GRAPH_TYPE_LABELS, GraphInfo, GraphType
 from pyr_stateplot.domain.kruskal_wallis import KruskalWallisConfiguration
 from pyr_stateplot.domain.linear_regression import RegressionConfiguration
 from pyr_stateplot.domain.measured_variables import MissingValuePolicy
-from pyr_stateplot.domain.operation_plans import describe, summary_text
+from pyr_stateplot.domain.operation_plans import describe, measures_text, summary_text
 from pyr_stateplot.domain.project import ProjectIdentity
 from pyr_stateplot.domain.report import PICTURE_KINDS, ReportInfo
 from pyr_stateplot.domain.transformation import TransformationKind, TransformationRecord
@@ -142,6 +142,7 @@ OPERATION_KINDS = frozenset(
         TransformationKind.RESHAPE_WIDER,
         TransformationKind.SUMMARISE_REPEATS,
         TransformationKind.UNITS_FROM_COLUMNS,
+        TransformationKind.SUMMARY_MEASURES,
     }
 )
 # Operations that make a new dataset, so their source is named with its dataset.
@@ -149,6 +150,7 @@ NEW_DATASET_KINDS = (
     TransformationKind.RESHAPE_LONGER,
     TransformationKind.RESHAPE_WIDER,
     TransformationKind.UNITS_FROM_COLUMNS,
+    TransformationKind.SUMMARY_MEASURES,
 )
 # Stored results shown in the inspector, in this order (the record holds them all).
 RESULT_LABELS = (
@@ -167,6 +169,8 @@ RESULT_LABELS = (
     ("repeat_sets", tr("Sets of technical repeats")),
     ("units_with_missing_repeats", tr("Units with a repeat missing")),
     ("blank_cells_left_out", tr("Blank cells left out (no unit)")),
+    ("units_with_missing_times", tr("Units with a time missing")),
+    ("units_without_summary", tr("Units without a summary (missing)")),
 )
 
 
@@ -191,6 +195,8 @@ def _operation_rows(record: TransformationRecord) -> list[tuple[str, str]]:
     rows = [(tr("Made by"), made)]
     if record.kind is TransformationKind.SUMMARISE_REPEATS:
         rows.append((tr("Summary"), summary_text(params)))
+    if record.kind is TransformationKind.SUMMARY_MEASURES:
+        rows.append((tr("Summary"), measures_text(params)))
     if params.get("note"):
         rows.append((tr("Reason"), str(params["note"])))
     results = params.get("results") or {}
@@ -210,6 +216,14 @@ def _operation_rows(record: TransformationRecord) -> list[tuple[str, str]]:
         shown = ", ".join(f"{c.get('column')} row {c.get('row')}" for c in blank[:20])
         more = len(blank) > 20 or not results.get("left_out_cells_listed_in_full", True)
         rows.append((tr("Blank cells (column and row)"), shown + (", …" if more else "")))
+    gaps = results.get("missing_times") or []
+    if gaps:
+        shown = "; ".join(
+            f"{g.get('unit')}: {', '.join(str(t) for t in g.get('missing_times') or [])}"
+            for g in gaps[:10]
+        )
+        more = len(gaps) > 10 or not results.get("missing_times_listed_in_full", True)
+        rows.append((tr("Times missing (unit: times)"), shown + ("; …" if more else "")))
     rows.append((tr("Reproducible"), tr("Data › Reproduce This Version re-runs this record")))
     return rows
 

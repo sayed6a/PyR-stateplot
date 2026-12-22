@@ -50,7 +50,7 @@ def test_toolbar_holds_the_menu_actions_in_sections(app):
         assert transform == [
             main.column_details_action, main.change_type_action, main.derive_action,
             main.filter_action, main.reshape_action, main.summarise_action, main.units_action,
-            main.quality_action, main.reproduce_action,
+            main.measures_action, main.quality_action, main.reproduce_action,
         ]  # fmt: skip
         assert not any(a.isEnabled() for a in transform)  # nothing shown yet
         archive = main.archive_button.menu().actions()

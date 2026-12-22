@@ -25,6 +25,7 @@ from pyr_stateplot.domain.experiment import (
     DesignType,
     DesignValidation,
     ExperimentDesign,
+    FactorKind,
     MappedData,
     PairingKind,
     cell_label,
@@ -39,9 +40,10 @@ from pyr_stateplot.domain.experiment import (
 from pyr_stateplot.domain.project import Severity
 
 _EXTRA_ROWS_ACTION = (
-    "Correct duplicated rows. Repeated measurements or technical replicates need a "
-    "design that represents them (not yet supported); summarising them per unit "
-    "must be an explicit, recorded step."
+    "Correct duplicated rows. Measurements of a unit at several times or conditions "
+    "need a repeated-measures design. Technical repeats must first be summarised per "
+    "unit by a recorded step (Data › Summarise Technical Repeats, for repeats laid out "
+    "in columns)."
 )
 
 
@@ -127,8 +129,8 @@ def _factor_rows(
                 continue
             if level not in levels:
                 unknown_level[level].append(row)
-            if not check_assignments:
-                continue
+            if not check_assignments or factor.kind is FactorKind.WITHIN_UNITS:
+                continue  # a unit has every level of a within-unit factor
             label = text_value(data.unit_values[row])
             expected = declared.get(label, {}).get(factor.name) if label else None
             if expected is not None and level != expected:
@@ -531,8 +533,105 @@ def _measured_variables(design: ExperimentDesign, data: MappedData) -> tuple[lis
 
 
 # --------------------------------------------------------------------- dispatch
+# ------------------------------------------------------------- repeated measures
+def _repeated_measures(design: ExperimentDesign, data: MappedData) -> tuple[list, dict]:
+    """One row per unit at each time or condition; missing ones are listed, never filled."""
+    issues: list[DesignIssue] = []
+    rows_by_unit, missing_ids, unknown_units = _rows_by_unit(design, data, issues)
+    _factor_rows(design, data, issues, check_assignments=True)
+    within = design.factors[0]
+    values = data.factor_values.get(within.name, ())
+    declared = {u.label for u in design.units}
+    cells: dict[str, dict[str, list[int]]] = {}
+    for label, rows in rows_by_unit.items():
+        if label not in declared:
+            continue
+        per_level: dict[str, list[int]] = defaultdict(list)
+        for r in rows:
+            level = text_value(values[r]) if r < len(values) else None
+            if level in within.levels:
+                per_level[level].append(r)
+        cells[label] = per_level
+    repeated = [
+        (label, level, rows)
+        for label, per_level in cells.items()
+        for level, rows in per_level.items()
+        if len(rows) > 1
+    ]
+    if repeated:
+        text = "; ".join(f"{u} at {lv!r} ({len(rs)} rows)" for u, lv, rs in repeated[:EXAMPLES])
+        rows = sorted(r for _, _, rs in repeated for r in rs)
+        issues.append(
+            error(
+                "duplicate_measurement",
+                f"{len(repeated)} unit-and-{within.name} combination(s) have more than one row "
+                f"({text}); the design expects one measurement of each unit at each "
+                f"{within.name}. Extra rows are never counted as extra units or times",
+                _EXTRA_ROWS_ACTION,
+                units=tuple(dict.fromkeys(u for u, _, _ in repeated[:EXAMPLES])),
+                rows=example_rows(rows),
+            )
+        )
+    gaps = {
+        label: [lv for lv in within.levels if lv not in per_level]
+        for label, per_level in cells.items()
+        if 0 < len(per_level) < len(within.levels)
+    }
+    if gaps:
+        text = "; ".join(f"{u}: {shown(lvs)}" for u, lvs in list(gaps.items())[:EXAMPLES])
+        issues.append(
+            warning(
+                "missing_time_points",
+                f"{len(gaps)} unit(s) have no row at some {within.name} values ({text}); "
+                "nothing is filled in, and a summary or analysis must state how they are "
+                "handled",
+                "Check whether a measurement was lost, and record why.",
+                units=tuple(list(gaps)[:EXAMPLES]),
+            )
+        )
+    _units_without_rows(design, rows_by_unit, issues)
+    outcomes: dict[str, Any] = {}
+    for name, outcome in data.outcome_values.items():
+        complete, partial, missing_units = 0, 0, []
+        missing_values = 0
+        for label, per_level in cells.items():
+            present = [
+                lv
+                for lv in within.levels
+                if any(outcome[r] is not None for r in per_level.get(lv, ()))
+            ]
+            missing_values += sum(1 for rs in per_level.values() for r in rs if outcome[r] is None)
+            if len(present) == len(within.levels):
+                complete += 1
+            elif present:
+                partial += 1
+            else:
+                missing_units.append(label)
+        _missing_outcome(name, missing_units, issues)
+        outcomes[name] = {
+            "units_with_every_time": complete,
+            "units_with_some_times": partial,
+            "units_missing_value": len(missing_units),
+            "rows_with_missing_value": missing_values,
+        }
+    summary = _base_summary(design, data, rows_by_unit, missing_ids, unknown_units)
+    summary["levels"] = list(within.levels)
+    summary["units_with_missing_time_points"] = len(gaps)
+    summary["rows_per_level"] = {
+        lv: sum(len(per_level.get(lv, [])) for per_level in cells.values()) for lv in within.levels
+    }
+    if len(design.factors) == 2:
+        summary["declared_units_per_level"] = {
+            design.factors[1].name: design.level_counts()[design.factors[1].name]
+        }
+    summary["outcomes"] = outcomes
+    return issues, summary
+
+
 def validate_data(design: ExperimentDesign, data: MappedData) -> tuple[list[DesignIssue], dict]:
     """Check the dataset rows against the declared units, levels, pairs and assignments."""
+    if design.design_type is DesignType.REPEATED_MEASURES and design.factors:
+        return _repeated_measures(design, data)
     if design.design_type is DesignType.MEASURED_VARIABLES:
         return _measured_variables(design, data)
     if design.design_type is DesignType.TWO_FACTOR and len(design.factors) == 2:

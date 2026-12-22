@@ -740,6 +740,21 @@ msgstr ""
 
 #: design_view.py
 #, python-brace-format
+msgid " · treatment {treatment_name} ({n_levels} levels){reference}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid " · {n_groups} treatments"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "; {name}: "
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
 msgid "<span style='color:{colour}'><b>{text}</b></span> (validated {created_at})"
 msgstr ""
 
@@ -785,6 +800,10 @@ msgid "Each unit was assigned to one group independently of the others and measu
 msgstr ""
 
 #: design_view.py
+msgid "Each unit was measured once at each time or condition, received at most one treatment, and the units are independent of one another (technical repeats are already summarised per unit)"
+msgstr ""
+
+#: design_view.py
 msgid "Each unit was measured once on each variable, and the units are independent of one another (no unit is a repeated or technical measurement of another)"
 msgstr ""
 
@@ -827,6 +846,10 @@ msgstr ""
 #: design_view.py
 #, python-brace-format
 msgid "Mapped to {dataset}: unit ID ← {unit}; {pair}{measured} ← {outcomes}"
+msgstr ""
+
+#: design_view.py
+msgid "Measured at"
 msgstr ""
 
 #: design_view.py
@@ -891,11 +914,31 @@ msgid "Reference level (second)"
 msgstr ""
 
 #: design_view.py
+msgid "Reference treatment"
+msgstr ""
+
+#: design_view.py
+msgid "Repeated measures: each unit measured at several times or conditions"
+msgstr ""
+
+#: design_view.py
 msgid "Replicate role"
 msgstr ""
 
 #: design_view.py
 msgid "Second factor column"
+msgstr ""
+
+#: design_view.py
+msgid "Time or condition column"
+msgstr ""
+
+#: design_view.py
+msgid "Treatment / unit"
+msgstr ""
+
+#: design_view.py
+msgid "Treatment levels"
 msgstr ""
 
 #: design_view.py
@@ -948,7 +991,15 @@ msgid "unit IDs and the two factors"
 msgstr ""
 
 #: design_view.py
+msgid "unit IDs and times or conditions"
+msgstr ""
+
+#: design_view.py
 msgid "unit IDs, pair IDs and conditions"
+msgstr ""
+
+#: design_view.py
+msgid "unit IDs, times or conditions, and treatments"
 msgstr ""
 
 #: design_view.py
@@ -993,7 +1044,17 @@ msgstr ""
 
 #: design_view.py
 #, python-brace-format
+msgid "{name} · repeated measures · {units} {role}, each measured at {time_name}: {levels}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
 msgid "{name} · two crossed factors · {units} {role} in {n_levels_a} × {n_levels_b} combinations of {a_name} and {b_name}"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
+msgid "{text}, each measured at {n_levels} values of {time_name} ({levels}). Independent units: {independent_units}; the measurements of a unit are never counted as separate units"
 msgstr ""
 
 #: design_view.py
@@ -1033,6 +1094,11 @@ msgstr ""
 
 #: design_view.py
 #, python-brace-format
+msgid "{units} · repeated measures at {n_levels} {time_name} values"
+msgstr ""
+
+#: design_view.py
+#, python-brace-format
 msgid "{units} · {groups} groups"
 msgstr ""
 
@@ -1067,6 +1133,10 @@ msgstr ""
 
 #: design_view.py inspector.py
 msgid "Units"
+msgstr ""
+
+#: design_view.py measures_dialog.py
+msgid "Treatment column (optional)"
 msgstr ""
 
 #: export_dialog.py
@@ -2432,6 +2502,10 @@ msgid "Stored type before"
 msgstr ""
 
 #: inspector.py
+msgid "Times missing (unit: times)"
+msgstr ""
+
+#: inspector.py
 #, python-brace-format
 msgid "Two-way ANOVA ({kind} sums of squares)"
 msgstr ""
@@ -2442,6 +2516,14 @@ msgstr ""
 
 #: inspector.py
 msgid "Units with a repeat missing"
+msgstr ""
+
+#: inspector.py
+msgid "Units with a time missing"
+msgstr ""
+
+#: inspector.py
+msgid "Units without a summary (missing)"
 msgstr ""
 
 #: inspector.py
@@ -3191,6 +3273,10 @@ msgid "Showing the matching rows only: a view, nothing is changed"
 msgstr ""
 
 #: main_window.py
+msgid "Summary &Measures…"
+msgstr ""
+
+#: main_window.py
 msgid "The Kruskal–Wallis test cannot be started"
 msgstr ""
 
@@ -3445,6 +3531,137 @@ msgstr ""
 msgid "Check"
 msgstr ""
 
+#: measures_dialog.py
+msgid "Area under the curve (trapezoid rule)"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Choose the summary measure."
+msgstr ""
+
+#: measures_dialog.py
+msgid "Choose the unit, time and value columns."
+msgstr ""
+
+#: measures_dialog.py
+msgid "Choose what happens when a time is missing."
+msgstr ""
+
+#: measures_dialog.py
+msgid "Each unit's measurements over time become one value, such as the area under its curve. The values can then be compared between treatments with a Release 1 test. Choose the measure before looking at the results."
+msgstr ""
+
+#: measures_dialog.py
+msgid "Leave the summary missing when any time is missing"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Maximum"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Range from"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Range to"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Slope (least squares)"
+msgstr ""
+
+#: measures_dialog.py
+#, python-brace-format
+msgid "Summary Measures · {dataset_name}"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Summary measure"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Time"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Time column"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Time of the maximum"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Unit column"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Use the times that have a value; their number is kept beside the summary (the area still needs both ends of the range)"
+msgstr ""
+
+#: measures_dialog.py
+msgid "Value at a chosen time"
+msgstr ""
+
+#: measures_dialog.py
+msgid "When a time is missing"
+msgstr ""
+
+#: measures_dialog.py
+msgid "a time that was measured"
+msgstr ""
+
+#: measures_dialog.py
+msgid "first time measured"
+msgstr ""
+
+#: measures_dialog.py
+msgid "last time measured"
+msgstr ""
+
+#: measures_dialog.py
+msgid "maximum"
+msgstr ""
+
+#: measures_dialog.py
+msgid "slope"
+msgstr ""
+
+#: measures_dialog.py
+msgid "time of maximum"
+msgstr ""
+
+#: measures_dialog.py
+msgid "value at"
+msgstr ""
+
+#: measures_dialog.py
+#, python-brace-format
+msgid "{dataset_name} (summary per unit)"
+msgstr ""
+
+#: measures_dialog.py
+#, python-brace-format
+msgid "{measure} needs times stored as numbers; {time_name} holds text."
+msgstr ""
+
+#: measures_dialog.py repeats_dialog.py
+msgid "Summary column name"
+msgstr ""
+
+#: measures_dialog.py transform_dialogs.py units_dialog.py
+msgid "Create Dataset"
+msgstr ""
+
+#: measures_dialog.py transform_dialogs.py units_dialog.py
+msgid "New dataset name"
+msgstr ""
+
+#: measures_dialog.py units_dialog.py
+msgid "Value column"
+msgstr ""
+
 #: own_colours.py
 msgid "Add a colour"
 msgstr ""
@@ -3629,10 +3846,6 @@ msgstr ""
 #: repeats_dialog.py
 #, python-brace-format
 msgid "Summarise Technical Repeats · {dataset_name}"
-msgstr ""
-
-#: repeats_dialog.py
-msgid "Summary column name"
 msgstr ""
 
 #: repeats_dialog.py
@@ -4249,14 +4462,6 @@ msgid "{row_count:,} rows checked: {problems} problem(s), {warnings} warning(s),
 msgstr ""
 
 #: transform_dialogs.py units_dialog.py
-msgid "Create Dataset"
-msgstr ""
-
-#: transform_dialogs.py units_dialog.py
-msgid "New dataset name"
-msgstr ""
-
-#: transform_dialogs.py units_dialog.py
 msgid "Value"
 msgstr ""
 
@@ -4325,10 +4530,6 @@ msgstr ""
 
 #: units_dialog.py
 msgid "Unit column name"
-msgstr ""
-
-#: units_dialog.py
-msgid "Value column"
 msgstr ""
 
 #: units_dialog.py

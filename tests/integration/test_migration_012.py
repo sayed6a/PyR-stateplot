@@ -35,7 +35,7 @@ def test_schema_11_project_upgrades_and_keeps_every_row(schema_11_project):
         insert_kind(root, "units_from_columns")  # schema 11 does not know the new kind
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [12]
+    assert projects.migrate_project(root) == [12, 13]
     assert len(list((root / "backups").glob("*schema-v11.sqlite"))) == 1
     assert projects.inspect_project(root).ok
     assert {t: rows(root, f"SELECT * FROM {t} ORDER BY 1") for t in TABLES} == before

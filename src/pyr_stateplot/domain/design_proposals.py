@@ -195,8 +195,8 @@ def propose_design(
         rows_by_unit,
         len(unit_values),
         "an independent-groups design expects one row per unit",
-        "If these are repeated measurements, wait for repeated-measures designs; if the "
-        "rows are duplicates, correct the data.",
+        "If these are measurements of each unit at several times or conditions, choose a "
+        "repeated-measures design; if the rows are duplicates, correct the data.",
     )
     design = ExperimentDesign(
         name=name,
@@ -253,9 +253,10 @@ def propose_paired_design(
                     f"{factor_name} value ({shown(repeated)}); a paired design expects one "
                     f"measurement of each unit under each condition. They are proposed as "
                     f"{len(rows_by_unit)} units, not {len(unit_values)} measurements",
-                    "If these are technical replicates or repeated measurements, they need a "
-                    "design that represents them (not yet supported); if the rows are "
-                    "duplicates, correct the data.",
+                    "Measurements at several times need a repeated-measures design. Technical "
+                    "repeats must first be summarised per unit by a recorded step (Data › "
+                    "Summarise Technical Repeats, for repeats laid out in columns); if the rows "
+                    "are duplicates, correct the data.",
                     units=tuple(repeated[:EXAMPLES]),
                 )
             )
@@ -388,6 +389,87 @@ def propose_measured_variables_design(
         design_type=DesignType.MEASURED_VARIABLES,
         factors=(),
         units=tuple(UnitDeclaration(label, ()) for label in rows_by_unit),
+        unit_type=unit_type,
+        replicate_role=replicate_role,
+    )
+    return _finish(design, issues, len(unit_values))
+
+
+# -------------------------------------------------------------- repeated measures
+def _ordered_times(values: Sequence[object]) -> tuple[str, ...]:
+    """Levels of the time or condition column: by value when every value is a number,
+    otherwise in the order they first appear."""
+    present = [v for v in values if text_value(v) is not None]
+    numeric = bool(present) and all(
+        isinstance(v, int | float) and not isinstance(v, bool) for v in present
+    )
+    if numeric:
+        ordered = sorted(dict.fromkeys(present), key=float)
+        return tuple(dict.fromkeys(text_value(v) or "" for v in ordered))
+    return tuple(dict.fromkeys(text_value(v) or "" for v in present))
+
+
+def propose_repeated_measures_design(
+    name: str,
+    unit_values: Sequence[object],
+    time_name: str,
+    time_values: Sequence[object],
+    *,
+    treatment: tuple[str, Sequence[object]] | None = None,
+    expected_levels: Sequence[str] | None = None,
+    reference_level: str | None = None,
+    unit_type: str = "experimental unit",
+    replicate_role: str = "independent experimental unit",
+) -> DesignProposal:
+    """Repeated measures: each unit measured at every value of the time or condition column
+    (one row per unit and time), with or without a treatment each unit receives once.
+
+    Units come from the unit column, never from the rows; a unit with two rows at one time
+    is reported, never made into two units or two times.
+    """
+    rows_by_unit, missing_ids = _units(unit_values)
+    levels = _ordered_times(time_values)
+    issues = _missing_ids(missing_ids)
+    repeated: list[str] = []
+    for label, rows in rows_by_unit.items():
+        times = [text_value(time_values[r]) for r in rows]
+        present = [t for t in times if t is not None]
+        if len(present) != len(set(present)):
+            repeated.append(label)
+    if repeated:
+        issues.append(
+            error(
+                "duplicate_measurement",
+                f"{len(repeated)} unit(s) have more than one row at the same {time_name} "
+                f"({shown(repeated)}); the design expects one measurement of each unit at each "
+                f"{time_name}. They are proposed as {len(rows_by_unit)} units",
+                "Technical repeats must first be summarised per unit by a recorded step; if the "
+                "rows are duplicates, correct the data.",
+                units=tuple(repeated[:EXAMPLES]),
+            )
+        )
+    factors = [Factor(time_name, levels, None, FactorKind.WITHIN_UNITS)]
+    seen: dict[str, list[str]] = {}
+    if treatment is not None:
+        treatment_name, treatment_values = treatment
+        treatment_levels, observed = _levels(treatment_values, expected_levels)
+        seen, conflicting, no_level = _between(rows_by_unit, treatment_name, treatment_values)
+        issues += _conflicts(treatment_name, conflicting, no_level, False)
+        issues += _undeclared(treatment_name, observed, treatment_levels)
+        factors.append(Factor(treatment_name, treatment_levels, reference_level))
+    units = [
+        UnitDeclaration(
+            label,
+            tuple((time_name, lv) for lv in levels)
+            + tuple((factors[1].name, lv) for lv in seen.get(label, []) if treatment),
+        )
+        for label in rows_by_unit
+    ]
+    design = ExperimentDesign(
+        name=name,
+        design_type=DesignType.REPEATED_MEASURES,
+        factors=tuple(factors),
+        units=tuple(units),
         unit_type=unit_type,
         replicate_role=replicate_role,
     )

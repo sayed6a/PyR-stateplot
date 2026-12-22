@@ -45,6 +45,7 @@ SHIPPED = [
     (10, "several_designs_per_dataset"),
     (11, "summarise_repeats"),
     (12, "units_from_columns"),
+    (13, "summary_measures"),
 ]
 
 SRC = Path(__file__).resolve().parents[2] / "src"

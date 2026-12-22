@@ -22,6 +22,7 @@ from pyr_stateplot.domain.design_proposals import (
     propose_design,
     propose_measured_variables_design,
     propose_paired_design,
+    propose_repeated_measures_design,
     propose_two_factor_design,
 )
 from pyr_stateplot.domain.errors import InvalidDesignError, ProjectError
@@ -179,6 +180,44 @@ class ExperimentService:
         values = self._read(datasets, version, [unit_column_id])
         return propose_measured_variables_design(
             name, values[unit_column_id], unit_type=unit_type, replicate_role=replicate_role
+        )
+
+    def propose_repeated_measures_design(
+        self,
+        session: ProjectSession,
+        dataset_version_id: str,
+        unit_column_id: str,
+        time_column_id: str,
+        *,
+        name: str,
+        treatment_column_id: str | None = None,
+        expected_levels: list[str] | None = None,
+        reference_level: str | None = None,
+        unit_type: str = "experimental unit",
+        replicate_role: str = "independent experimental unit",
+    ) -> DesignProposal:
+        """Units measured at several times or conditions, with or without a treatment."""
+        _, datasets = self._stores(session)
+        version = datasets.get_version(dataset_version_id)
+        ids = [unit_column_id, time_column_id]
+        ids += [treatment_column_id] if treatment_column_id else []
+        values = self._read(datasets, version, ids)
+        treatment = None
+        if treatment_column_id:
+            treatment = (
+                self._column_name(version, treatment_column_id),
+                values[treatment_column_id],
+            )
+        return propose_repeated_measures_design(
+            name,
+            values[unit_column_id],
+            self._column_name(version, time_column_id),
+            values[time_column_id],
+            treatment=treatment,
+            expected_levels=expected_levels,
+            reference_level=reference_level,
+            unit_type=unit_type,
+            replicate_role=replicate_role,
         )
 
     # ---------------------------------------------------------------- creation

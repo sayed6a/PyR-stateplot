@@ -43,6 +43,7 @@ class TransformationKind(StrEnum):
     # M10 (ADR-029)
     SUMMARISE_REPEATS = "summarise_repeats"
     UNITS_FROM_COLUMNS = "units_from_columns"
+    SUMMARY_MEASURES = "summary_measures"
 
 
 @dataclass(frozen=True)

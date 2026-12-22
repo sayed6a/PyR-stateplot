@@ -227,7 +227,7 @@ def test_every_dialog_can_be_used_with_the_keyboard(
     monkeypatch.setattr(QDialog, "exec", lambda self: look(self) or 0)
     for name in ("new", "settings", "export_archive", "import_archive", "new_data_table",
                  "column_details", "change_type", "derive", "filter", "reshape", "summarise",
-                 "units",
+                 "units", "measures",
                  "new_design", "guidance",
                  "descriptives", "compare", "run_anova", "two_way", "kruskal", "correlation",
                  "regression", "dataset_graph"):  # fmt: skip
@@ -246,7 +246,7 @@ def test_every_dialog_can_be_used_with_the_keyboard(
     look(ProjectCheckDialog(window._projects, window.session.root))
     look(window.show_help("guide"))
     look(window.show_help("notices"))
-    assert len(set(shown)) == 29, sorted(set(shown))
+    assert len(set(shown)) == 30, sorted(set(shown))
 
 
 def test_the_ring_follows_the_control_and_yields_to_the_mouse(keys):

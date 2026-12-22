@@ -32,6 +32,7 @@ from pyr_stateplot.domain.operations import (
     MAX_CONDITIONS,
     MAX_EDITS,
     MISSING_OPS,
+    NUMERIC_TIME_MEASURES,
     ORDERING_OPS,
     CellEdit,
     ChangeType,
@@ -41,6 +42,7 @@ from pyr_stateplot.domain.operations import (
     EditCells,
     FilterRows,
     MissingRepeats,
+    MissingTimes,
     Operation,
     RepeatSet,
     RepeatStatistic,
@@ -48,6 +50,8 @@ from pyr_stateplot.domain.operations import (
     ReshapeWider,
     RowCondition,
     SummariseRepeats,
+    SummaryMeasure,
+    SummaryMeasures,
     UnitsFromColumns,
     decode_value,
     encode_value,
@@ -63,6 +67,7 @@ KINDS: dict[type, TransformationKind] = {
     ReshapeLonger: TransformationKind.RESHAPE_LONGER,
     SummariseRepeats: TransformationKind.SUMMARISE_REPEATS,
     UnitsFromColumns: TransformationKind.UNITS_FROM_COLUMNS,
+    SummaryMeasures: TransformationKind.SUMMARY_MEASURES,
     ReshapeWider: TransformationKind.RESHAPE_WIDER,
 }
 
@@ -157,6 +162,8 @@ def plan(operation: Operation, version: DatasetVersionInfo) -> OperationPlan:
         return _plan_summary(operation, columns)
     if isinstance(operation, UnitsFromColumns):
         return _plan_units(operation, columns)
+    if isinstance(operation, SummaryMeasures):
+        return _plan_measures(operation, columns)
     return _plan_wider(operation, columns)
 
 
@@ -572,6 +579,137 @@ def _plan_units(operation: UnitsFromColumns, columns: _Columns) -> OperationPlan
     )
 
 
+MEASURE_TEXT = {
+    SummaryMeasure.VALUE_AT: "value at {at}",
+    SummaryMeasure.MAXIMUM: "maximum",
+    SummaryMeasure.TIME_OF_MAXIMUM: "time of the maximum (the earliest, when tied)",
+    SummaryMeasure.AREA: "area under the curve (trapezoid rule)",
+    SummaryMeasure.SLOPE: "least-squares slope",
+}
+
+
+def count_column(name: str) -> str:
+    return f"{name} (times used)"
+
+
+def _range_text(start: float | None, end: float | None) -> str:
+    if start is None and end is None:
+        return "every time measured"
+    low = "the first time" if start is None else f"{start:g}"
+    high = "the last time" if end is None else f"{end:g}"
+    return f"{low} to {high}"
+
+
+def measures_text(parameters: dict[str, Any]) -> str:
+    """How each unit was summarised, in words for the inspector and the report."""
+    measure = SummaryMeasure(parameters.get("measure", SummaryMeasure.MAXIMUM))
+    what = MEASURE_TEXT[measure].format(at=parameters.get("at"))
+    text = f"the {what} of each unit's measurements"
+    if measure is not SummaryMeasure.VALUE_AT:
+        text += f" over {_range_text(parameters.get('start'), parameters.get('end'))}"
+    if parameters.get("missing") == MissingTimes.REQUIRE_ALL:
+        return text + "; a unit missing any time has no summary"
+    if measure is SummaryMeasure.AREA:
+        return text + "; the times with a value were used, and both ends of the range are needed"
+    return text + "; the times with a value were used, and their number kept"
+
+
+def _plan_measures(operation: SummaryMeasures, columns: _Columns) -> OperationPlan:
+    name = validate_dataset_name(operation.dataset_name)
+    unit = columns.get(operation.unit_column_id, "unit column")
+    time = columns.get(operation.time_column_id, "time column")
+    value = columns.get(operation.value_column_id, "value column")
+    group = (
+        None
+        if operation.group_column_id is None
+        else columns.get(operation.group_column_id, "treatment column")
+    )
+    chosen = [unit, time, value, *([group] if group else [])]
+    if len({c.column_id for c in chosen}) != len(chosen):
+        _refuse("Choose different columns for the units, times, values and treatment")
+    try:
+        measure, missing = SummaryMeasure(operation.measure), MissingTimes(operation.missing)
+    except ValueError:
+        _refuse("Choose a summary measure and what happens when a time is missing")
+    if value.data_type not in NUMERIC_TYPES:
+        _refuse(f"{value.name!r} does not hold numbers, so it cannot be summarised")
+    numeric_time = time.data_type in NUMERIC_TYPES
+    if measure in NUMERIC_TIME_MEASURES and not numeric_time:
+        _refuse(
+            f"The {MEASURE_TEXT[measure].split(' (')[0]} needs times stored as numbers; "
+            f"{time.name!r} holds {time.data_type}",
+            action="Change the column type to a number, or choose the value at a time or the "
+            "maximum.",
+        )
+    if measure is SummaryMeasure.VALUE_AT:
+        if operation.at is None or (isinstance(operation.at, str) and not operation.at.strip()):
+            _refuse("Choose the time at which the value is taken")
+        if operation.start is not None or operation.end is not None:
+            _refuse("The value at one time has no range")
+    elif operation.at is not None:
+        _refuse("Only the value at a time takes a time")
+    for bound in (operation.start, operation.end):
+        if bound is not None and (
+            isinstance(bound, bool)
+            or not isinstance(bound, int | float)
+            or not math.isfinite(bound)
+        ):
+            _refuse("The range must be finite numbers")
+    if (operation.start is not None or operation.end is not None) and not numeric_time:
+        _refuse("A range needs times stored as numbers")
+    if operation.start is not None and operation.end is not None:
+        if operation.start >= operation.end:
+            _refuse("The range must start before it ends")
+    summary_to = operation.summary_to.strip()
+    if not summary_to:
+        _refuse("Name the summary column")
+    names = [unit.name, *([group.name] if group else []), summary_to, count_column(summary_to)]
+    folded = [n.casefold() for n in names]
+    if len(set(folded)) != len(folded):
+        _refuse(f"The name {summary_to!r} is already taken; choose another")
+    if measure in (SummaryMeasure.VALUE_AT, SummaryMeasure.MAXIMUM):
+        level, unit_text = value.measurement_level, value.unit
+    elif measure is SummaryMeasure.TIME_OF_MAXIMUM:
+        level, unit_text = time.measurement_level, time.unit
+    elif measure is SummaryMeasure.AREA:
+        level = None
+        unit_text = f"{value.unit}·{time.unit}" if value.unit and time.unit else None
+    else:
+        level = MeasurementLevel.INTERVAL
+        unit_text = f"{value.unit}/{time.unit}" if value.unit and time.unit else None
+    words = measures_text(
+        {"measure": measure, "missing": missing, "at": operation.at,
+         "start": operation.start, "end": operation.end}
+    )  # fmt: skip
+    described = f"{words[0].upper()}{words[1:]} ({value.name} by {time.name})"
+    specs = [_spec(unit, 0, role=ColumnRole.EXPERIMENTAL_UNIT_ID, limits=None)]
+    origins: list[str | None] = [unit.column_id]
+    if group is not None:
+        specs.append(_spec(group, 1, role=ColumnRole.GROUP, limits=None))
+        origins.append(group.column_id)
+    specs.append(
+        ColumnSpec(
+            len(specs), summary_to, DataType.FLOAT64, ColumnRole.OUTCOME, level, unit_text,
+            described[:MAX_DESCRIPTION_LENGTH],
+        )
+    )  # fmt: skip
+    origins.append(None)
+    specs.append(
+        ColumnSpec(
+            len(specs), count_column(summary_to), DataType.INT64, None, MeasurementLevel.RATIO,
+            description=f"Times with a value used for {summary_to}",
+        )
+    )  # fmt: skip
+    origins.append(None)
+    return OperationPlan(
+        TransformationKind.SUMMARY_MEASURES,
+        _checked(specs),
+        tuple(origins),
+        _note(operation.note),
+        name,
+    )
+
+
 def summary_text(parameters: dict[str, Any]) -> str:
     """How the repeats were summarised, in words for the inspector and the report."""
     statistic = "median" if parameters.get("statistic") == RepeatStatistic.MEDIAN else "mean"
@@ -638,6 +776,20 @@ def to_parameters(operation: Operation) -> dict[str, Any]:
                 {"column_id": c.column_id, "op": str(c.op), "value": encode_value(c.value)}
                 for c in operation.conditions
             ],
+        }
+    if isinstance(operation, SummaryMeasures):
+        return {
+            "unit_column_id": operation.unit_column_id,
+            "time_column_id": operation.time_column_id,
+            "value_column_id": operation.value_column_id,
+            "group_column_id": operation.group_column_id,
+            "measure": str(operation.measure),
+            "missing": str(operation.missing),
+            "summary_to": operation.summary_to,
+            "dataset_name": operation.dataset_name,
+            "at": operation.at,
+            "start": operation.start,
+            "end": operation.end,
         }
     if isinstance(operation, UnitsFromColumns):
         return {
@@ -761,6 +913,22 @@ def from_parameters(
             p["dataset_name"],
             note,
         )
+    if kind is TransformationKind.SUMMARY_MEASURES:
+        return SummaryMeasures(
+            source,
+            p["unit_column_id"],
+            p["time_column_id"],
+            p["value_column_id"],
+            p.get("group_column_id"),
+            SummaryMeasure(p["measure"]),
+            MissingTimes(p["missing"]),
+            p["summary_to"],
+            p["dataset_name"],
+            p.get("at"),
+            p.get("start"),
+            p.get("end"),
+            note,
+        )
     if kind is TransformationKind.SUMMARISE_REPEATS:
         return SummariseRepeats(
             source,
@@ -785,4 +953,5 @@ def describe(kind: TransformationKind) -> str:
         TransformationKind.RESHAPE_WIDER: "Reshaped long to wide",
         TransformationKind.SUMMARISE_REPEATS: "Technical repeats summarised",
         TransformationKind.UNITS_FROM_COLUMNS: "One row per unit",
+        TransformationKind.SUMMARY_MEASURES: "Summary measure per unit",
     }[kind]

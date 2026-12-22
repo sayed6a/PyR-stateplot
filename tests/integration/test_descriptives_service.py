@@ -211,6 +211,19 @@ def planner(analyses, session, ids, method):
     return analyses.plan_comparison(session, *ids, method=str(method))
 
 
+def repeated(session, tmp_path):
+    from tests.integration.test_repeated_measures_design import (
+        create,
+        growth,
+        growth_rows,
+        propose,
+    )
+
+    version, ids = growth(session, tmp_path, growth_rows())
+    info, _ = create(session, version, ids, propose(session, version, ids))
+    return info.experiment_id, version.dataset_version_id
+
+
 def test_no_offered_method_is_refused_by_its_own_planner(project, tmp_path):
     projects, root = project
     analyses = stub_service()
@@ -221,6 +234,7 @@ def test_no_offered_method_is_refused_by_its_own_planner(project, tmp_path):
             validated(session, paired(session, tmp_path, drop_last=False)[:2]),
             crossed(session, tmp_path)[:2],
             plots(session, tmp_path)[:2],
+            repeated(session, tmp_path),
         ]
         seen, offered = set(), set()
         for ids in designs:

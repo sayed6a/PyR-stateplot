@@ -1,0 +1,109 @@
+# ADR-030 — Repeated measures, summary measures and their graphs (M11)
+
+- **Status:** Slices 1 and 2 accepted and implemented (2026-12-22, on macOS; not yet run by the automatic tests on Windows; not reviewed by the owner). Slices 3 and 4 proposed.
+- **Date:** 2026-12-22
+- **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` §3 and §5 (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs and pseudoreplication), ADR-024 (guided rules), ADR-025 (Graph Studio), ADR-029 (typed tables, technical repeats); PRD v1.0 §7.3, §8.1, §9.4
+
+## Context
+
+A time course or growth curve measures each unit several times. In Release 1 such a table can only be refused: every design expects one row per unit, or two rows per unit in a same-unit paired design, and extra rows are reported as errors so that they are never counted as extra units. M11 adds a design that represents the repeated measurements. It then offers the analysis that is valid with the Release 1 methods: a summary measure per unit (such as the area under the curve), followed by a Release 1 test between groups (Matthews et al., 1990, summary measures; the citation is to be catalogued before the slice is accepted). Mixed models follow in M12.
+
+## Plan
+
+| Slice | Content |
+|---|---|
+| 1 | **The repeated-measures design.** A new design type, `repeated_measures`: one within-unit factor (time or condition, two or more levels, in a stated order), with or without one between-unit factor (treatment). Checks: one row per unit at each level (more rows are errors, never extra units); the between-unit level is the same on every row of a unit; missing time points are warnings, counted and listed, never filled in. New Design offers it, proposed from a unit column, a time or condition column and an optional group column. The analysis commands of Release 1 refuse the design and say why, pointing to summary measures. |
+| 2 | **Summary measures**, as a recorded transformation that makes a new dataset with one row per unit: the value at a chosen time, the maximum, the time of the maximum, the area under the curve by the trapezoid rule, and the least-squares slope over a chosen range. The treatment of missing time points is chosen, never preset, and recorded. The output has unit, group and outcome roles, so a Release 1 design and test follow. A migration adds the transformation kind. |
+| 3 | **Graphs.** Individual curves, one line per unit, coloured by group, drawn from the dataset and the design (no statistics). Mean ± SD, SEM or 95% CI over time, drawn only from a stored descriptive analysis of the repeated-measures design. |
+| 4 | **The design assistant for imported tables**: questions in words (what is one unit? which column says the group? are there several readings per unit, and at what?) that lead to one of the designs, or to the steps of ADR-029 first. The M11 exit gate. |
+
+**Exit gate** (from the approved proposal): the owner's growth-curve layout analysed through the area under the curve and a Release 1 test, with graphs drawn only from stored results. Until the owner allows the use of their data (proposal §6, item 5), the gate runs on synthetic data in the same layout and says so.
+
+## Decisions — slice 1: the repeated-measures design
+
+1. **A new design type, `repeated_measures`**, with one within-unit factor (time or condition) and an optional between-unit factor (treatment): one or two factors, in that order, of those kinds. The independent units are the units, never the rows.
+2. **The times are taken from the data, in order.** New Design proposes the design from a unit column, a time or condition column and an optional treatment column. The levels are ordered as numbers when every value is a number, otherwise in the order they first appear. They are shown but not typed.
+3. **Checks of the data** (`design_data`). Two rows of one unit at one time are an error ("never counted as extra units or times"). A unit with two treatments is an error, as in the other designs. A unit missing a time is a warning that lists the units and their missing times, says that nothing is filled in, and says that a summary or analysis must state how they are handled. The summary counts the rows per time, the units per treatment, and, per outcome, the units with every time, with some times and with no value.
+4. **The Release 1 analyses refuse the design** (code `design_repeated_measures`). They say that the rows are repeated measurements of the same units and point to Data › Summary Measures. Descriptive statistics also refuse it for now; slice 3 adds them by time and treatment.
+5. **Guidance** (rules version 3): a new first rule, G00, gives no recommendation for a repeated-measures design. It names the summary-measure route and the mixed models of M12.
+6. **One unit only** gives a warning, as in the paired design.
+
+## Decisions — slice 2: summary measures
+
+1. **A new transformation, `summary_measures`** (Data › Summary Measures…). It makes a new dataset with one row per unit: the unit column (experimental-unit role), the treatment column when one is named (group role), the summary (decimal, outcome role) and "<name> (times used)", the number of times with a value that the summary used. Migration 013 adds the kind to the list of known kinds (a trigger replaced; no row changes).
+2. **Five measures:**
+   - the value at a chosen time (that time must have been measured);
+   - the maximum;
+   - the time of the maximum (the earliest time when the maximum is reached more than once);
+   - the area under the curve by the trapezoid rule;
+   - the least-squares slope of value on time.
+   The area and the slope need times stored as numbers; with text times (conditions), only the value at a time and the maximum are allowed. The area, the slope, the maximum and its time can be limited to a range of times.
+3. **The times used** are the distinct times measured anywhere in the column within the range, so every unit is judged against the same times.
+4. **Missing times are chosen, never preset**, and the dialog does not run until the choice is made. There are two choices:
+   - leave the summary missing when any time is missing;
+   - use the times that have a value, with their number kept beside the summary.
+   The area is never extrapolated: with either choice, a unit with no value at the first or last time of the range has no area. The slope needs two times with a value. A unit with no value at a chosen time has no value at that time. The units with missing times and their times (the first 1,000 units) are recorded, shown in the inspector and counted in the report.
+5. **Nothing is averaged or filled in.** The step stops and names the rows when:
+   - a row has no unit or no time;
+   - a unit has two rows at one time;
+   - a unit has two treatments, or none.
+6. **Arithmetic** with `math.fsum`, so the result does not depend on row order. The values are checked against NumPy (`trapezoid`, `polyfit`) and by hand.
+7. **Where it is shown:**
+   - The summary column's description names the measure, the range, the missing-time rule, the value column and the time column.
+   - The inspector shows the summary, the units with a time missing, the units without a summary and the missing times.
+   - The report's provenance table says "Summary measure per unit from … ; the area under the curve (trapezoid rule) of each unit …; k unit(s) without a summary". The methods can therefore name the measure.
+   - The new dataset proposes a Release 1 design (unit, group, outcome), so a Welch or Kruskal–Wallis comparison follows.
+8. **The measure should be chosen before the results are seen.** The dialog says so. The reason field records why it was chosen.
+
+### Adaptations and evidence gaps in slices 1 and 2
+- **Citation.** The summary-measures approach is catalogued as Matthews, Altman, Campbell and Royston (1990), BMJ 300:230–235, doi:10.1136/bmj.300.6719.230 (`docs/research/open_access_sources.json`, `method_sources_2026_12_22`). Only the abstract and metadata could be read, so the entry is marked abstract only. The rules below are this project's choices and are not confirmed from that source:
+  - the trapezoid rule;
+  - the other four measures;
+  - the missing-time rules;
+  - no extrapolation;
+  - the earliest maximum;
+  - choosing the measure in advance.
+  They need a full-text check and scientific review before the feature can be marked Verified.
+- **Slice 1 is shown with slice 2.** The refusals of slice 1 point to Summary Measures, so the two slices are committed together.
+- **Numeric times.** The design does not store whether times are numbers. The summary step reads the column type, so a time column stored as text must be changed to a number (Data › Change Column Type) before an area or slope.
+- **One summary per step.** Several measures, or several outcome columns, need one step each.
+
+## Open points
+
+- Slice 3: descriptive statistics by time and treatment, so that mean ± SD, SEM or CI curves can be drawn from stored results.
+- The full text of Matthews et al. (1990), or another source on summary measures with a readable licence, is needed to confirm the adaptations above.
+
+## Tests
+
+- Slice 1: `tests/integration/test_repeated_measures_design.py` covers:
+  - a proposal with and without a treatment, with times ordered as numbers;
+  - missing times as a warning with the counts per time and per outcome;
+  - two rows at one time as an error;
+  - a unit with two treatments;
+  - the structure (factor kinds and count, one unit, independence);
+  - the refusal of seven analyses, each naming summary measures except regression;
+  - the facts given to the guided rules.
+
+  `tests/ui/test_repeated_measures_ui.py` covers New Design:
+  - pointing a growth table to the design;
+  - proposing it with and without a treatment;
+  - the reference treatment;
+  - the panel title, the unit tree and the experiment list. `tests/unit/test_guidance_rules.py` covers G00 and every combination of answers with a repeated-measures design. Fifteen planted faults in the domain checks, the proposal, the analysis gates, the guidance and the design panel were each caught.
+- Slice 2: `tests/integration/test_summary_measures.py` (18 tests) covers:
+  - the area with the times present: 720, 642, none (no value at the first time), 575;
+  - the area requiring every time;
+  - the maximum, the earliest time of the maximum and the value at a time;
+  - the slope against `np.polyfit` and 340/56;
+  - a range;
+  - refusals of choices that do not summarise and of rows that do not fit, each storing nothing;
+  - text times;
+  - the record and reproduction;
+  - going on to a Welch plan.
+
+  The tolerance is relative 1e-12, fixed before comparing. Other files:
+  - `tests/integration/test_migration_013.py`: a schema 12 project refuses the kind, upgrades with a backup and keeps every row.
+  - `tests/integration/test_reports.py`: the provenance names the measure, the units without a summary and the reason.
+  - `tests/unit/test_operations_domain.py`: the parameters rebuild the step.
+  - `tests/ui/test_measures_dialog.py`: columns preselected by role, refusals until a measure and a missing-time rule are chosen, the dataset made, the inspector rows, and New Design preselecting unit, group and outcome.
+
+  Sixteen planted faults in the calculations, the checks, the plan and the dialog were each caught. All tests use synthetic data; this is not real-data validation.

@@ -36,11 +36,12 @@
 - **Never from the data's values:** the rules never see an outcome value, a normality or variance test or a p-value. Testing assumptions on the same data and then choosing distorts error rates (`rasch-2011`, `zimmerman-2004`).
 - **Cautions from counts only:** missing values, groups with fewer than two units, an invalid design, and, for the rank tests of two conditions, the smallest two-sided p-value the group sizes allow without ties (2 / C(n₁ + n₂, n₁), or 2 / 2ⁿ for pairs). If that is above 0.05, the test could never fall below 0.05, whatever the data.
 
-### The rules (version 2)
-Checked in this order; the first that applies decides.
+### The rules (version 3)
+Checked in this order; the first that applies decides. Version 3 (M11, ADR-030) adds `G00`.
 
 | Rule | When | Recommended | Alternatives |
 |---|---|---|---|
+| `G00` | a repeated-measures design, any aim | none: reduce to a summary measure per unit first | none |
 | `G01` | describe, any design | Descriptive statistics | none |
 | `G02` | several measurements per unit, clusters, more than two repeated conditions, or blocks | none: not available | descriptives |
 | `G03` | the outcome is not stated | none: needs an answer | descriptives |

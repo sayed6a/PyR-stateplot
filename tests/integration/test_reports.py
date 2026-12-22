@@ -35,6 +35,7 @@ from pyr_stateplot.domain.operations import (
     RepeatSet,
     RepeatStatistic,
     SummariseRepeats,
+    SummaryMeasure,
     UnitsFromColumns,
 )
 from pyr_stateplot.domain.report import BlockKind, ReportBlock, ReportSpec, replace_block
@@ -261,6 +262,34 @@ def test_the_sources_say_how_units_were_made_from_cells(project):
     made = dict(data.rows)["Units, version 1"]
     assert "One row per unit from Reference version 1" in made
     assert "each filled cell made one unit; 0 blank cell(s) were not units" in made
+
+
+def test_the_sources_say_which_summary_measure_was_used(project, tmp_path):
+    from tests.fixtures.demo import import_csv
+    from tests.integration.test_measured_variables_design import write
+    from tests.integration.test_summary_measures import ROWS, operation
+
+    session, datasets = project.session, project.reports._datasets
+    curves = import_csv(session, write(tmp_path / "c.csv", "chick,day,diet,weight", ROWS), "C")
+    made_version = datasets.transform(
+        session, operation(curves, SummaryMeasure.AREA, note="planned before the study")
+    )
+    ids = {c.name: c.column_id for c in made_version.columns}
+    graph = project.graphs.save(
+        session, "AUC",
+        project.graphs.spec_from_dataset(
+            session, made_version.dataset_version_id, ids["diet"], ids["Weight summary"]
+        ),
+    )  # fmt: skip
+    spec = ReportSpec("T", blocks=(
+        ReportBlock("g", BlockKind.GRAPH, graph_id=graph.graph_id),
+        ReportBlock("r", BlockKind.REPRODUCIBILITY),
+    ))  # fmt: skip
+    resolved = project.reports.resolve(session, spec)
+    data = next(p for p in resolved.parts if isinstance(p, TablePart) and p.title == "Data")
+    made = dict(data.rows)[f"{made_version.dataset_name}, version 1"]
+    assert "4 rows × 4 columns; Summary measure per unit from C version 1; the area under" in made
+    assert "; 1 unit(s) without a summary; reason: planned before the study" in made
 
 
 def test_only_the_chosen_tables_are_shown_and_numbered(project):

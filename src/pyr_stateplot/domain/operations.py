@@ -388,6 +388,52 @@ class UnitsFromColumns:
     note: str | None = None
 
 
+class SummaryMeasure(StrEnum):
+    """One value per unit from its measurements over time (ADR-030)."""
+
+    VALUE_AT = "value_at"  # the value at a chosen time
+    MAXIMUM = "maximum"
+    TIME_OF_MAXIMUM = "time_of_maximum"  # the earliest time at which the maximum occurs
+    AREA = "area"  # area under the curve, trapezoid rule over the range
+    SLOPE = "slope"  # least-squares slope over the range
+
+
+# Measures that use the times as numbers (differences between times).
+NUMERIC_TIME_MEASURES = frozenset(
+    {SummaryMeasure.TIME_OF_MAXIMUM, SummaryMeasure.AREA, SummaryMeasure.SLOPE}
+)
+
+
+class MissingTimes(StrEnum):
+    REQUIRE_ALL = "require_all"  # a unit missing any time in the range has no summary
+    USE_PRESENT = "use_present"  # the times with a value are used (the area needs both ends)
+
+
+@dataclass(frozen=True)
+class SummaryMeasures:
+    """Each unit's measurements over time become one value (ADR-030). A new dataset.
+
+    One row per unit with its treatment (when given), the summary and the number of times
+    used. Two rows of one unit at the same time stop the step: they are never averaged.
+    ``start`` and ``end`` limit the range (None: the first or last time measured);
+    ``at`` is the time of a value-at measure. Nothing is filled in or extrapolated.
+    """
+
+    source_version_id: str
+    unit_column_id: str
+    time_column_id: str
+    value_column_id: str
+    group_column_id: str | None
+    measure: SummaryMeasure
+    missing: MissingTimes
+    summary_to: str
+    dataset_name: str
+    at: float | str | None = None
+    start: float | None = None
+    end: float | None = None
+    note: str | None = None
+
+
 Operation = (
     EditCells
     | ChangeType
@@ -397,5 +443,6 @@ Operation = (
     | ReshapeWider
     | SummariseRepeats
     | UnitsFromColumns
+    | SummaryMeasures
 )
-NEW_DATASET_OPERATIONS = (ReshapeLonger, ReshapeWider, UnitsFromColumns)
+NEW_DATASET_OPERATIONS = (ReshapeLonger, ReshapeWider, UnitsFromColumns, SummaryMeasures)

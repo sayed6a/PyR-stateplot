@@ -18,7 +18,7 @@ from enum import StrEnum
 from pyr_stateplot.domain.dataset import MeasurementLevel
 from pyr_stateplot.domain.experiment import DesignType
 
-RULES_VERSION = 2  # 2 (M10): G08, a measured-variables design with one variable
+RULES_VERSION = 3  # 2 (M10): G08, one variable; 3 (M11): G00, repeated measures
 USUAL_ALPHA = 0.05
 SHOWN = 5
 
@@ -270,6 +270,16 @@ def _two_factor(f: DesignFacts) -> bool:
 
 
 RULES: tuple[Rule, ...] = (
+    Rule(
+        "G00",
+        lambda f, a: f.design_type is DesignType.REPEATED_MEASURES,
+        "Each unit was measured at several times or conditions, so its measurements are not "
+        "independent. The available tests and descriptions would count each measurement as "
+        "a separate unit and overstate the evidence.",
+        next_step="Reduce each unit's measurements to one value with a summary measure (such as "
+        "the area under the curve), make a design from that dataset, and analyse it. Mixed "
+        "models for repeated measures are planned for a later version.",
+    ),
     Rule(
         "G01",
         lambda f, a: a.aim is Aim.DESCRIBE and a.outcome is not OutcomeKind.TIME_TO_EVENT,

@@ -78,7 +78,7 @@ A Groups or X–Y table has no column naming each unit, so before analysis it be
 Data are never overwritten. You can type into the latest version, paste from a spreadsheet, or use the **Data** menu. Each change makes a new version when you save it, and the earlier versions stay.
 
 - **Edit Column Details**: names, roles, units, levels and detection limits.
-- **Change Column Type**, **Calculate New Column**, **Filter Rows**, **Reshape**, **Summarise Technical Repeats**, **One Row per Unit**.
+- **Change Column Type**, **Calculate New Column**, **Filter Rows**, **Reshape**, **Summarise Technical Repeats**, **One Row per Unit**, **Summary Measures**.
 - **Check Data Quality** lists missing values, repeated identifiers, categories spelt in two ways and similar findings. It changes nothing.
 - **Reproduce This Version** repeats the recorded steps and compares the result.
 
@@ -87,6 +87,16 @@ Removing rows needs a reason, which is kept with the new version.
 **Summarise Technical Repeats** is only for repeats of one measurement on the same unit, such as three wells of one sample or a reading taken twice. Tick the repeat columns of a set, name the summary, and choose the mean or the median and what happens when a repeat is missing; nothing is chosen for you. Each set becomes one column with the summary and one with the number of repeats it used, and the step is named in the report. Replicates that are separate units (cultures, animals, plants) are the n of your experiment: do not summarise them.
 
 **One Row per Unit** makes a new dataset from a table with no unit column, such as a Groups or an X–Y table. Each filled cell of the ticked value columns becomes one unit, labelled by its column and row (for example "Group A · row 3"), with its group and its value. Columns you tick on the right, such as X, are repeated beside each value. A blank cell is not a unit: it makes no row, and how many there were and where is kept with the step and named in the report. The unit, group and value columns get their roles, so **Experiment › New Design from Dataset** starts with them chosen. For a table typed in the program, the choices start from the table. Technical repeats must be summarised first; they are not offered as units.
+
+**Summary Measures** turns each unit's measurements over time into one value, in a new dataset with one row per unit. Use it for a growth curve or a time course with one row per unit and time. Choose the unit, time and value columns, and the treatment column if there is one. Then choose one measure:
+
+- the value at a chosen time;
+- the maximum;
+- the time of the maximum (the earliest, if it is reached twice);
+- the area under the curve (trapezoid rule);
+- the slope (least squares).
+
+Choose what happens when a time is missing: either the summary is left missing, or it uses the times that have a value. Nothing is chosen for you. Whichever you choose, the area is never extended past the first or last time measured. The new dataset keeps the number of times used beside each summary. The units with missing times are kept with the step and named in the report. Choose the measure before you look at the results, and give the reason. The area and the slope need times stored as numbers. Two rows of one unit at one time stop the step: they are never averaged. The new dataset has unit, group and outcome roles, so **New Design from Dataset** and a comparison of groups follow.
 
 ## Describing the experiment
 
@@ -101,10 +111,13 @@ One dataset can have several designs, for example one by group for each outcome,
 | **Paired: matched units, one per condition** | Two different units were matched beforehand |
 | **Two crossed factors** | Two factors, with units in each combination |
 | **Measured variables (for correlation and regression)** | Each unit has one or more measured values and no groups. One variable can be described; correlation and regression need two |
+| **Repeated measures: each unit measured at several times or conditions** | A growth curve or time course: one row per unit and time, with or without a treatment that each unit keeps throughout |
 
 **An experimental unit is what was assigned to a condition on its own.** Three readings of one sample are one unit, not three. If ten animals shared two cages, and the cages received the treatment, there are two units. The program counts units and never rows, and stops when a unit appears twice.
 
-Designs with repeated measurements at more than two times, nested samples or blocks are not supported yet. Calculating one value for each unit first, for example its mean, is often a valid way out. Ask a statistician if you are unsure.
+A repeated-measures design counts each unit once, however many times it was measured. A missing time is listed and never filled in. The analyses do not yet run on this design directly. Make one value per unit with **Data › Summary Measures** first, then compare the groups. Mixed models are planned.
+
+Nested samples and blocks are not supported yet. Calculating one value for each unit first, for example its mean, is often a valid way out. Ask a statistician if you are unsure.
 
 ## Analyses
 
@@ -201,5 +214,5 @@ Name the version of PyR stateplot and of R, the method, what one experimental un
 
 - The methods were compared with independent implementations, published examples and certified values where these were available. **They have not yet had an independent scientific review.**
 - The program cannot know whether your design was sound, whether units were really independent, or whether a difference matters in your field.
-- It does not yet offer mixed models, repeated measures beyond pairs, survival analysis, tests for counts or categories, or sample-size planning.
+- It does not yet offer mixed models, analyses of repeated measures other than summary measures, survival analysis, tests for counts or categories, or sample-size planning.
 - It connects to no network and sends nothing. Web addresses in this guide open in your browser only if you click them.

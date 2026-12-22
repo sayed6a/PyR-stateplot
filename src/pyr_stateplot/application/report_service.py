@@ -48,7 +48,7 @@ from pyr_stateplot.domain.graphics import (
     graphic_error,
     graphic_warning,
 )
-from pyr_stateplot.domain.operation_plans import describe, summary_text
+from pyr_stateplot.domain.operation_plans import describe, measures_text, summary_text
 from pyr_stateplot.domain.project import Severity
 from pyr_stateplot.domain.report import (
     ANALYSIS_KINDS,
@@ -529,6 +529,10 @@ class ReportService:
                 )
             if record.kind is TransformationKind.SUMMARISE_REPEATS:  # named in the methods
                 made += "; " + summary_text(record.parameters)
+            if record.kind is TransformationKind.SUMMARY_MEASURES:  # named in the methods
+                made += "; " + measures_text(record.parameters)
+                results = record.parameters.get("results") or {}
+                made += f"; {results.get('units_without_summary', 0)} unit(s) without a summary"
             if record.kind is TransformationKind.UNITS_FROM_COLUMNS:
                 blank = (record.parameters.get("results") or {}).get("blank_cells_left_out", 0)
                 made += f"; each filled cell made one unit; {blank} blank cell(s) were not units"

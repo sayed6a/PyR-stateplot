@@ -108,12 +108,35 @@ DESIGN_CHOICES: list[tuple[str, DesignType, PairingKind | None, str]] = [
             "another (no unit is a repeated or technical measurement of another)"
         ),
     ),
+    (
+        tr("Repeated measures: each unit measured at several times or conditions"),
+        DesignType.REPEATED_MEASURES,
+        None,
+        tr(
+            "Each unit was measured once at each time or condition, received at most one "
+            "treatment, and the units are independent of one another (technical repeats are "
+            "already summarised per unit)"
+        ),
+    ),
 ]
 FACTOR_LABELS = {
     DesignType.INDEPENDENT_GROUPS: tr("Group column"),
     DesignType.PAIRED: tr("Condition column"),
     DesignType.TWO_FACTOR: tr("First factor column"),
     DesignType.MEASURED_VARIABLES: tr("Group column"),  # hidden: this design has no groups
+    DesignType.REPEATED_MEASURES: tr("Time or condition column"),
+}
+SECOND_LABELS = {
+    DesignType.TWO_FACTOR: (
+        tr("Second factor column"),
+        tr("Expected levels (second)"),
+        tr("Reference level (second)"),
+    ),
+    DesignType.REPEATED_MEASURES: (
+        tr("Treatment column (optional)"),
+        tr("Treatment levels"),
+        tr("Reference treatment"),
+    ),
 }
 VARIABLE_ROLES = frozenset({ColumnRole.OUTCOME, ColumnRole.PREDICTOR, ColumnRole.COVARIATE})
 STATUS_TEXT = {
@@ -158,6 +181,26 @@ def proposal_summary(design: ExperimentDesign, rows: int) -> str:
             f"{cell_label(a.name, la, b.name, lb)} {n}"
             for la, row in cells.items()
             for lb, n in row.items()
+        )
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        times = tr(
+            "{text}, each measured at {n_levels} values of {time_name} ({levels}). "
+            "Independent units: {independent_units}; the measurements of a unit are never "
+            "counted as separate units",
+            text=text,
+            n_levels=len(factor.levels),
+            time_name=factor.name,
+            levels=", ".join(factor.levels),
+            independent_units=design.independent_units,
+        )
+        if len(design.factors) < 2:
+            return times
+        treatment = design.factors[1]
+        counts = design.level_counts()[treatment.name]
+        return (
+            times
+            + tr("; {name}: ", name=treatment.name)
+            + ", ".join(f"{level} {n}" for level, n in counts.items())
         )
     if design.pairing is PairingKind.SAME_UNIT:
         return tr(
@@ -327,15 +370,27 @@ class DesignDialog(QDialog):
     def choice(self) -> tuple[str, DesignType, PairingKind | None, str]:
         return DESIGN_CHOICES[self.design_type.currentIndex()]
 
+    @property
+    def repeated(self) -> bool:
+        return self.choice[1] is DesignType.REPEATED_MEASURES
+
     def _show_type_rows(self) -> None:
         _, kind, pairing, statement = self.choice
-        two = kind is DesignType.TWO_FACTOR
+        two = kind in SECOND_LABELS
         for widget in (self.second_column, self.levels_b, self.reference_b):
             self._form.setRowVisible(widget, two)
+        if two:
+            fields = (self.second_column, self.levels_b, self.reference_b)
+            for widget, text in zip(fields, SECOND_LABELS[kind], strict=True):
+                second = self._form.labelForField(widget)
+                if isinstance(second, QLabel):
+                    second.setText(text)
         self._form.setRowVisible(self.pair_column, pairing is PairingKind.MATCHED_UNITS)
         for widget in (self.group_column, self.levels, self.reference, self.outcome_column):
             self._form.setRowVisible(widget, not self.measured)
         self._form.setRowVisible(self.variables, self.measured)
+        self._form.setRowVisible(self.reference, not self.measured and not self.repeated)
+        self.levels.setReadOnly(self.repeated)  # the times come from the data, in order
         label = self._form.labelForField(self.group_column)
         if isinstance(label, QLabel):
             label.setText(FACTOR_LABELS[kind])
@@ -373,6 +428,11 @@ class DesignDialog(QDialog):
         if kind is DesignType.TWO_FACTOR:
             columns.append(self.second_column.currentData())
             what = tr("unit IDs and the two factors")
+        if kind is DesignType.REPEATED_MEASURES:
+            what = tr("unit IDs and times or conditions")
+            if self.second_column.currentData() is not None:
+                columns.append(self.second_column.currentData())
+                what = tr("unit IDs, times or conditions, and treatments")
         if pairing is PairingKind.MATCHED_UNITS:
             columns.append(self.pair_column.currentData())
             what = tr("unit IDs, pair IDs and conditions")
@@ -420,6 +480,20 @@ class DesignDialog(QDialog):
                     name=name,
                     pair_column_id=pair,
                     expected_levels=levels,
+                )
+        elif kind is DesignType.REPEATED_MEASURES:
+            treatment = self.second_column.currentData()
+            treatment_levels = self._expected(self.levels_b)
+
+            def work(_p: object, _c: object) -> DesignProposal:
+                return service.propose_repeated_measures_design(
+                    session,
+                    version_id,
+                    unit,
+                    group,
+                    name=name,
+                    treatment_column_id=treatment,
+                    expected_levels=treatment_levels,
                 )
         elif kind is DesignType.MEASURED_VARIABLES:
 
@@ -502,7 +576,8 @@ class DesignDialog(QDialog):
     def design_and_mapping(self) -> tuple[ExperimentDesign, DatasetMapping]:
         assert self._proposal is not None
         proposed = self._proposal.design
-        references = (self.reference.currentData(), self.reference_b.currentData())
+        first = None if self.repeated else self.reference.currentData()  # times have none
+        references = (first, self.reference_b.currentData())
         factors = tuple(
             Factor(f.name, f.levels, reference, f.kind)
             for f, reference in zip(proposed.factors, references, strict=False)
@@ -577,6 +652,16 @@ def experiment_line(design: ExperimentDesign) -> str:
         return tr("{units} · paired, measured under both conditions", units=units)
     if design.design_type is DesignType.MEASURED_VARIABLES:
         return tr("{units} · measured variables", units=units)
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        line = tr(
+            "{units} · repeated measures at {n_levels} {time_name} values",
+            units=units,
+            n_levels=len(design.factors[0].levels),
+            time_name=design.factors[0].name,
+        )
+        if len(design.factors) == 2:
+            line += tr(" · {n_groups} treatments", n_groups=len(design.factors[1].levels))
+        return line
     groups = " × ".join(str(len(f.levels)) for f in design.factors) or "no"
     return tr("{units} · {groups} groups", units=units, groups=groups)
 
@@ -607,6 +692,29 @@ def design_title(design: ExperimentDesign) -> str:
             a_name=html.escape(a.name),
             b_name=html.escape(b.name),
         )
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        title = tr(
+            "{name} · repeated measures · {units} {role}, each measured at {time_name}: {levels}",
+            name=name,
+            units=units,
+            role=role,
+            time_name=html.escape(factor.name),
+            levels=html.escape(", ".join(factor.levels)),
+        )
+        if len(design.factors) == 2:
+            treatment = design.factors[1]
+            title += tr(
+                " · treatment {treatment_name} ({n_levels} levels){reference}",
+                treatment_name=html.escape(treatment.name),
+                n_levels=len(treatment.levels),
+                reference=tr(
+                    " · reference {reference_level}",
+                    reference_level=html.escape(treatment.reference_level),
+                )
+                if treatment.reference_level
+                else "",
+            )
+        return title
     if design.pairing is not None:
         how = html.escape(PAIRING_LABELS[design.pairing])
         independent = (
@@ -670,6 +778,21 @@ def unit_tree(design: ExperimentDesign) -> tuple[list[str], list[TreeRow]]:
                 [(u.label, dict(u.assignments).get(factor.name, "")) for u in units],
             )
             for pair, units in design.pairs().items()
+        ]
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        if len(design.factors) == 2:
+            treatment = design.factors[1].name
+            groups: dict[str, list[str]] = {lv: [] for lv in design.factors[1].levels}
+            for unit in design.units:
+                level = dict(unit.assignments).get(treatment, "")
+                groups.setdefault(level, []).append(unit.label)
+            return [tr("Treatment / unit"), tr("Units")], [
+                (level, str(len(labels)), [(x, "") for x in labels])
+                for level, labels in groups.items()
+            ]
+        return [tr("Unit"), tr("Measured at")], [
+            (u.label, ", ".join(lv for f, lv in u.assignments if f == factor.name), [])
+            for u in design.units
         ]
     if design.pairing is PairingKind.SAME_UNIT:
         return [tr("Unit"), tr("Measured under")], [

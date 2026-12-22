@@ -58,6 +58,8 @@ class DesignType(StrEnum):
     TWO_FACTOR = "two_factor"
     # each unit measured once on several numeric variables, no factors (ADR-023)
     MEASURED_VARIABLES = "measured_variables"
+    # each unit measured at several times or conditions, with or without a treatment (ADR-030)
+    REPEATED_MEASURES = "repeated_measures"
 
 
 SUPPORTED_DESIGN_TYPES = frozenset(DesignType)
@@ -66,6 +68,7 @@ DESIGN_TYPE_LABELS = {
     DesignType.PAIRED: "paired",
     DesignType.TWO_FACTOR: "two crossed factors",
     DesignType.MEASURED_VARIABLES: "measured variables",
+    DesignType.REPEATED_MEASURES: "repeated measures",
 }
 
 
@@ -366,12 +369,19 @@ _INDEPENDENCE = {
         "Confirm independence in the design, or wait for designs with repeated or nested "
         "measurements.",
     ),
+    DesignType.REPEATED_MEASURES: (
+        "The design does not confirm that the units are independent of one another; the "
+        "measurements of one unit are not independent, and units are never assumed to be",
+        "Confirm that each unit was assigned independently and that units do not influence "
+        "one another.",
+    ),
 }
 _FACTOR_COUNT = {
     DesignType.INDEPENDENT_GROUPS: 1,
     DesignType.PAIRED: 1,
     DesignType.TWO_FACTOR: 2,
     DesignType.MEASURED_VARIABLES: 0,
+    DesignType.REPEATED_MEASURES: (1, 2),  # the times or conditions, then a treatment
 }
 _FACTOR_COUNT_TEXT = {
     DesignType.INDEPENDENT_GROUPS: "Independent-groups designs have exactly one factor",
@@ -379,13 +389,18 @@ _FACTOR_COUNT_TEXT = {
     DesignType.TWO_FACTOR: "Two-factor designs have exactly two factors",
     DesignType.MEASURED_VARIABLES: "A measured-variables design has no factors: its "
     "variables are measured on each unit, not levels assigned to it",
+    DesignType.REPEATED_MEASURES: "A repeated-measures design has the times or conditions "
+    "at which each unit is measured, and at most one treatment that each unit receives",
 }
 
 
-def _expected_kind(design: ExperimentDesign) -> FactorKind:
+def _expected_kinds(design: ExperimentDesign) -> list[FactorKind]:
+    """The kind each factor must have, in order."""
+    if design.design_type is DesignType.REPEATED_MEASURES:
+        return [FactorKind.WITHIN_UNITS, FactorKind.BETWEEN_UNITS][: len(design.factors)]
     if design.pairing is PairingKind.SAME_UNIT:
-        return FactorKind.WITHIN_UNITS
-    return FactorKind.BETWEEN_UNITS
+        return [FactorKind.WITHIN_UNITS] * len(design.factors)
+    return [FactorKind.BETWEEN_UNITS] * len(design.factors)
 
 
 def _type_issues(design: ExperimentDesign) -> list[DesignIssue]:
@@ -406,7 +421,8 @@ def _type_issues(design: ExperimentDesign) -> list[DesignIssue]:
             )
         )
     expected = _FACTOR_COUNT[design.design_type]
-    if len(design.factors) != expected:
+    allowed = expected if isinstance(expected, tuple) else (expected,)
+    if len(design.factors) not in allowed:
         issues.append(
             error(
                 "unsupported_factor_count",
@@ -430,7 +446,7 @@ def _type_issues(design: ExperimentDesign) -> list[DesignIssue]:
                         f"{factor.name}: a paired design compares exactly two conditions; found "
                         f"{len(set(factor.levels))} ({shown(list(factor.levels))})",
                         "Choose two conditions. More conditions on the same units need a "
-                        "repeated-measures design, which is not in Release 1.",
+                        "repeated-measures design.",
                     )
                 )
     elif design.pairing is not None:
@@ -441,8 +457,7 @@ def _type_issues(design: ExperimentDesign) -> list[DesignIssue]:
                 f"{DESIGN_TYPE_LABELS[design.design_type]} design",
             )
         )
-    kind = _expected_kind(design)
-    for factor in design.factors:
+    for factor, kind in zip(design.factors, _expected_kinds(design), strict=False):
         if factor.kind is not kind:
             issues.append(
                 error(
@@ -600,9 +615,12 @@ def _assignment_issues(
     return issues
 
 
-def _group_balance(design: ExperimentDesign) -> list[DesignIssue]:
+def _group_balance(design: ExperimentDesign, only: str | None = None) -> list[DesignIssue]:
+    """Empty, single-unit and unequal groups of each factor (or of factor ``only``)."""
     issues: list[DesignIssue] = []
     for factor, counts in design.level_counts().items():
+        if only is not None and factor != only:
+            continue
         empty = [lv for lv, n in counts.items() if n == 0]
         if empty:
             issues.append(
@@ -725,6 +743,21 @@ def _pair_structure(design: ExperimentDesign) -> list[DesignIssue]:
     return issues
 
 
+def _repeated_structure(design: ExperimentDesign) -> list[DesignIssue]:
+    """The treatment groups, when there is a treatment, and at least two units."""
+    issues: list[DesignIssue] = []
+    if len(design.factors) == 2:
+        issues += _group_balance(design, only=design.factors[1].name)
+    if len(design.units) == 1:
+        issues.append(
+            warning(
+                "single_unit",
+                "The design has only one unit; variation between units cannot be estimated",
+            )
+        )
+    return issues
+
+
 def validate_design(design: ExperimentDesign) -> list[DesignIssue]:
     """Checks that need no data: structure, identifiers, assignments, balance."""
     issues: list[DesignIssue] = []
@@ -741,6 +774,8 @@ def validate_design(design: ExperimentDesign) -> list[DesignIssue]:
         issues += _cell_balance(design)
     elif design.design_type is DesignType.PAIRED:
         issues += _pair_structure(design)
+    elif design.design_type is DesignType.REPEATED_MEASURES:
+        issues += _repeated_structure(design)
     return issues
 
 

@@ -98,6 +98,7 @@ from pyr_stateplot.presentation.qt.inspector import (
 from pyr_stateplot.presentation.qt.keyboard import PaneSplitter
 from pyr_stateplot.presentation.qt.kruskal_view import KruskalWallisDialog
 from pyr_stateplot.presentation.qt.library import ItemTable, SectionList, short_time
+from pyr_stateplot.presentation.qt.measures_dialog import SummaryMeasuresDialog
 from pyr_stateplot.presentation.qt.plain_text import plain, plain_label
 from pyr_stateplot.presentation.qt.project_check import ProjectCheckDialog
 from pyr_stateplot.presentation.qt.repeats_dialog import SummariseRepeatsDialog
@@ -505,6 +506,8 @@ class MainWindow(QMainWindow):
         self.summarise_action.triggered.connect(lambda: self._exec_dialog(SummariseRepeatsDialog))
         self.units_action = QAction(tr("One Row per &Unit…"), self)
         self.units_action.triggered.connect(lambda: self._exec_dialog(UnitsFromColumnsDialog))
+        self.measures_action = QAction(tr("Summary &Measures…"), self)
+        self.measures_action.triggered.connect(lambda: self._exec_dialog(SummaryMeasuresDialog))
         self.quality_action = QAction(tr("Check Data &Quality…"), self)
         self.quality_action.triggered.connect(lambda: self.quality_dialog().show())
         self.reproduce_action = QAction(tr("Re&produce This Version"), self)
@@ -517,6 +520,7 @@ class MainWindow(QMainWindow):
             self.reshape_action,
             self.summarise_action,
             self.units_action,
+            self.measures_action,
             None,
             *self.data_studio.sort_actions,
             None,
@@ -765,6 +769,7 @@ class MainWindow(QMainWindow):
                 self.reshape_action,
                 self.summarise_action,
                 self.units_action,
+                self.measures_action,
                 None,
                 self.quality_action,
                 self.reproduce_action,
@@ -825,6 +830,7 @@ class MainWindow(QMainWindow):
         self.filter_action.setEnabled(clean)  # an older version can still be viewed filtered
         self.reshape_action.setEnabled(clean)  # a reshape makes a new dataset from any version
         self.units_action.setEnabled(clean)  # so does one row per unit
+        self.measures_action.setEnabled(clean)  # and summary measures
         self.quality_action.setEnabled(shown)
         self.reproduce_action.setEnabled(shown and not self._reproducing)
         self.new_design_action.setEnabled(is_open and self._current_version is not None)
@@ -1317,7 +1323,8 @@ class MainWindow(QMainWindow):
         studio = self.data_studio
         assert self._session is not None and studio.version is not None
         dialog = kind(self._datasets, self._session, studio.version, self, **options)
-        if not studio.latest and kind not in (ReshapeDialog, UnitsFromColumnsDialog):  # new dataset
+        new_dataset = (ReshapeDialog, UnitsFromColumnsDialog, SummaryMeasuresDialog)
+        if not studio.latest and kind not in new_dataset:
             dialog.run_button.setEnabled(False)
             dialog.run_button.setToolTip(tr("Only the latest version can be changed"))
         dialog.accepted.connect(lambda: self._transform_finished(dialog))

@@ -48,6 +48,7 @@ PAIRED = facts(DesignType.PAIRED)
 CROSSED = facts(DesignType.TWO_FACTOR)
 MEASURED = facts(DesignType.MEASURED_VARIABLES, control=None, variables=2)
 ONE_VARIABLE = facts(DesignType.MEASURED_VARIABLES, control=None)
+REPEATED = facts(DesignType.REPEATED_MEASURES, levels=5, control=None)
 M = Method
 CASES = [
     ("G01", CROSSED, Aim.DESCRIBE, None, M.DESCRIPTIVES, []),
@@ -100,7 +101,10 @@ def test_structure_the_tests_would_ignore_stops_every_test(feature):
 
 
 def test_every_combination_has_an_answer_and_at_most_one_recommendation():
-    designs = (TWO, THREE, facts(levels=9, control=None), PAIRED, CROSSED, MEASURED, ONE_VARIABLE)
+    designs = (
+        TWO, THREE, facts(levels=9, control=None), PAIRED, CROSSED, MEASURED, ONE_VARIABLE,
+        REPEATED,
+    )  # fmt: skip
     used = set()
     features = [frozenset(), frozenset({Feature.BLOCKED}), frozenset(Feature)]
     for design, aim, outcome, extra, nominal in itertools.product(
@@ -115,6 +119,14 @@ def test_every_combination_has_an_answer_and_at_most_one_recommendation():
         if nominal:
             assert Method.DESCRIPTIVES not in offered
     assert used == {r.rule_id for r in RULES}
+
+
+def test_a_repeated_measures_design_is_always_sent_to_a_summary_measure_first():
+    for aim, outcome in itertools.product(Aim, (None, *OutcomeKind)):
+        advice = advise(REPEATED, Answers(aim, outcome))
+        assert advice.rule_id == "G00" and advice.recommended is None
+        assert advice.suggestions == ()  # not even descriptives, which would pool the times
+        assert "summary measure" in advice.next_step
 
 
 def test_the_rules_cannot_see_values_tests_or_p_values():

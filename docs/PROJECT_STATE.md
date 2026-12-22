@@ -82,7 +82,17 @@
   | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | **Done on macOS** (2026-12-22): Data › Summarise Technical Repeats…, a recorded and reproducible step (migration 011); replicate columns declared in New Data Table. Windows by the next automatic run |
   | 4 | Typed tables propose their design; the M10 exit gate | **Done on macOS** (2026-12-22): Data › One Row per Unit…, a recorded step that makes a dataset with unit, group and outcome roles from a wide table, so New Design proposes the design (migration 012). Full suite 1958 passed, 1 skipped by design, 94% branch coverage; 14 of 14 planted faults caught. **Exit gate met on macOS** (`tests/integration/test_m10_exit_gate.py`, real R, synthetic data): typed tables with technical repeats are saved, reopened, summarised by a recorded step and analysed by one-way ANOVA and linear regression on units, not repeats. Windows by the next automatic run |
 
-  **M10 is complete when the Windows tests of slice 4 pass.** Not reviewed by the owner; no real-data case yet (the owner's growth-curve data are not used until the owner approves it). **Next:** M11 (time-course and repeated-measures designs) after the owner has tried M10.
+  **M10 is complete when the Windows tests of slice 4 pass.** Not reviewed by the owner; no real-data case yet (the owner's growth-curve data are not used until the owner approves it). **Next:** M11, started below; the owner can try M10 meanwhile.
+- **Started:** M11 — Repeated measures, summary measures and their graphs (Release 2; ADR-030).
+
+  | Slice | Content | State |
+  |---|---|---|
+  | 1 | The repeated-measures design: a time or condition factor within units, with an optional treatment; the Release 1 analyses refuse it and point to summary measures; guided rule G00 | **Done on macOS** (2026-12-22). 15 of 15 planted faults caught. Windows by the next automatic run |
+  | 2 | Data › Summary Measures…: the value at a time, the maximum, its time, the area under the curve (trapezoid rule), the slope; missing times chosen, never filled in or extrapolated (migration 013) | **Done on macOS** (2026-12-22). Full suite with slices 1 and 2: 1994 passed, 1 skipped by design, 94% branch coverage; 16 of 16 planted faults caught. Windows by the next automatic run |
+  | 3 | Graphs: individual curves; mean ± SD, SEM or CI over time from a stored descriptive analysis | Not started |
+  | 4 | The design assistant for imported tables; the M11 exit gate (synthetic growth data until the owner approves the use of their data) | Not started |
+
+  Evidence gap: the summary-measures source (Matthews et al., 1990) could be read only as an abstract, so the measure rules are this project's choices, listed in ADR-030; they need a full-text check and review. Synthetic data only; not reviewed by the owner.
 
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
   - a report is a list of blocks (heading, text, methods, results, tables, graph, figure, reproducibility) linked to stored results, graphs and figures; no number is copied;

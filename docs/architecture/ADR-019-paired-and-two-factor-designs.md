@@ -84,6 +84,7 @@ On 2026-12-12 (macOS arm64):
 - **Technical replicates and repeated readings** per unit and condition are refused, not modelled. Whether Release 1 should represent them (for example, a declared summary step) is an **owner decision**; the approved scope lists repeated-measures, mixed and nested designs as "Later".
   **Settled for Release 2 (2026-12-22):** the owner approved the Release 2 scope, which declares technical repeats and summarises them per unit by a recorded step (ADR-029, slice 3). Designs still refuse several rows per unit and condition; the summary makes one row per unit first.
 - Paired designs compare exactly two conditions. More conditions on the same units need repeated-measures designs.
+  **Release 2 (2026-12-22):** a repeated-measures design (one within-unit factor, an optional between-unit treatment) is added by ADR-030, slice 1, with the same rule: two rows of a unit at one level are an error, never extra units.
 - Two-factor designs are between-unit factors only. A missing combination is an error, not an incomplete design.
 - The dialog declares one outcome, as before. The mapping supports several.
 - A design still cannot be edited in place (ADR-008).

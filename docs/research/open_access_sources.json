@@ -2076,5 +2076,27 @@
     "used_for": "Published reference for the paired t-test on R's sleep data (M5)."
    }
   ]
+ },
+ "method_sources_2026_12_22": {
+  "note": "Sources for M11 (ADR-030), checked 2026-12-22 by the development assistant through Crossref and Europe PMC. Only what was read is stated.",
+  "references": [
+   {
+    "id": "matthews-1990-serial-measurements",
+    "citation": "Matthews JNS, Altman DG, Campbell MJ, Royston P (1990), Analysis of serial measurements in medical research. BMJ 300(6719):230-235.",
+    "doi": "10.1136/bmj.300.6719.230",
+    "pmid": "2106931",
+    "pmcid": "PMC1662068",
+    "metadata_verified": "2026-12-22: title, authors, journal, volume, issue, pages, DOI, PMID and PMCID agree in Crossref and Europe PMC",
+    "access_status": "free to read at PMC (page images); Europe PMC marks it not open access; the full-text XML returned HTTP 500 and the PDF did not load",
+    "license_status": "No Creative Commons licence stated; Crossref lists only the BMJ text-and-data-mining policy. Do not copy text or figures.",
+    "review_status": "ABSTRACT ONLY. The full text has not been read. Nothing beyond the abstract may be attributed to this source until it is.",
+    "evidence_type": "peer-reviewed methodological article",
+    "relevance": [
+     "M11 summary measures of repeated measurements"
+    ],
+    "summary": "The abstract states that comparing groups separately at each time point (for example with t tests) is flawed, and proposes a two-stage method: each subject's measurements are reduced to a summary measure such as a rate of change or an area under the curve, and the summaries are then analysed by simple statistical techniques as though they were raw data.",
+    "gaps": "Not confirmed from this source: the trapezoid rule for the area, the other summary measures (maximum, time of maximum, value at a time), the handling of missing or unequally spaced times, and choosing the measure in advance. These choices in the app are recorded as adaptations in ADR-030 until the full text is reviewed."
+   }
+  ]
  }
 }
