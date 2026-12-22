@@ -41,7 +41,8 @@ def executable(path: Path) -> Path:
 
 # ---------------------------------------------------------------- precedence
 def test_environment_variable_comes_first(tmp_path):
-    cfg = config_for(tmp_path, PYR_STATEPLOT_RSCRIPT="/env/Rscript")
+    chosen = tmp_path / "env" / "Rscript"
+    cfg = config_for(tmp_path, PYR_STATEPLOT_RSCRIPT=str(chosen))
     found = locate_rscript(
         cfg,
         which=lambda _: "/path/Rscript",
@@ -49,7 +50,7 @@ def test_environment_variable_comes_first(tmp_path):
         candidates=[Path("/std/Rscript")],
         is_executable=lambda _p: True,
     )
-    assert found == RscriptLocation(Path("/env/Rscript"), RscriptSource.ENVIRONMENT)
+    assert found == RscriptLocation(chosen, RscriptSource.ENVIRONMENT)
     assert "PYR_STATEPLOT_RSCRIPT" in found.describe()
 
 
@@ -188,13 +189,14 @@ def test_linux_fixed_then_opt_r_newest_first(tmp_path):
 # ---------------------------------------------------------------- settings
 def test_settings_round_trip_and_file_format(tmp_path):
     path = tmp_path / "data" / SETTINGS_FILE
+    rscript = tmp_path / "R" / "bin" / "Rscript"
     assert load_settings(path) == UserSettings()
-    save_settings(path, UserSettings(rscript=Path("/opt/R/bin/Rscript")))
+    save_settings(path, UserSettings(rscript=rscript))
     assert json.loads(path.read_text(encoding="utf-8")) == {
         "schema_version": 1,
-        "rscript": str(Path("/opt/R/bin/Rscript")),
+        "rscript": str(rscript),
     }
-    assert load_settings(path) == UserSettings(rscript=Path("/opt/R/bin/Rscript"))
+    assert load_settings(path) == UserSettings(rscript=rscript)
     save_settings(path, UserSettings())
     assert load_settings(path) == UserSettings()
     assert [p.name for p in path.parent.iterdir()] == [SETTINGS_FILE]  # no temp files left

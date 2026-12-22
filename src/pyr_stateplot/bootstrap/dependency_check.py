@@ -26,7 +26,7 @@ from pyr_stateplot.bootstrap.app_config import RSCRIPT_ENV_VAR, AppConfig
 from pyr_stateplot.bootstrap.user_settings import UserSettings, load_settings, settings_path
 from pyr_stateplot.infrastructure.database.migrator import load_migrations
 from pyr_stateplot.infrastructure.statistics.r_engine import R_SCRIPTS, missing_scripts
-from pyr_stateplot.infrastructure.statistics.r_process import bounded_environment
+from pyr_stateplot.infrastructure.statistics.r_process import NO_WINDOW, bounded_environment
 from pyr_stateplot.shared.errors import ConfigurationError
 
 MIN_PYTHON: tuple[int, int] = (3, 13)
@@ -252,6 +252,7 @@ def check_r(
                 env=bounded_environment(Path(folder)),
                 check=False,
                 shell=False,
+                creationflags=NO_WINDOW,
             )
     except subprocess.TimeoutExpired:
         return CheckResult(

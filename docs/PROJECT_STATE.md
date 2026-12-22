@@ -8,7 +8,7 @@
   | 2 | Security review (PRD §18): files and archives, R process, logs, offline use, credentials, permissions, dependencies | **Done on macOS** |
   | 3 | Keyboard use and focus (§17.4); texts of the window kept apart from the code (§17.5) | **Done on macOS** |
   | 4 | User guide, release notes, `CITATION.cff`, Qt licence checklist, third-party notices; README for users | **Done on macOS;** publishing the source with a build is open |
-  | 5 | §20 scenario and packages on both platforms; signed installers; release candidate | **Blocked:** needs the owner (Windows computer or repository host, Apple Developer account, Windows signing, application identifier and icon) |
+  | 5 | §20 scenario and packages on both platforms; signed installers; release candidate | **Started 2026-12-21:** public repository and automatic tests on Windows; still needs the owner for the Apple Developer account, Windows signing, the application identifier and the icon |
 
   **Slice 1:**
   - the recipe for the packaged application held only one of the seven R scripts, although this page said otherwise since M5; fixed, and the recipe now finds its files itself (`docs/testing/PACKAGING_PROTOTYPE_MACOS.md`);
@@ -48,7 +48,15 @@
 
   **Final check of slice 4 (2026-12-20, after the guide was corrected):** full suite 1858 passed, 1 skipped by design, 94% branch coverage. Both packages rebuilt: 75 of 75 files match, the corrected guide is in the app, frozen smoke test 59 of 59 checks with numbers identical to the checkout.
 
-  **Next:** slice 5, which needs the owner.
+  **Slice 5 (started 2026-12-21):**
+  - the source is public at https://github.com/sayed6a/PyR-stateplot (owner's decision, 2026-12-21); the automatic tests run on every push, on macOS and Windows;
+  - first runs: Git on Windows changed the line endings of the example data, so its checksum failed; fixed (`.gitattributes`). The next run passed on macOS (1858 passed, 1 skipped) and **failed on Windows: 214 failed and 232 errors of 1859 tests**;
+  - causes found in the Windows log, and fixed: files were flushed through a handle opened for reading, which Windows refuses (most failures); a CSV file could stay open after import, so a cancelled import could not remove its copy; stopping R ended only `Rscript.exe`, not R itself; a failed clean-up hid the original error. The other failures were in the tests (Unix-only signals and paths, process numbers, exact equality of a residual computed in floating point, a log left open);
+  - new tests: a flush through a read-only handle, a copy that cannot be removed at once, and stopping R itself on cancel and on time-out.
+
+  **Checks passed on macOS (2026-12-21):** full suite 1862 passed, 1 skipped by design, 94% branch coverage. **Not yet shown on Windows:** the fixes must pass the next automatic run there; more Windows faults may appear once these are gone.
+
+  **Next:** the Windows run; then ADR-001 condition 1 and the source-code point of the licence checklist. After M9, the owner asked (2026-12-22) to plan mixed-model analysis and an easier experimental design (a data sheet with templates, time-course designs).
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
   - a report is a list of blocks (heading, text, methods, results, tables, graph, figure, reproducibility) linked to stored results, graphs and figures; no number is copied;
   - generated text is marked as a draft in the window and in the PDF; edited text is followed up when its draft changes; a newer revision is offered, never taken over silently;
@@ -188,7 +196,7 @@
 - **Last updated:** 2026-12-18
 - **Selected desktop shell:** PySide6/Qt Widgets, approved 2026-12-11 with conditions (ADR-001): a Windows run, a packaging prototype and a Qt licence review must pass before the decision is frozen for release
 - **Primary development platform:** macOS 26.6.2, Apple M4 (arm64, 10 cores, 16 GiB), Python 3.13.15 (bundled SQLite 3.50.4), uv 0.12.16, pyarrow 26.0.1, openpyxl 3.1.5, PySide6 6.12.0, R 4.5.2 + jsonlite 2.0.0
-- **Secondary validation platform:** Windows 11 x86-64 — not available; no CI remote
+- **Secondary validation platform:** Windows (GitHub Actions `windows-latest`), through `.github/workflows/ci.yml` since 2026-12-21; no Windows computer
 
 ## Owner decisions (2026-11-15)
 
@@ -518,7 +526,7 @@ P4 reproduces the synthetic reference values and agrees with SciPy, an independe
 - **Bundled versions:** SQLite and expat are the versions bundled with the Python build (3.50.4 and 2.8.2 here).
 
 ## Open blockers and limitations
-- Windows: not run; no CI remote.
+- Windows: automatic tests run since 2026-12-21; not yet passed (M9 slice 5).
 - **Import memory:** import holds the whole table in memory (about 360 MiB above baseline for 1M × 4 columns). Streaming conversion is a candidate if needed.
 - **XLSX speed:** XLSX import is about 70× slower than CSV because the workbook is parsed twice, which is needed to detect uncalculated formulas.
 - **Source paths:** `raw_files.source_path` records local absolute paths in the live project. Archives leave them out unless the user chooses otherwise; ADR-013 lists what this does not cover.
@@ -594,7 +602,7 @@ M5's slices are all implemented on macOS (exit gate: each method passes referenc
 **M1 (2026-12-12):** see ADR-016 and `docs/testing/README.md`. Windows not run.
 
 **ADR-001 conditions (M0, parked):**
-- **Windows run:** NOT RUN. A CI workflow for macOS and Windows is ready in `.github/workflows/ci.yml`, with actions pinned by commit. It has never run, because the repository has no remote. Running it needs a repository host, for example a public GitHub repository, which publishes the project.
+- **Windows run:** started, not passed. `.github/workflows/ci.yml` runs on every push to the public repository since 2026-12-21; the first full run failed on Windows (M9 slice 5).
 - **Packaging prototype:** **partial (macOS only)**, `docs/testing/PACKAGING_PROTOTYPE_MACOS.md`.
   - **Done:** PyInstaller 6.22.3 builds a 250 MB app (104.5 MB as a compressed disk image). It starts through LaunchServices in about 1.1 s once Matplotlib's font cache exists. A frozen build reproduces the reference ANOVA (F = 61, p within 1e-12) and exports PDF, PNG, SVG and TIFF; the PNG and PDF are byte-identical to the development ones.
   - **Three packaging bugs found and fixed:** Qt version metadata missing; a 16 s start at every launch (Matplotlib cache); PDF and SVG export missing from the frozen build.

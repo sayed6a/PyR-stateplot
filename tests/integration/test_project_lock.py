@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import signal
 import socket
 import subprocess
 import sys
@@ -20,16 +19,17 @@ from pyr_stateplot.infrastructure.storage.project_lock import (
     holder_description,
     read_lock_holder,
 )
+from tests.fixtures.processes import kill_hard
 from tests.fixtures.projects import make_service, snapshot
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 
 HOLD = textwrap.dedent("""
-    import sys, time
+    import os, sys, time
     from pathlib import Path
     from pyr_stateplot.bootstrap.services import create_project_service
     session = create_project_service().open_project(Path(sys.argv[1]))
-    print("OPEN", flush=True)
+    print("OPEN", os.getpid(), flush=True)
     time.sleep(120)
 """)
 
@@ -51,12 +51,13 @@ def other_copy(root):
         text=True,
     )
     try:
-        assert child.stdout.readline().strip() == "OPEN"
+        word, pid = child.stdout.readline().split()
+        assert word == "OPEN"
+        child.app_pid = int(pid)  # on Windows not ``child.pid`` (see kill_hard)
         yield child
     finally:
         if child.poll() is None:
-            child.send_signal(signal.SIGKILL if hasattr(signal, "SIGKILL") else signal.SIGTERM)
-        child.wait()
+            kill_hard(child)
         child.stdout.close()
 
 
@@ -88,8 +89,8 @@ def test_another_copy_of_the_app_is_refused_and_named(root, other_copy):
     with pytest.raises(ProjectLockedError) as caught:
         make_service().open_project(root)
     message = str(caught.value)
-    assert f"process {other_copy.pid}" in message and "since " in message
-    assert caught.value.details["holder"]["pid"] == other_copy.pid
+    assert f"process {other_copy.app_pid}" in message and "since " in message
+    assert caught.value.details["holder"]["pid"] == other_copy.app_pid
 
 
 def test_writing_operations_are_refused_while_another_copy_has_it(root, other_copy, tmp_path):
@@ -108,8 +109,7 @@ def test_writing_operations_are_refused_while_another_copy_has_it(root, other_co
 
 
 def test_a_crashed_copy_leaves_no_lock_behind(root, other_copy):
-    other_copy.send_signal(signal.SIGKILL)
-    other_copy.wait()
+    kill_hard(other_copy)
     assert (root / LOCK_FILE).exists()  # the file stays; the lock went with the process
     with make_service().open_project(root):
         assert read_lock_holder(root)["pid"] == os.getpid()

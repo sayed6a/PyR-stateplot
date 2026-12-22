@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import stat
 from pathlib import Path
 
@@ -63,8 +64,8 @@ def test_opening_checks_the_r_that_would_be_used(dialog_parts):
         assert dialog.path_edit.placeholderText() == "Automatic"
         wait_until(lambda: dialog.result_label.text().startswith("Ready"))
         assert "found on PATH" in dialog.result_label.text()
-        assert "Rscript: /auto/Rscript" in dialog.result_label.text()
-        dialog.path_edit.setText("/some/where/Rscript")
+        assert f"Rscript: {Path('/auto/Rscript')}" in dialog.result_label.text()
+        dialog.path_edit.setText(os.path.abspath("/some/where/Rscript"))
         assert "Not checked yet" in dialog.result_label.text()
         dialog.check_now()
         wait_until(lambda: "chosen in Settings" in dialog.result_label.text())

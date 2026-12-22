@@ -194,7 +194,9 @@ def test_the_types_differ_on_unbalanced_data_but_share_the_interaction(tmp_path)
     three = completed(run(tmp_path, cells, SumsOfSquares.TYPE_III))
     assert not close(two.term("factor_a").sum_sq, three.term("factor_a").sum_sq, rel=1e-3)
     assert close(two.term("interaction").sum_sq, three.term("interaction").sum_sq)
-    assert two.residual == three.residual
+    assert two.residual.df == three.residual.df  # two model fits: equal up to rounding
+    assert close(two.residual.sum_sq, three.residual.sum_sq)
+    assert close(two.residual.mean_sq, three.residual.mean_sq)
 
 
 def test_level_order_does_not_change_the_tests(tmp_path):

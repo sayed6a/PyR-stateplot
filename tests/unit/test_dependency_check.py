@@ -1,4 +1,5 @@
 import importlib.metadata
+import os
 import subprocess
 import tempfile
 import unittest
@@ -99,10 +100,11 @@ class RCheckTests(unittest.TestCase):
 
 class FindRscriptTests(unittest.TestCase):
     def test_override_wins_over_path(self):
-        env = {"PYR_STATEPLOT_RSCRIPT": "/opt/R/bin/Rscript"}
+        rscript = Path(os.path.abspath("/opt/R/bin/Rscript"))
+        env = {"PYR_STATEPLOT_RSCRIPT": str(rscript)}
         cfg = load_config(env=env, platform="darwin", home=Path("/h"))
         found = find_rscript(cfg, which=lambda _: "/usr/bin/Rscript")
-        self.assertEqual(found, Path("/opt/R/bin/Rscript"))
+        self.assertEqual(found, rscript)
 
     def test_path_lookup_and_absence(self):
         cfg = load_config(env={}, platform="darwin", home=Path("/h"))

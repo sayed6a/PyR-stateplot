@@ -54,9 +54,10 @@ def write_parquet_staged(table: pa.Table, staged: Path, dataset_version_id: str)
             compression=COMPRESSION,
             write_statistics=True,
         )
-        with staged.open("rb") as handle:
+        with staged.open("r+b") as handle:  # Windows flushes only a file open for writing
             os.fsync(handle.fileno())
-        check = pq.read_table(staged)
+        with pq.ParquetFile(staged) as written:  # closed again: Windows renames no open file
+            check = written.read()
         if not check.equals(table, check_metadata=True):
             raise DatasetFileError(
                 "The Parquet file did not read back identically to the imported data",

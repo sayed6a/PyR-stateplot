@@ -29,6 +29,7 @@ class AppStartupTests(unittest.TestCase):
         from pyr_stateplot.presentation.qt import keyboard
         from pyr_stateplot.presentation.qt import main as qt_main
         from pyr_stateplot.presentation.qt.main_window import MainWindow
+        from pyr_stateplot.shared.logging_config import configure_logging
 
         captured: dict[str, str] = {}
         started = time.monotonic()
@@ -61,6 +62,7 @@ class AppStartupTests(unittest.TestCase):
                 exit_code = qt_main.main(["pyr-stateplot"])
             log_file = Path(tmp) / "data" / "logs" / "pyr_stateplot.log"
             log_text = log_file.read_text(encoding="utf-8")
+            configure_logging()  # closes the file: Windows deletes no open file
 
         self.assertEqual(exit_code, 0)
         # Tab reaches buttons too, whatever the system setting (ADR-028).

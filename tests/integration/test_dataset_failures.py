@@ -126,6 +126,48 @@ def test_cancelled_import_leaves_nothing_behind(project, data_files):
     assert project.rows("SELECT state FROM import_operations") == [("cancelled",)]
 
 
+def test_a_copy_that_cannot_be_removed_yet_is_removed_later(project, data_files, monkeypatch):
+    """Another program may have the file open (Windows): the reason for stopping is still said."""
+
+    def in_use(self, missing_ok=False):
+        raise PermissionError(13, "used by another process", str(self))
+
+    request = project.request(data_files["reference_groups.csv"])
+    checks = []
+
+    def cancel():
+        checks.append(1)
+        return len(checks) > 2
+
+    with monkeypatch.context() as patched:
+        patched.setattr(Path, "unlink", in_use)
+        with pytest.raises(ImportCancelledError):
+            project.datasets.import_dataset(project.session, request, cancel=cancel)
+    left = [name for name in data_files_listing(project.root) if name.endswith(".csv")]
+    assert len(left) == 1 and ".partial-" in left[0]
+    assert project.rows("SELECT state FROM import_operations") == [("started",)]
+    assert len(project.datasets.discard_interrupted_imports(project.session)) == 1
+    assert data_files_listing(project.root) == []
+
+
+def test_files_are_flushed_through_a_file_open_for_writing(project, data_files, monkeypatch):
+    """Windows refuses to flush a file that is open for reading only; other systems allow it."""
+    fcntl = pytest.importorskip("fcntl")
+    fsync, flushed = os.fsync, []
+
+    def strict(fd):
+        if fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDONLY:
+            raise OSError(9, "Bad file descriptor")
+        flushed.append(fd)
+        fsync(fd)
+
+    monkeypatch.setattr(os, "fsync", strict)
+    project.datasets.import_dataset(
+        project.session, project.request(data_files["reference_groups.csv"])
+    )
+    assert len(flushed) >= 3  # the original, the Parquet file and the file list
+
+
 CHILD_CRASH = """
 import os, sys
 from pathlib import Path

@@ -26,6 +26,10 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
   - **R** is looked for only in fixed folders, and the check at the start passes on only a few environment variables.
 
 ### Fixed
+- 2026-12-21 — **Windows** (found by the first automatic test run there; not yet confirmed by a passing run):
+  - importing and saving data failed, because the files were written to disk through a handle that Windows treats as read-only;
+  - a cancelled or failed import could leave a copy of the file behind, and the error shown was about the clean-up instead of the real cause;
+  - stopping an analysis, or its time limit, ended only the program that starts R, while R itself went on running.
 - 2026-12-20 — A window or dialog could now and then fail to open after another dialog had been used. The fault came with the keyboard support of 2026-12-19 and was not released.
 - 2026-12-19 — Tab no longer stays inside the first table of a view. Every dialog opens at its first field or choice; seven opened at a button or at their last field.
 - 2026-12-19 — After a column is sorted, it stays the current column.

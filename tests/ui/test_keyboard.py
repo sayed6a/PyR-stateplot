@@ -248,7 +248,7 @@ def test_every_dialog_can_be_used_with_the_keyboard(
 
 
 def test_the_ring_follows_the_control_and_yields_to_the_mouse(keys):
-    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtCore import Qt
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
@@ -270,11 +270,11 @@ def test_the_ring_follows_the_control_and_yields_to_the_mouse(keys):
     try:
         buttons[1].setFocus(Qt.FocusReason.TabFocusReason)
         keys.processEvents()
-        here = buttons[1].mapTo(area, QPoint(0, 0))
-        assert ring.isVisible() and ring.geometry().contains(here)
+        middle = buttons[1].rect().center()  # wide buttons can begin outside the area
+        assert ring.isVisible() and ring.geometry().contains(buttons[1].mapTo(area, middle))
         assert ring.geometry().width() == buttons[1].width() + 4
         area.verticalScrollBar().setValue(10)
-        assert ring.geometry().contains(buttons[1].mapTo(area, QPoint(0, 0)))
+        assert ring.geometry().contains(buttons[1].mapTo(area, middle))
         area.verticalScrollBar().setValue(area.verticalScrollBar().maximum())
         assert ring.isHidden()  # scrolled out of sight
         QTest.mouseClick(field, Qt.MouseButton.LeftButton)

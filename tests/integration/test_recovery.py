@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import shutil
-import signal
 import sqlite3
 import subprocess
 import sys
@@ -19,6 +18,7 @@ from pyr_stateplot.domain.errors import (
     RecoveryError,
 )
 from pyr_stateplot.infrastructure.storage.checksums import sha256_file
+from tests.fixtures.processes import kill_hard
 from tests.fixtures.projects import (
     DATABASE_FILE,
     create_valid_project,
@@ -60,8 +60,7 @@ def interrupt(root: Path, mode: str) -> None:
     try:
         assert child.stdout.readline().strip() == "READY"
     finally:
-        child.send_signal(signal.SIGKILL)
-        child.wait()
+        kill_hard(child)
         child.stdout.close()
 
 

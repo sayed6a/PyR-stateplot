@@ -118,7 +118,9 @@ def test_repairs_do_not_run_a_planted_rule(tmp_path):
     conn.close()
 
 
-@pytest.mark.parametrize("stored", ["{}", "{", "[]", "[" * 100_000], ids=str)
+@pytest.mark.parametrize(
+    "stored", ["{}", "{", "[]", "[" * 100_000], ids=["empty", "cut off", "list", "very deep"]
+)
 def test_a_damaged_record_is_one_clear_error(tmp_path, data_files, stored):
     project = GraphProject(tmp_path, data_files)
     figure = project.figure()
@@ -363,7 +365,11 @@ def hook(event, args):
     if event.startswith(("socket.connect", "socket.getaddrinfo", "socket.bind", "urllib.")):
         seen["network"].append(event)
     elif event in ("subprocess.Popen", "os.exec", "os.posix_spawn", "os.system"):
-        seen["programs"].append([event, str(args[0])])
+        program = args[0]
+        if program is None:  # Windows: the program is the start of the command line
+            line = args[1]
+            program = line[1:].split('"')[0] if line.startswith('"') else line.split()[0]
+        seen["programs"].append([event, str(program)])
 import pytest
 sys.addaudithook(hook)
 code = pytest.main(["-q", "-p", "no:cacheprovider", sys.argv[1]])

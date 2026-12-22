@@ -8,6 +8,8 @@ as in the CSV convention; a row of only delimiters is kept as blank cells.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import pyarrow as pa
@@ -20,6 +22,21 @@ from pyr_stateplot.infrastructure.importers.raw_table import CancelCheck, RawTab
 
 _OTHER_DELIMITERS = {",": "comma", ";": "semicolon", "\t": "tab", "|": "vertical bar"}
 _UTF16_BOMS = (b"\xff\xfe", b"\xfe\xff")
+
+
+@contextmanager
+def _opened(path: Path) -> Iterator[pa.NativeFile]:
+    """``path`` for the Arrow reader, closed for certain when the block ends.
+
+    Given a path, Arrow keeps the file open until its reader is forgotten. Windows cannot
+    rename or delete an open file, so a cancelled import could not remove its copy.
+    """
+    try:
+        compression = pa.Codec.detect(path).name
+    except (TypeError, ValueError):  # not a compressed file
+        compression = "detect"  # finds none in a file that is already open
+    with path.open("rb") as handle:
+        yield pa.input_stream(handle, compression=compression)
 
 
 def _read_options(options: ImportOptions) -> pacsv.ReadOptions:
@@ -117,32 +134,39 @@ def read_delimited(
                     options, " It starts with a UTF-16 byte-order mark; choose 'utf-16'."
                 )
     try:
-        with pacsv.open_csv(
-            path,
-            read_options=_read_options(options),
-            parse_options=_parse_options(options, invalid),
-        ) as probe:
+        with (
+            _opened(path) as source,
+            pacsv.open_csv(
+                source,
+                read_options=_read_options(options),
+                parse_options=_parse_options(options, invalid),
+            ) as probe,
+        ):
             column_count = len(probe.schema)
         check_cancel(cancel)
         convert = _convert_options(column_count)
         if max_rows is None:
-            table = pacsv.read_csv(
-                path,
-                read_options=_read_options(options),
-                parse_options=_parse_options(options, invalid),
-                convert_options=convert,
-            )
+            with _opened(path) as source:
+                table = pacsv.read_csv(
+                    source,
+                    read_options=_read_options(options),
+                    parse_options=_parse_options(options, invalid),
+                    convert_options=convert,
+                )
             truncated = False
         else:
             wanted = max_rows + header_rows
             batches: list[pa.RecordBatch] = []
             count = 0
-            with pacsv.open_csv(
-                path,
-                read_options=_read_options(options),
-                parse_options=_parse_options(options, invalid),
-                convert_options=convert,
-            ) as reader:
+            with (
+                _opened(path) as source,
+                pacsv.open_csv(
+                    source,
+                    read_options=_read_options(options),
+                    parse_options=_parse_options(options, invalid),
+                    convert_options=convert,
+                ) as reader,
+            ):
                 schema = reader.schema
                 for batch in reader:
                     batches.append(batch)

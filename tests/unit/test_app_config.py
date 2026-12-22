@@ -1,3 +1,4 @@
+import os
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from pyr_stateplot.bootstrap.app_config import (
 from pyr_stateplot.shared.errors import ConfigurationError
 
 HOME = Path("/home/tester")
+ROOT = Path(os.path.abspath(os.sep))  # with the drive letter on Windows
 
 
 class AppConfigTests(unittest.TestCase):
@@ -32,13 +34,14 @@ class AppConfigTests(unittest.TestCase):
         self.assertEqual(cfg.data_dir, HOME / ".local" / "share" / "pyr-stateplot")
 
     def test_absolute_overrides_are_used(self):
+        data, rscript = ROOT / "data" / "pyr", ROOT / "opt" / "R" / "bin" / "Rscript"
         cfg = load_config(
-            env={DATA_DIR_ENV_VAR: "/data/pyr", RSCRIPT_ENV_VAR: "/opt/R/bin/Rscript"},
+            env={DATA_DIR_ENV_VAR: str(data), RSCRIPT_ENV_VAR: str(rscript)},
             platform="darwin",
             home=HOME,
         )
-        self.assertEqual(cfg.data_dir, Path("/data/pyr"))
-        self.assertEqual(cfg.rscript_override, Path("/opt/R/bin/Rscript"))
+        self.assertEqual(cfg.data_dir, data)
+        self.assertEqual(cfg.rscript_override, rscript)
 
     def test_relative_overrides_are_rejected(self):
         with self.assertRaises(ConfigurationError) as ctx:

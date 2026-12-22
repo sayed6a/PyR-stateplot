@@ -5,7 +5,8 @@
 * Environment: an allow-list (HOME, PATH, locale and R library variables) instead
   of the parent's full environment.
 * stdout and stderr go to log files, so a chatty process cannot block on a full pipe.
-* Timeout and cooperative cancellation: the process group is terminated, then killed.
+* Timeout and cooperative cancellation: the process group is terminated, then killed. On
+  Windows ``Rscript.exe`` starts R as a second process, so the whole tree is ended.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ PASSED_THROUGH = (
 )
 POLL_SECONDS = 0.05
 GRACE_SECONDS = 5.0
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # no console window on Windows
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,24 @@ def bounded_environment(workdir: Path, parent: Mapping[str, str] | None = None) 
     return env
 
 
+def _end_tree(pid: int) -> None:  # pragma: no cover - exercised on Windows only
+    """End a process and everything it started, with the tool Windows has for this."""
+    system = Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "System32"
+    try:
+        subprocess.run(  # noqa: S603 (argument list, no shell)
+            [str(system / "taskkill.exe"), "/PID", str(pid), "/T", "/F"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=GRACE_SECONDS,
+            check=False,
+            shell=False,
+            creationflags=NO_WINDOW,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        pass  # the caller still ends the process itself
+
+
 def _stop(process: subprocess.Popen[bytes]) -> None:
     """Terminate the child (and its process group on POSIX), then kill if needed."""
     if process.poll() is not None:
@@ -69,7 +89,7 @@ def _stop(process: subprocess.Popen[bytes]) -> None:
         if sys.platform != "win32":
             os.killpg(process.pid, signal.SIGTERM)
         else:
-            process.terminate()
+            _end_tree(process.pid)
         process.wait(timeout=GRACE_SECONDS)
     except (ProcessLookupError, subprocess.TimeoutExpired):
         pass
@@ -106,7 +126,7 @@ def run_process(
             stderr=err,
             shell=False,
             start_new_session=sys.platform != "win32",
-            creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+            creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | NO_WINDOW,
         )
         try:
             while process.poll() is None:

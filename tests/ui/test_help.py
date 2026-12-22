@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import QUrl
 
 from pyr_stateplot.presentation.qt import help_view
@@ -81,5 +83,5 @@ def test_a_missing_text_is_said_and_the_licence_folder_is_offered(app, tmp_path,
     assert "missing from the installation" in window.page.toPlainText()
     assert window.contents.count() == 0
     window.folder_button.click()
-    assert [p.rstrip("/") for p in opened] == [str(tmp_path)]
+    assert [Path(p) for p in opened] == [tmp_path]
     window.close()

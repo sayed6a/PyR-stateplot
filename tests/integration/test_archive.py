@@ -7,7 +7,6 @@ import hashlib
 import json
 import os
 import shutil
-import signal
 import sqlite3
 import stat
 import subprocess
@@ -40,6 +39,7 @@ from pyr_stateplot.infrastructure.storage.archive_store import (
 )
 from pyr_stateplot.infrastructure.storage.checksums import sha256_file
 from pyr_stateplot.infrastructure.storage.project_store import FileSystemProjectStore
+from tests.fixtures.processes import kill_hard
 from tests.fixtures.projects import (
     DATABASE_FILE,
     LATEST_SCHEMA_VERSION,
@@ -528,8 +528,7 @@ def test_being_killed_half_way_damages_nothing(project, archive, tmp_path, what)
     try:
         assert child.stdout.readline().strip() == "READY"
     finally:
-        child.send_signal(signal.SIGKILL)
-        child.wait()
+        kill_hard(child)
         child.stdout.close()
     after = tree(root)
     if what == "export":

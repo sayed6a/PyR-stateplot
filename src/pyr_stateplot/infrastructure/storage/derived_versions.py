@@ -201,7 +201,10 @@ def transform(store: FileSystemDatasetStore, operation: Operation) -> DatasetVer
                     conn, operation_id, "committed", now, dataset_version_id=version_id
                 )
         except BaseException as exc:
-            store.remove_unregistered(conn, staged)
+            try:
+                store.remove_unregistered(conn, staged)
+            except OSError:  # e.g. another program has the file open on Windows
+                raise exc from None  # stays 'started': discard_interrupted_imports cleans up
             error = exc.to_dict() if isinstance(exc, ProjectError) else {"message": str(exc)}
             try:
                 with transaction(conn):
