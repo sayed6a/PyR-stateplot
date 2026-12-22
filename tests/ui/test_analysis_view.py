@@ -128,10 +128,12 @@ def test_gui_stays_responsive_while_an_analysis_runs(app, tmp_path, data_files):
         elapsed = time.monotonic() - started
         timer.stop()
         assert elapsed >= 1.4
-        # The event loop kept running: about one tick every 50 ms throughout the run.
-        assert len(ticks) >= 20
-        gaps = [b - a for a, b in zip(ticks, ticks[1:], strict=False)]
-        assert max(gaps) < 0.5
+        # The event loop kept running: ticks from start to end of the run, never a gap
+        # of half a second. (A count of ticks depends on the speed of the machine:
+        # a GitHub macOS machine gave 19 in 1.5 s.)
+        assert len(ticks) >= 3
+        gaps = [b - a for a, b in zip([started, *ticks], [*ticks, started + elapsed], strict=True)]
+        assert max(gaps) < 0.5, gaps
         assert dialog.result_run is not None
     finally:
         window.close()

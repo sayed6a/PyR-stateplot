@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 
 import pytest
 
@@ -345,5 +346,29 @@ def test_the_controls_fit_in_their_pane(window, panel):  # noqa: F811
         _ = add(kind) if add else panel.add_text(kind, "Text")
         width = panel._side.minimumSizeHint().width()
         assert width <= pane.minimumWidth() - 16, (kind, width, widest_controls(panel._side))
+        assert pane.maximumWidth() >= pane.minimumWidth()
+        if sys.platform == "darwin":  # the designed width, where the controls fit in it
+            assert (pane.minimumWidth(), pane.maximumWidth()) == (310, 330), (
+                kind,
+                width,
+                widest_controls(panel._side),
+            )
     panel.select_all()
     assert panel.properties.isHidden()  # no stale values of one of them
+
+
+def test_the_pane_widens_when_its_controls_are_drawn_wider(window, panel):  # noqa: F811
+    """As on Windows, where text and buttons are drawn much wider than on macOS."""
+    from PySide6.QtWidgets import QScrollArea
+
+    from pyr_stateplot.domain.figure import ObjectType
+
+    [pane] = panel.findChildren(QScrollArea)
+    # (A larger font would do the same, but the application's style sheet overrides it.)
+    panel.remove_button.setMinimumWidth(380)
+    panel.reverse_button.setMinimumWidth(420)  # a row shown for arrows only
+    for kind in (ObjectType.TEXT, ObjectType.ARROW, ObjectType.RECTANGLE):
+        _ = panel.add_text(kind, "Text") if kind is ObjectType.TEXT else panel.add_shape(kind)
+        width = panel._side.minimumSizeHint().width()
+        assert pane.minimumWidth() > (430 if kind is ObjectType.ARROW else 380), kind
+        assert width <= pane.minimumWidth() - 16, (kind, width, widest_controls(panel._side))

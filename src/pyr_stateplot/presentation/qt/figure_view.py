@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QPushButton,
     QScrollArea,
+    QStyle,
     QVBoxLayout,
     QWidget,
 )
@@ -293,12 +294,12 @@ class FigurePanel(QWidget):
         side_scroll.setFrameShape(QScrollArea.Shape.NoFrame)
         side_scroll.setWidget(side)
         side_scroll.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # it follows its controls
-        side_scroll.setMaximumWidth(330)
-        side_scroll.setMinimumWidth(310)  # the controls and a scroll bar
+        self._side_scroll = side_scroll  # its width follows the controls: _fit_pane
         layout = QHBoxLayout(self)
         layout.addLayout(main, 1)
         layout.addWidget(side_scroll)
         self._side = side
+        self._fit_pane()
 
         self.name.textChanged.connect(lambda _t: self._edited())
         for spin in (self.page_width, self.page_height):
@@ -724,7 +725,24 @@ class FigurePanel(QWidget):
             self._show_selection()
         self._edited()
 
+    def _fit_pane(self) -> None:
+        """Make the pane as wide as its widest row of controls and a scroll bar.
+
+        Windows draws text and buttons much wider than macOS, so a fixed width cut
+        controls off there; 310 to 330 pixels stays the width wherever they fit.
+        """
+        bar = max(16, self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent) + 2)
+        needed = self._side.minimumSizeHint().width() + bar
+        self._side_scroll.setMinimumWidth(max(310, needed))
+        self._side_scroll.setMaximumWidth(max(330, needed))
+
     def _show_selection(self) -> None:
+        try:
+            self._show_selection_values()
+        finally:
+            self._fit_pane()  # the rows shown depend on the object
+
+    def _show_selection_values(self) -> None:
         chosen = self.selected()
         one = chosen[0] if len(chosen) == 1 else None
         self.properties.setVisible(one is not None)

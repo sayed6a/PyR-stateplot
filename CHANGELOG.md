@@ -30,6 +30,7 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
   - **R** is looked for only in fixed folders, and the check at the start passes on only a few environment variables.
 
 ### Fixed
+- 2026-12-22 — **Figure Composer on Windows:** the controls beside the page were cut off, because Windows draws them wider than macOS; the pane now widens to fit them (not yet confirmed by a passing Windows run).
 - 2026-12-21 — **Windows** (found by the first automatic test run there; not yet confirmed by a passing run):
   - importing and saving data failed, because the files were written to disk through a handle that Windows treats as read-only;
   - a cancelled or failed import could leave a copy of the file behind, and the error shown was about the clean-up instead of the real cause;
