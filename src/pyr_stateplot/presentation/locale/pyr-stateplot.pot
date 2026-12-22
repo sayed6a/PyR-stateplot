@@ -529,6 +529,150 @@ msgstr ""
 msgid "No dataset selected"
 msgstr ""
 
+#: data_table_dialog.py
+#, python-brace-format
+msgid "A typed table can have at most {rows:,} rows; nothing was pasted."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Add 10 Rows"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Add Column"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "An X column (dose, time, concentration) and one or more Y columns of readings."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Another kind of table starts empty. The cells typed so far are not kept."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Blank"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Cells of the table"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Columns of your own; a column is stored as numbers when every filled cell is one."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Create Table"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Enter a dataset name"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Kind of table"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Measured variables"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Name of the selected column"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "New Data Table"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "New table"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "One column for each group; each row in a column is one independent unit."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "One row for each unit and one column for each variable measured on it."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "One row for each unit, measured twice: before and after, or left and right."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "One row for each unit: its level of each factor and its value."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Paired / before–after"
+msgstr ""
+
+#: data_table_dialog.py
+#, python-brace-format
+msgid "Ready: {rows} rows × {columns} columns."
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Remove Column"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Selected column"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Start a new table?"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "The pasted cells reach beyond the columns of this table; nothing was pasted."
+msgstr ""
+
+#: data_table_dialog.py
+#, python-brace-format
+msgid "The table was not stored: {exc}"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Two factors"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "X, numbers"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "X–Y and time course"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "numbers"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "numbers or text"
+msgstr ""
+
+#: data_table_dialog.py graph_view.py inspector.py
+msgid "Groups"
+msgstr ""
+
+#: data_table_dialog.py import_dialog.py
+msgid "Dataset name"
+msgstr ""
+
+#: data_table_dialog.py import_dialog.py inspector.py main_window.py transform_dialogs.py
+msgid "Description"
+msgstr ""
+
+#: data_table_dialog.py inspector.py
+#, python-brace-format
+msgid "… and {more} more"
+msgstr ""
+
 #: descriptives_view.py
 msgid "Alpha (interval of the mean is at 1 − alpha)"
 msgstr ""
@@ -1630,10 +1774,6 @@ msgid "Dataset"
 msgstr ""
 
 #: graph_view.py inspector.py
-msgid "Groups"
-msgstr ""
-
-#: graph_view.py inspector.py
 msgid "Mean"
 msgstr ""
 
@@ -1806,10 +1946,6 @@ msgid "Comma  ,"
 msgstr ""
 
 #: import_dialog.py
-msgid "Dataset name"
-msgstr ""
-
-#: import_dialog.py
 msgid "Date format"
 msgstr ""
 
@@ -1951,10 +2087,6 @@ msgstr ""
 #: import_dialog.py inspector.py
 #, python-brace-format
 msgid "column {number}"
-msgstr ""
-
-#: import_dialog.py inspector.py main_window.py transform_dialogs.py
-msgid "Description"
 msgstr ""
 
 #: import_dialog.py inspector.py main_window.py transform_dialogs.py
@@ -2350,11 +2482,6 @@ msgstr ""
 
 #: inspector.py
 #, python-brace-format
-msgid "… and {more} more"
-msgstr ""
-
-#: inspector.py
-#, python-brace-format
 msgid "… and {more} more with details"
 msgstr ""
 
@@ -2549,6 +2676,10 @@ msgid "&Import Data…"
 msgstr ""
 
 #: main_window.py
+msgid "&New Data Table…"
+msgstr ""
+
+#: main_window.py
 msgid "&New Design from Dataset…"
 msgstr ""
 
@@ -2717,6 +2848,11 @@ msgstr ""
 #: main_window.py
 #, python-brace-format
 msgid "Created experiment {design_name}"
+msgstr ""
+
+#: main_window.py
+#, python-brace-format
+msgid "Created {dataset_name}: {row_count:,} rows × {column_count} columns, kept as an original file with its checksum"
 msgstr ""
 
 #: main_window.py
@@ -3637,11 +3773,11 @@ msgid "decimal number (float64)"
 msgstr ""
 
 #: table_model.py
-msgid "text"
+msgid "whole number (int64)"
 msgstr ""
 
-#: table_model.py
-msgid "whole number (int64)"
+#: table_model.py data_table_dialog.py
+msgid "text"
 msgstr ""
 
 #: transform_dialogs.py

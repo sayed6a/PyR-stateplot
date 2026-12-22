@@ -10,6 +10,9 @@ adapters can be added later without changing callers.
 
 from __future__ import annotations
 
+import hashlib
+import re
+import tempfile
 from pathlib import Path
 
 from pyr_stateplot.application.ports import (
@@ -20,6 +23,7 @@ from pyr_stateplot.application.ports import (
     ProgressCallback,
 )
 from pyr_stateplot.application.project_service import ProjectSession
+from pyr_stateplot.domain.data_tables import DataTableDraft
 from pyr_stateplot.domain.dataset import (
     DEFAULT_PREVIEW_ROWS,
     DatasetVersionInfo,
@@ -72,6 +76,40 @@ class DatasetService:
         validate_dataset_name(request.dataset_name)
         validate_column_specs(tuple(request.columns), len(request.columns))
         return self._store(session).import_dataset(request, progress=progress, cancel=cancel)
+
+    def create_data_table(
+        self,
+        session: ProjectSession,
+        draft: DataTableDraft,
+        dataset_name: str,
+        description: str | None = None,
+        *,
+        progress: ProgressCallback | None = None,
+        cancel: CancelCheck | None = None,
+    ) -> DatasetVersionInfo:
+        """Store a typed table as a new dataset (ADR-029).
+
+        The cells are written once as a CSV file, which the ordinary import preserves
+        with its checksum and reads back; the checksum is compared, so what is stored
+        is exactly what was typed. The table's layout is recorded with the version.
+        """
+        name = validate_dataset_name(dataset_name)
+        table = draft.validated()
+        data = table.to_csv_bytes()
+        stem = re.sub(r"[^\w .-]", "_", name).strip(" .")[:100] or "table"
+        with tempfile.TemporaryDirectory(prefix="pyr-stateplot-table-") as folder:
+            source = Path(folder) / f"{stem}.csv"
+            source.write_bytes(data)
+            request = ImportRequest(
+                source_path=source,
+                options=table.import_options(),
+                columns=table.column_specs(),
+                dataset_name=name,
+                description=description,
+                expected_sha256=hashlib.sha256(data).hexdigest(),
+                typed_table=table.layout(),
+            )
+            return self.import_dataset(session, request, progress=progress, cancel=cancel)
 
     def list_datasets(self, session: ProjectSession) -> list[DatasetVersionInfo]:
         return self._store(session).list_datasets()

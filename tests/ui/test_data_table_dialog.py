@@ -1,0 +1,163 @@
+"""Data › New Data Table… (M10 slice 2, ADR-029)."""
+
+from __future__ import annotations
+
+import importlib.util
+
+import pytest
+
+from tests.fixtures.analysis import StubEngine
+
+pytestmark = pytest.mark.skipif(
+    importlib.util.find_spec("PySide6") is None, reason="PySide6 not installed"
+)
+
+
+@pytest.fixture
+def window(app, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from tests.ui.test_analysis_view import make_window
+
+    def unexpected(*args, **kwargs):  # a question box would wait for ever offscreen
+        raise AssertionError(f"unexpected question: {args[1:3]}")
+
+    monkeypatch.setattr(QMessageBox, "question", unexpected)
+    window = make_window(tmp_path, StubEngine())
+    yield window
+    window.close()
+    window.deleteLater()
+
+
+def type_cell(dialog, row, column, text):
+    from PySide6.QtWidgets import QTableWidgetItem
+
+    dialog.grid.setItem(row, column, QTableWidgetItem(text))
+
+
+def headers(dialog):
+    return [dialog.grid.horizontalHeaderItem(c).text() for c in range(dialog.grid.columnCount())]
+
+
+def choose_kind(dialog, title):
+    rows = [dialog.kinds.item(i).text() for i in range(dialog.kinds.count())]
+    dialog.kinds.setCurrentRow(rows.index(title))
+
+
+def test_a_groups_table_is_typed_created_and_shown(window):
+    from tests.ui.test_data_grid import wait_until
+
+    assert window.new_data_table_action.isEnabled()
+    dialog = window.new_data_table_dialog()
+    assert headers(dialog) == ["Group A", "Group B", "Group C"]
+    assert not dialog.create_button.isEnabled()
+    assert "no values yet" in dialog.problems.text()
+    dialog.dataset_name.setText("Plant height")
+    type_cell(dialog, 0, 0, "4.1")
+    type_cell(dialog, 1, 0, "3,9")  # a decimal comma: refused, not changed
+    assert not dialog.create_button.isEnabled()
+    assert "'3,9' is not a number" in dialog.problems.text()
+    type_cell(dialog, 1, 0, "3.9")
+    type_cell(dialog, 0, 1, "5.0")
+    type_cell(dialog, 0, 2, "6.25")
+    assert dialog.create_button.isEnabled()
+    assert "Ready: 2 rows × 3 columns" in dialog.problems.text()
+    dialog.create()
+    wait_until(lambda: not dialog.busy)
+    version = dialog.result_version
+    assert version is not None, dialog.problems.text()
+    assert version.transformation["typed_table"]["kind"] == "groups"
+    assert version.row_count == 2
+    assert window.data_studio.version.dataset_version_id == version.dataset_version_id
+    assert "Created Plant height" in window.statusBar().currentMessage()
+
+
+def test_columns_can_be_added_renamed_and_removed_where_the_kind_allows(window):
+    dialog = window.new_data_table_dialog()
+    dialog.add_column()
+    assert headers(dialog)[-1] == "Group D"
+    dialog.grid.setCurrentCell(0, 0)
+    dialog.column_name.setText("Control")
+    dialog.column_name.textEdited.emit("Control")
+    assert headers(dialog)[0] == "Control"
+    dialog.remove_column()
+    assert headers(dialog) == ["Group B", "Group C", "Group D"]
+    dialog.grid.setCurrentCell(0, 0)
+    dialog.remove_column()
+    dialog.grid.setCurrentCell(0, 0)
+    dialog.remove_column()
+    assert headers(dialog) == ["Group D"]  # the last group stays
+    assert not dialog.remove_column_button.isEnabled()
+
+    choose_kind(dialog, "Paired / before–after")
+    assert headers(dialog) == ["Unit", "Before", "After"]
+    assert not dialog.add_column_button.isEnabled()
+    dialog.grid.setCurrentCell(0, 1)
+    assert not dialog.remove_column_button.isEnabled()
+
+    choose_kind(dialog, "X–Y and time course")
+    dialog.grid.setCurrentCell(0, 0)
+    assert not dialog.remove_column_button.isEnabled()  # the X column stays
+    dialog.add_column()
+    assert headers(dialog) == ["X", "Y 1", "Y 2", "Y 3"]
+    dialog.done(0)
+
+
+def test_pasted_cells_are_kept_as_they_are_and_add_rows(window):
+    dialog = window.new_data_table_dialog()
+    choose_kind(dialog, "Measured variables")
+    dialog.grid.setCurrentCell(0, 0)
+    rows = "\n".join(f"plot {i}\t{i}.5\t{i * 2}" for i in range(1, 21)) + "\n"
+    assert dialog.paste(rows)
+    assert dialog.grid.rowCount() == 20
+    assert dialog.grid.item(19, 1).text() == "20.5"
+    assert dialog.create_button.isEnabled(), dialog.problems.text()
+    assert dialog.paste("a\t1\t2\t3")  # one column more: a variable column is added
+    assert headers(dialog)[-1] == "Variable 3"
+    assert dialog.paste(" 7\t1\t2")
+    assert "' 7' starts or ends with a space" in dialog.problems.text()
+    dialog.done(0)
+
+
+def test_another_kind_asks_before_the_typed_cells_go(window):
+    dialog = window.new_data_table_dialog()
+    type_cell(dialog, 0, 0, "1")
+    dialog.confirm_discard = lambda: False
+    choose_kind(dialog, "Blank")
+    assert dialog.kind.value == "groups"
+    assert dialog.kinds.currentItem().text() == "Groups"
+    assert dialog.grid.item(0, 0).text() == "1"
+    dialog.confirm_discard = lambda: True
+    choose_kind(dialog, "Blank")
+    assert headers(dialog) == ["Column 1", "Column 2", "Column 3"]
+    assert dialog.grid.item(0, 0) is None
+    dialog.done(0)
+
+
+def test_paste_beyond_fixed_columns_is_refused_whole(window):
+    dialog = window.new_data_table_dialog()
+    dialog.confirm_discard = lambda: True
+    choose_kind(dialog, "Two factors")
+    dialog.grid.setCurrentCell(0, 1)
+    assert not dialog.paste("a\tb\tc")
+    assert "nothing was pasted" in dialog.problems.text()
+    assert dialog.grid.item(0, 1) is None
+    dialog.done(0)
+
+
+def test_a_failed_store_says_so_and_keeps_the_dialog(window, monkeypatch):
+    from pyr_stateplot.domain.errors import DuplicateDatasetNameError
+    from tests.ui.test_data_grid import wait_until
+
+    def refuse(*args, **kwargs):
+        raise DuplicateDatasetNameError("A dataset named 'x' already exists", user_action="Rename.")
+
+    dialog = window.new_data_table_dialog()
+    type_cell(dialog, 0, 0, "1")
+    monkeypatch.setattr(window._datasets, "create_data_table", refuse)
+    dialog.create()
+    wait_until(lambda: not dialog.busy)
+    assert dialog.result_version is None
+    assert "not stored" in dialog.problems.text() and "Rename." in dialog.problems.text()
+    assert dialog.create_button.isEnabled()
+    dialog.done(0)

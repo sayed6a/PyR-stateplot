@@ -532,6 +532,9 @@ class ImportRequest:
     dataset_name: str
     description: str | None = None
     expected_sha256: str | None = None  # from the preview; detects a changed source
+    # Set for a table typed into the app (ADR-029): the source is a file the app wrote,
+    # so no outside path is recorded, and the table's layout is kept with the version.
+    typed_table: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)

@@ -49,6 +49,21 @@ The simplest table has one row for each experimental unit, a column that identif
 
 If your groups stand side by side in columns, import the file as it is and use **Data › Reshape** with **Wide to long: several columns become rows**.
 
+### Typing a new table
+
+**Data › New Data Table** opens an empty table of the kind you choose:
+
+- **Groups**: one column for each group; each row in a column is one independent unit.
+- **Two factors**: one row for each unit, with its level of each factor and its value.
+- **Paired / before–after**: one row for each unit, with its two measurements.
+- **X–Y and time course**: an X column (dose, time, concentration) and one or more Y columns.
+- **Measured variables**: one row for each unit and one column for each variable.
+- **Blank**: columns of your own. A column is stored as numbers when every filled cell is a number, and as text otherwise.
+
+Type or paste the cells (paste takes tab-separated cells, as spreadsheets copy them). Write numbers with a point for decimals, and leave a cell empty for a missing value. Nothing you type is changed: a cell that is not a number in a number column, or that starts or ends with a space, is listed under the table, and **Create Table** stays off until every problem is gone. The table is kept as an original file with its checksum, like an imported file, and a later change to it makes a new version.
+
+A Groups table, like a table imported with groups side by side, still needs **Data › Reshape** to one row for each measurement before it can be analysed. Making that step for you is planned.
+
 ### Importing
 
 - Nothing is guessed silently. You confirm the type of every column, the decimal separator, and the order of day and month in dates.

@@ -315,12 +315,13 @@ class FileSystemDatasetStore:
                 if progress is not None:
                     progress("Recording metadata", 0.95)
                 with transaction(conn):
+                    typed = request.typed_table is not None  # no outside file to point to
                     repo.insert_raw_file(
                         conn,
                         raw_info,
                         project,
-                        source_path=str(source.resolve()),
-                        source_modified_at=_mtime(stat),
+                        source_path=None if typed else str(source.resolve()),
+                        source_modified_at=None if typed else _mtime(stat),
                     )
                     repo.insert_dataset_version(conn, version, project, new_dataset=True)
                     repo.insert_transformation(
@@ -358,6 +359,11 @@ class FileSystemDatasetStore:
                             "options": options.to_dict(),
                             "engine": engine_versions(options),
                             "app_version": __version__,
+                            **(
+                                {"typed_table": request.typed_table}
+                                if request.typed_table is not None
+                                else {}
+                            ),
                         },
                         now,
                     )
@@ -455,6 +461,8 @@ class FileSystemDatasetStore:
             "excluded_columns": excluded,  # left out by the user's explicit choice
             "warnings": [w.to_dict() for w in [*raw.issues, *warnings]],
         }
+        if request.typed_table is not None:
+            transformation["typed_table"] = request.typed_table
         return DatasetVersionInfo(
             dataset_id=dataset_id,
             dataset_name=name,

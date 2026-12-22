@@ -1,6 +1,6 @@
 # ADR-029 — Data tables, replicates and an easier start (M10)
 
-- **Status:** Slice 1 accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
+- **Status:** Slices 1 and 2 accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs; the open decision on technical replicates), ADR-023 (measured variables), ADR-024 (guided rules); PRD v1.0 §7, §8.1
 
@@ -21,6 +21,22 @@ M10 also adds new data tables typed into the app and replicate columns (later sl
 3. **Guided rule G08** (rules version 2): association or prediction on a measured-variables design with one variable recommends nothing, offers descriptive statistics and says to make a design with two or more variables. The rules learn the number of mapped variables, a count, never a value.
 4. **Analysis commands are available whenever a project is open.** Without a selected design they say that an analysis needs to know what one independent unit is and which column holds the groups or variables, and offer **New Design…** when a dataset is selected. Run Again and Validate Design still need a design or a run.
 
+## Decisions — slice 2: tables typed into the app
+
+1. **A typed table is an imported file that the app wrote.** `domain/data_tables.py` holds the table as typed: its kind, its columns (label, value, X, or free) and every cell as text. On **Create Table** the cells are written once as a UTF-8 CSV file (comma, quotes only where needed, `\n` line ends, no byte-order mark), so the same table always gives the same bytes. That file goes through the ordinary import: it is copied into `data/raw/` with its SHA-256, compared with the checksum of the bytes written, read back and stored as Parquet. Reproduction, the project check, archives and reports therefore treat it like any import. No migration was needed.
+2. **What is recorded.** `raw_files.source_path` and `source_modified_at` are empty, because there is no outside file; the import record and the `dataset.imported` event carry `typed_table`: layout version, kind, column names and kinds, and the number of rows. Later slices read the kind to propose a design.
+3. **Nothing typed is changed.** A blank cell is a missing value and nothing else is: no missing-value tokens, no trimming. A value cell must be a decimal number with a point (no thousands separators, no NaN or infinity). A cell with surrounding spaces, a line break or a tab, an empty row inside the table, or a row with values but no unit, group or level is refused with its row and column. Spare empty rows after the last filled one are not part of the table. Limits: 10,000 rows, 200 columns, 500 characters a cell.
+4. **Column types follow the kind.** Labels are stored as text and values as decimal numbers. In a Blank table a column is stored as numbers when every filled cell is a number, otherwise as text; an empty column is text. Roles (unit, group, outcome) are left empty: the design states them, which the user confirms.
+5. **The kinds and their columns.** Groups (one column per group; groups can be added), Two factors (Factor A, Factor B, Value; fixed), Paired (Unit, Before, After; fixed), X–Y (X and Y columns; Y columns can be added), Measured variables (Unit and variables; variables can be added), Blank (free columns). The last column of the kind that can be added stays.
+6. **The dialog** (Data › New Data Table…) lists every problem under the grid and keeps Create Table off until there is none. Paste takes tab-separated cells as they are and adds rows, and columns where the kind allows; a paste that does not fit is refused whole. Choosing another kind asks before typed cells are dropped. Tab leaves the grid; arrows move between cells (ADR-028).
+
+### Adaptations of the approved scope in slice 2
+
+- The command is in the **Data** menu, next to Import Data, not in the File menu as the proposal said, because the Data menu is where datasets are made.
+- Two factors is a long table (one row per unit), not a grid of one factor by the other; replicate sub-columns, as in other programs' grouped tables, belong to slice 3.
+- A Groups table is stored wide, as typed. The long form that analyses read is still made with Data › Reshape; slice 4 makes it the recorded step that the proposed design starts from.
+- In a Blank table, the type of each column is decided from its cells and shown only as "numbers or text" before the table is created; the stored type is shown afterwards in the tooltip of each column heading in the data grid.
+
 ## Adaptation of the approved scope
 
 The proposal says that "a single column can be described without a design". This slice keeps the design step, with one variable allowed, because n must still be the number of independent units, which only a design states. The typed tables of later M10 slices will propose their own design, so the step becomes a confirmation, not a separate task. The owner may ask for a description without any design.
@@ -37,3 +53,6 @@ The proposal says that "a single column can be described without a design". This
 - `tests/integration/test_experiments.py`: a second design of the same dataset is stored; the same version mapped twice to one design is refused.
 - `tests/unit/test_guidance_rules.py`: G08, and every combination of answers with a one-variable design.
 - `tests/ui/test_design_first.py`: the eight analysis commands without a design, with and without a dataset; the explanation's buttons; one dataset with a design by group and a one-variable design, described, with correlation refused.
+- `tests/unit/test_data_tables.py`: every kind's starting columns; which cells are numbers; no trimming, no dropped rows; labels needed beside values; column names; columns that fit the kind; the bytes of the original; types; the layout.
+- `tests/integration/test_typed_tables.py`: the stored original equals the bytes written and its checksum; values read back with blank cells missing; layout and event recorded; no outside path; reproduction and the project check pass; every kind with its column types; a refused table and a duplicate name leave nothing behind.
+- `tests/ui/test_data_table_dialog.py`: typing, refusing a decimal comma, creating and showing the table; adding, renaming and removing columns where the kind allows; paste adding rows and columns, and refused whole when it does not fit; the question before another kind drops cells; a failed store keeps the dialog. `tests/ui/test_keyboard.py` includes the dialog.

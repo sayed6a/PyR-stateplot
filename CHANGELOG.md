@@ -5,6 +5,7 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
 ## Unreleased
 
 ### Added
+- 2026-12-22 — **Data › New Data Table…** Type or paste a small table into the app: groups, two factors, paired, X–Y and time course, measured variables, or blank. It is kept as an original file with its checksum, like an imported one; cells are never changed, and problems are listed until they are corrected (M10; ADR-029).
 - 2026-12-22 — **One dataset, several designs.** A table no longer has to be imported again for a second outcome or another view of it; each design keeps its own analyses. Older projects are upgraded once, with a backup (M10; ADR-029).
 - 2026-12-22 — **One column can be described.** A measured-variables design may have a single variable; correlation and regression say that they need two.
 - 2026-12-22 — **The analysis commands say what they need.** Without a design they explain why one is needed and offer to make it from the selected dataset, instead of staying grey.

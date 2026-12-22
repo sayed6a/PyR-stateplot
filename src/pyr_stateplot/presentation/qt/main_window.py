@@ -76,6 +76,7 @@ from pyr_stateplot.presentation.qt.archive_dialogs import (
 )
 from pyr_stateplot.presentation.qt.comparison_view import ComparisonDialog
 from pyr_stateplot.presentation.qt.data_studio import DataStudio, problem_text
+from pyr_stateplot.presentation.qt.data_table_dialog import NewDataTableDialog
 from pyr_stateplot.presentation.qt.descriptives_view import DescriptivesDialog
 from pyr_stateplot.presentation.qt.design_view import DesignDialog, DesignPanel, experiment_line
 from pyr_stateplot.presentation.qt.export_dialog import ExportDialog
@@ -481,6 +482,9 @@ class MainWindow(QMainWindow):
                 edit_menu.addAction(action)
 
         data_menu = self.menuBar().addMenu(tr("&Data"))
+        self.new_data_table_action = QAction(tr("&New Data Table…"), self)
+        self.new_data_table_action.triggered.connect(lambda: self.new_data_table_dialog().exec())
+        data_menu.addAction(self.new_data_table_action)
         self.import_action = QAction(tr("&Import Data…"), self)
         self.import_action.triggered.connect(self._import_data)
         data_menu.addAction(self.import_action)
@@ -797,6 +801,7 @@ class MainWindow(QMainWindow):
         self.close_action.setEnabled(is_open)
         self.export_archive_action.setEnabled(is_open)
         self.import_action.setEnabled(is_open)
+        self.new_data_table_action.setEnabled(is_open)
         studio = self.data_studio
         shown = is_open and studio.version is not None and not studio.busy
         clean = shown and not studio.dirty and not self._reproducing
@@ -1439,6 +1444,29 @@ class MainWindow(QMainWindow):
         dialog = ImportDialog(self._datasets, self._session, path, self)
         dialog.accepted.connect(lambda: self._import_finished(dialog))
         return dialog
+
+    def new_data_table_dialog(self) -> NewDataTableDialog:
+        """Create the dialog for a typed table; the caller shows it (``exec``/``open``)."""
+        assert self._session is not None
+        dialog = NewDataTableDialog(self._datasets, self._session, self)
+        dialog.accepted.connect(lambda: self._table_created(dialog))
+        return dialog
+
+    def _table_created(self, dialog: NewDataTableDialog) -> None:
+        version = dialog.result_version
+        if version is None:
+            return
+        self.statusBar().showMessage(
+            tr(
+                "Created {dataset_name}: {row_count:,} rows × {column_count} columns, "
+                "kept as an original file with its checksum",
+                dataset_name=version.dataset_name,
+                row_count=version.row_count,
+                column_count=version.column_count,
+            ),
+            15_000,
+        )
+        self.refresh_datasets(select=version.dataset_version_id)
 
     def _import_finished(self, dialog: ImportDialog) -> None:
         version = dialog.result_version
