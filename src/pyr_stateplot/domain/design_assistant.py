@@ -154,11 +154,13 @@ def advise(answers: AssistantAnswers, profile: TableProfile | None) -> Advice:
         return Advice(
             next_step="A design counts units, so it needs a column that names each unit. "
             "If each cell of the value columns is a separate unit (a Groups table: one column "
-            "per group), use Data › One Row per Unit, which names the unit of each cell. If "
-            "each column is one unit measured on every row (one row per time, one column per "
-            "culture), do not use One Row per Unit: it would count every reading as a unit. "
-            "Use Data › Reshape (wide to long) so that the column names become the unit "
-            "column, then use this assistant again on the new dataset.",
+            "per group), use Data › One Row per Unit with each filled cell as one unit. If each "
+            "column is one unit measured on every row (one row per time, one column per "
+            "culture), use Data › One Row per Unit with each column as one unit, keeping the "
+            "time column; treating each cell as a unit would count every reading as a unit. "
+            "Wells of one culture are technical repeats, not units: summarise them first with "
+            "Data › Summarise Technical Repeats. Then use this assistant again on the new "
+            "dataset.",
         )
     if profile is None:
         return Advice(question="Reading the data…")

@@ -5,6 +5,7 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
 ## Unreleased
 
 ### Added
+- 2026-12-22 — **One Row per Unit for growth curves.** Data › One Row per Unit can now treat each column as one unit measured on every row, as a plate reader exports a growth curve (one row per time, one column per culture). Each culture becomes one unit with its group, the time column is kept beside each value, and a missing reading is recorded and never filled in. A time that is blank or repeated stops the step. Wells of one culture are summarised first with Summarise Technical Repeats, as the dialog says (M11; ADR-030).
 - 2026-12-22 — **Experiment › Design Assistant…** For the selected dataset, it asks in words:
   - which column names each unit;
   - whether a unit has several rows, and what differs between them;

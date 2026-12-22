@@ -182,3 +182,138 @@ def test_value_columns_of_different_measurements_are_refused(session):
     with pytest.raises(TransformationError) as caught:
         datasets.transform(s, operation)
     assert "'Column 3' does not hold numbers" in caught.value.problems
+
+
+# ---------------------------------------------------------------- one unit per column (M11)
+# A growth curve as a plate reader exports it: one row per time, one column per culture.
+CURVE_ROWS = [
+    "0,0.051,0.049,0.052",
+    "5,0.080,0.071,",
+    "10,0.150,0.122,0.090",
+    "15,0.260,0.210,0.130",
+]
+
+
+def imported(session, header, rows, name):
+    from tests.fixtures.demo import import_csv
+    from tests.integration.test_measured_variables_design import write
+
+    s, _ = session
+    return import_csv(s, write(s.root / f"{name}.csv", header, rows), name)
+
+
+def curve_operation(version, **changes):
+    c = ids(version)
+    values = dict(
+        source_version_id=version.dataset_version_id,
+        value_column_ids=(c["C1"], c["C2"], c["T1"]),
+        groups=("Control", "Control", "Treated"),
+        keep_column_ids=(c["time_min"],),
+        unit_to="Culture",
+        group_to="Group",
+        value_to="OD",
+        dataset_name="Cultures over time",
+        unit_per_column=True,
+    )
+    values.update(changes)
+    return UnitsFromColumns(**values)
+
+
+def test_each_column_of_a_time_course_becomes_one_unit_at_every_time(session):
+    from pyr_stateplot.domain.operation_plans import from_parameters, to_parameters
+
+    s, datasets = session
+    version = imported(session, "time_min,C1,C2,T1", CURVE_ROWS, "Plate")
+    made = datasets.transform(s, curve_operation(version))
+    assert [c.name for c in made.columns] == ["Culture", "Group", "time_min", "OD"]
+    unit, group, time, od = made.columns
+    assert unit.role is ColumnRole.EXPERIMENTAL_UNIT_ID
+    assert unit.description == "The name of the value column: each column is one unit"
+    assert group.role is ColumnRole.GROUP and od.role is ColumnRole.OUTCOME
+    assert time.data_type is version.columns[0].data_type  # the time keeps its type
+    values = read(datasets, s, made)
+    assert values["Culture"] == ["C1"] * 4 + ["C2"] * 4 + ["T1"] * 3  # T1 at 5 min is blank
+    assert values["Group"] == ["Control"] * 8 + ["Treated"] * 3
+    assert values["time_min"] == [0, 5, 10, 15, 0, 5, 10, 15, 0, 10, 15]
+    assert values["OD"] == [0.051, 0.08, 0.15, 0.26, 0.049, 0.071, 0.122, 0.21, 0.052, 0.09, 0.13]
+    record = datasets.transformation_for(s, made.dataset_version_id)
+    results = record.parameters["results"]
+    assert (results["units"], results["missing_readings"]) == (3, 1)
+    assert "blank_cells_left_out" not in results
+    assert results["left_out_cells"] == [{"column": "T1", "row": 2}]
+    assert record.parameters["unit_per_column"] is True
+    rebuilt = from_parameters(record.kind, record.parameters, version)
+    assert rebuilt.unit_per_column is True
+    assert to_parameters(curve_operation(version))["unit_per_column"] is True
+    assert datasets.reproduce(s, made.dataset_version_id).status is ReproductionStatus.REPRODUCED
+
+
+def test_a_record_made_before_the_per_column_choice_still_rebuilds_cell_units(session):
+    from pyr_stateplot.domain.operation_plans import from_parameters, to_parameters
+
+    s, _ = session
+    version = typed(session, TableKind.GROUPS, GROUP_ROWS, "Weights")
+    parameters = to_parameters(groups_operation(version))
+    del parameters["unit_per_column"]  # as stored by M10
+    rebuilt = from_parameters(TransformationKind.UNITS_FROM_COLUMNS, parameters, version)
+    assert rebuilt.unit_per_column is False
+
+
+def test_wells_of_one_culture_are_summarised_first_then_each_culture_is_one_unit(session):
+    from pyr_stateplot.domain.operations import (
+        MissingRepeats,
+        RepeatSet,
+        RepeatStatistic,
+        SummariseRepeats,
+    )
+
+    s, datasets = session
+    rows = ["0,0.05,0.06,0.04,0.05,0.05,0.05", "5,0.10,0.12,0.11,0.07,0.08,0.06"]
+    plate = imported(session, "time_min,C_w1,C_w2,C_w3,T_w1,T_w2,T_w3", rows, "Wells")
+    c = ids(plate)
+    sets = (
+        RepeatSet("Control", (c["C_w1"], c["C_w2"], c["C_w3"])),
+        RepeatSet("Treated", (c["T_w1"], c["T_w2"], c["T_w3"])),
+    )
+    summary = datasets.transform(
+        s,
+        SummariseRepeats(
+            plate.dataset_version_id, sets, RepeatStatistic.MEAN, MissingRepeats.REQUIRE_ALL
+        ),
+    )
+    m = ids(summary)
+    made = datasets.transform(
+        s,
+        UnitsFromColumns(
+            summary.dataset_version_id, (m["Control"], m["Treated"]), ("Control", "Treated"),
+            (m["time_min"],), "Culture", "Group", "OD", "Cultures", unit_per_column=True,
+        ),
+    )  # fmt: skip
+    values = read(datasets, s, made)
+    assert values["Culture"] == ["Control", "Control", "Treated", "Treated"]  # 2 units, not 6
+    assert values["OD"] == pytest.approx([0.05, 0.11, 0.05, 0.07], rel=1e-12)
+    record = datasets.transformation_for(s, made.dataset_version_id)
+    assert record.parameters["results"]["units"] == 2
+
+
+@pytest.mark.parametrize(
+    ("rows", "match"),
+    [
+        (["0,1,2,3", "5,1,2,3", "5,2,3,4"], "names 1 row"),
+        (["0,1,2,3", ",1,2,3"], "1 row"),
+    ],
+)
+def test_a_time_column_that_does_not_name_each_row_once_is_refused(session, rows, match):
+    s, datasets = session
+    version = imported(session, "time_min,C1,C2,T1", rows, "Bad")
+    with pytest.raises(TransformationError, match=match) as refused:
+        datasets.transform(s, curve_operation(version))
+    assert refused.value.user_action
+    assert len(datasets.list_datasets(s)) == 1  # nothing stored
+
+
+def test_each_column_as_a_unit_needs_the_time_column(session):
+    s, datasets = session
+    version = imported(session, "time_min,C1,C2,T1", CURVE_ROWS, "Plate")
+    with pytest.raises(TransformationError, match="keep the column that says the time"):
+        datasets.transform(s, curve_operation(version, keep_column_ids=()))

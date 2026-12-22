@@ -528,6 +528,11 @@ def _plan_units(operation: UnitsFromColumns, columns: _Columns) -> OperationPlan
         _refuse("Every value column needs a group")
     if operation.group_to is None and len(set(groups)) > 1:
         _refuse("The value columns belong to several groups, so a group column is needed")
+    if operation.unit_per_column and not keep:
+        _refuse(
+            "Each column is one unit measured on every row, so keep the column that says "
+            "the time or condition of each row"
+        )
     names = [operation.unit_to, operation.group_to, *(c.name for c in keep), operation.value_to]
     taken: list[str] = []
     for new_name in (n for n in names if n is not None):
@@ -551,7 +556,11 @@ def _plan_units(operation: UnitsFromColumns, columns: _Columns) -> OperationPlan
         ColumnSpec(
             0, operation.unit_to, DataType.STRING, ColumnRole.EXPERIMENTAL_UNIT_ID,
             MeasurementLevel.NOMINAL,
-            description="Made from the column and row of each value",
+            description=(
+                "The name of the value column: each column is one unit"
+                if operation.unit_per_column
+                else "Made from the column and row of each value"
+            ),
         )
     ]  # fmt: skip
     origins: list[str | None] = [None]
@@ -800,6 +809,7 @@ def to_parameters(operation: Operation) -> dict[str, Any]:
             "group_to": operation.group_to,
             "value_to": operation.value_to,
             "dataset_name": operation.dataset_name,
+            "unit_per_column": operation.unit_per_column,
         }
     if isinstance(operation, SummariseRepeats):
         return {
@@ -912,6 +922,7 @@ def from_parameters(
             p["value_to"],
             p["dataset_name"],
             note,
+            bool(p.get("unit_per_column", False)),  # absent from records before ADR-030
         )
     if kind is TransformationKind.SUMMARY_MEASURES:
         return SummaryMeasures(

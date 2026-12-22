@@ -2479,6 +2479,10 @@ msgid "Metadata revision of version {source}"
 msgstr ""
 
 #: inspector.py
+msgid "Missing readings (left out, not filled in)"
+msgstr ""
+
+#: inspector.py
 msgid "Missing results (missing inputs)"
 msgstr ""
 
@@ -4617,11 +4621,27 @@ msgid "Columns repeated on each row, such as X"
 msgstr ""
 
 #: units_dialog.py
+msgid "Each column is one unit, measured on every row (a time course)"
+msgstr ""
+
+#: units_dialog.py
+msgid "Each filled cell is one unit (a Groups or X–Y table)"
+msgstr ""
+
+#: units_dialog.py
 msgid "Each filled cell of the ticked value columns becomes one unit, labelled by its column and row. A blank cell is not a unit: it makes no row, and how many there were, and where, is recorded."
 msgstr ""
 
 #: units_dialog.py
+msgid "Each ticked value column is one unit, such as one culture, measured on every row; keep the column that says the time of each row. Each time must appear once. A blank cell is a missing reading: it makes no row, is recorded and is never filled in. Wells of one culture are technical repeats: summarise them first with Data › Summarise Technical Repeats."
+msgstr ""
+
+#: units_dialog.py
 msgid "Group column name"
+msgstr ""
+
+#: units_dialog.py
+msgid "If X is a time and each Y column is one culture or animal followed over time, choose that each column is one unit."
 msgstr ""
 
 #: units_dialog.py
@@ -4635,6 +4655,10 @@ msgstr ""
 
 #: units_dialog.py
 msgid "The table declared technical repeats. Summarise them first with Data › Summarise Technical Repeats, then make one row per unit from the summaries; the repeat columns are not ticked here."
+msgstr ""
+
+#: units_dialog.py
+msgid "The time of each row (kept beside each value)"
 msgstr ""
 
 #: units_dialog.py
@@ -4659,6 +4683,10 @@ msgstr ""
 
 #: units_dialog.py
 msgid "Value columns and their groups"
+msgstr ""
+
+#: units_dialog.py
+msgid "What is one unit?"
 msgstr ""
 
 #: units_dialog.py

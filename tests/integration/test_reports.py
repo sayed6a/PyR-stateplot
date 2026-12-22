@@ -264,6 +264,40 @@ def test_the_sources_say_how_units_were_made_from_cells(project):
     assert "each filled cell made one unit; 0 blank cell(s) were not units" in made
 
 
+def test_the_sources_say_each_column_was_one_unit_over_time(project, tmp_path):
+    from tests.fixtures.demo import import_csv
+    from tests.integration.test_measured_variables_design import write
+
+    session, datasets = project.session, project.reports._datasets
+    rows = ["0,0.05,0.06", "5,0.09,", "10,0.20,0.18"]
+    plate = import_csv(session, write(tmp_path / "p.csv", "time_min,C1,T1", rows), "Plate")
+    ids = {c.name: c.column_id for c in plate.columns}
+    made_version = datasets.transform(
+        session,
+        UnitsFromColumns(
+            plate.dataset_version_id, (ids["C1"], ids["T1"]), ("Control", "Treated"),
+            (ids["time_min"],), "Culture", "Group", "OD", "Cultures", unit_per_column=True,
+        ),
+    )  # fmt: skip
+    ids = {c.name: c.column_id for c in made_version.columns}
+    graph = project.graphs.save(
+        session, "Cultures",
+        project.graphs.spec_from_dataset(
+            session, made_version.dataset_version_id, ids["Group"], ids["OD"]
+        ),
+    )  # fmt: skip
+    spec = ReportSpec("T", blocks=(
+        ReportBlock("g", BlockKind.GRAPH, graph_id=graph.graph_id),
+        ReportBlock("r", BlockKind.REPRODUCIBILITY),
+    ))  # fmt: skip
+    resolved = project.reports.resolve(session, spec)
+    data = next(p for p in resolved.parts if isinstance(p, TablePart) and p.title == "Data")
+    made = dict(data.rows)["Cultures, version 1"]
+    assert "each value column made one unit, measured on every row" in made
+    assert "1 missing reading(s) were left out, not filled in" in made
+    assert "filled cell" not in made
+
+
 def test_the_sources_say_which_summary_measure_was_used(project, tmp_path):
     from tests.fixtures.demo import import_csv
     from tests.integration.test_measured_variables_design import write

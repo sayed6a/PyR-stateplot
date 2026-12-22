@@ -375,6 +375,11 @@ class UnitsFromColumns:
     "<column> · row <n>", the group of its column (when ``group_to`` is given), the
     columns in ``keep_column_ids`` repeated, and the value. A blank cell is no unit and
     makes no row; how many there were and where is recorded. The output is a new dataset.
+
+    With ``unit_per_column`` each value column is one unit measured on every row (a time
+    course with one column per culture and one row per time): the unit is named by its
+    column, the first kept column (the time) must name each row once, and a blank cell is
+    a missing reading of that unit, left out and recorded, never filled in (ADR-030).
     """
 
     source_version_id: str
@@ -386,6 +391,7 @@ class UnitsFromColumns:
     value_to: str
     dataset_name: str
     note: str | None = None
+    unit_per_column: bool = False
 
 
 class SummaryMeasure(StrEnum):

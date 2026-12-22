@@ -534,8 +534,18 @@ class ReportService:
                 results = record.parameters.get("results") or {}
                 made += f"; {results.get('units_without_summary', 0)} unit(s) without a summary"
             if record.kind is TransformationKind.UNITS_FROM_COLUMNS:
-                blank = (record.parameters.get("results") or {}).get("blank_cells_left_out", 0)
-                made += f"; each filled cell made one unit; {blank} blank cell(s) were not units"
+                results = record.parameters.get("results") or {}
+                blank = results.get("blank_cells_left_out", 0)
+                if record.parameters.get("unit_per_column"):
+                    made += (
+                        "; each value column made one unit, measured on every row; "
+                        f"{results.get('missing_readings', 0)} missing reading(s) were left "
+                        "out, not filled in"
+                    )
+                else:
+                    made += (
+                        f"; each filled cell made one unit; {blank} blank cell(s) were not units"
+                    )
             if record.parameters.get("note"):  # why rows or values were changed
                 made += f"; reason: {record.parameters['note']}"
             sources.origins[current] = made

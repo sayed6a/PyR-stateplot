@@ -58,7 +58,9 @@ def test_rows_without_a_unit_are_counted_not_dropped():
 def test_without_a_unit_column_the_next_step_comes_before_any_design():
     advice = advise(AssistantAnswers(None), None)
     assert advice.design_type is None and "One Row per Unit" in advice.next_step
-    assert "do not use One Row per Unit: it would count every reading" in advice.next_step
+    assert "with each column as one unit, keeping the time column" in advice.next_step
+    assert "would count every reading as a unit" in advice.next_step
+    assert "Summarise Technical Repeats" in advice.next_step
 
 
 def test_one_row_per_unit_gives_the_design_from_the_columns_named():

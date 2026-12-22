@@ -1,6 +1,6 @@
 # ADR-030 — Repeated measures, summary measures and their graphs (M11)
 
-- **Status:** Slices 1 to 4 accepted and implemented (2026-12-22, on macOS; slices 1 to 3 also by the automatic tests on Windows; slice 4 once its run passes; not reviewed by the owner). The M11 exit gate passes on synthetic data.
+- **Status:** Slices 1 to 5 accepted and implemented (2026-12-22). Slices 1 to 4 also passed the automatic tests on Windows and macOS; slice 5 is on macOS only until its run passes. Not reviewed by the owner. The M11 exit gate passes on synthetic data in the owner's layout.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` §3 and §5 (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs and pseudoreplication), ADR-024 (guided rules), ADR-025 (Graph Studio), ADR-029 (typed tables, technical repeats); PRD v1.0 §7.3, §8.1, §9.4
 
@@ -16,6 +16,7 @@ A time course or growth curve measures each unit several times. In Release 1 suc
 | 2 | **Summary measures**, as a recorded transformation that makes a new dataset with one row per unit: the value at a chosen time, the maximum, the time of the maximum, the area under the curve by the trapezoid rule, and the least-squares slope over a chosen range. The treatment of missing time points is chosen, never preset, and recorded. The output has unit, group and outcome roles, so a Release 1 design and test follow. A migration adds the transformation kind. |
 | 3 | **Graphs.** Individual curves, one line per unit, coloured by group, drawn from the dataset and the design (no statistics). Mean ± SD, SEM or 95% CI over time, drawn only from a stored descriptive analysis of the repeated-measures design. |
 | 4 | **The design assistant for imported tables**: questions in words (what is one unit? which column says the group? are there several readings per unit, and at what?) that lead to one of the designs, or to the steps of ADR-029 first. The M11 exit gate. |
+| 5 | **Added on 2026-12-22 at the owner's request: one unit per column.** The owner's growth curves are exported with one row per time and three columns per culture, the wells of that culture (technical repeats). One Row per Unit gains a second choice: each column is one unit, measured on every row. |
 
 **Exit gate** (from the approved proposal): the owner's growth-curve layout analysed through the area under the curve and a Release 1 test, with graphs drawn only from stored results. Until the owner allows the use of their data (proposal §6, item 5), the gate runs on synthetic data in the same layout and says so.
 
@@ -111,7 +112,25 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
    - two rows of a unit at one time;
    - a column used for two answers, or the unit column used for another answer.
 5. **The assistant stores nothing.** Open New Design opens New Design with the type and columns filled in. The user still sees the units and levels, chooses the outcome, reads the independence statement, ticks it and creates the design there.
-6. **The exit gate** (`tests/integration/test_m11_exit_gate.py`) uses synthetic data in the long layout recommended to the owner on 2026-12-21: culture, group, time in hours and optical density. There are three control and three treated cultures at seven unequally spaced times, with one reading missing. The owner's own file has not been seen; it was described only in words. If it has a different layout, such as one column per culture, the route above (Reshape, wide to long) gives the units but not their groups (see Open points).
+6. **The exit gate** (`tests/integration/test_m11_exit_gate.py`) was first written on the long layout recommended to the owner on 2026-12-21. After the owner described their layout, it was rewritten for slice 5 (below).
+
+## Decisions — slice 5: one unit per column
+
+1. **The owner's layout** (told on 2026-12-22): growth curves with time as rows (0, 5, 10, 15, 20 … minutes) and three columns per group. The three columns are the wells of one culture, which are technical repeats. Treatment and control groups are columns side by side.
+2. **One Row per Unit gains a choice: each column is one unit, measured on every row.**
+   - Each ticked value column becomes one unit, named by its column, with the group the user gives it.
+   - The first kept column, the time, is repeated beside each value.
+   - Each time must name one row. A blank or repeated time stops the step, because a unit would have two readings at one time; such readings are never averaged here.
+   - A blank cell is a missing reading of that unit. It makes no row, is counted and listed in the record ("missing readings"), and is never filled in.
+   - The choice is stored with the step. Records made before it rebuild as before (each filled cell one unit).
+3. **The route for the owner's layout:**
+   - Summarise Technical Repeats turns the wells of each culture into one value per time (ADR-029).
+   - One Row per Unit, with each column as one unit, then gives one row per culture and time.
+   - From there the design assistant, the repeated-measures design, the description, Values over time and Summary Measures follow.
+
+   The dialog and the design assistant say that wells are summarised first, and that treating each cell as a unit would count every reading as a unit.
+4. **One culture per group is one unit per group.** Its curve is described and drawn; the description has no SD or interval, and the graph says the bars are missing. The groups cannot be compared: the test is refused because each group has a single experimental unit. Comparing groups needs independently grown cultures, for example from repeated experiments, each culture as one unit.
+5. **Several experiments in one file** work the same way: each culture's wells are one set of repeats, and each culture becomes one unit. Joining separate files into one dataset is not offered yet.
 
 ### Adaptations and evidence gaps in slices 1 and 2
 - **Citation.** The summary-measures approach is catalogued as Matthews, Altman, Campbell and Royston (1990), BMJ 300:230–235, doi:10.1136/bmj.300.6719.230 (`docs/research/open_access_sources.json`, `method_sources_2026_12_22`). Only the abstract and metadata could be read, so the entry is marked abstract only. The rules below are this project's choices and are not confirmed from that source:
@@ -128,7 +147,7 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
 
 ## Open points
 
-- **A group for each column when reshaping.** A wide growth table (one row per time, one column per culture) becomes long through Reshape, which names each culture but does not say its group. A step that gives each column its group, as One Row per Unit does for Groups tables, is needed if the owner's layout is wide. Not built: the layout is not known.
+- **Joining files.** Cultures from separate experiments, exported to separate files, cannot yet be joined into one dataset.
 - **The assistant does not ask for the outcome.** New Design asks for it.
 - The full text of Matthews et al. (1990), or another source on summary measures with a readable licence, is needed to confirm the adaptations above.
 
@@ -205,3 +224,17 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
     - the missing reading is a gap.
 
   Twenty-four planted faults in the rules, the profile, the window, the preset and the menu were each caught. Two of them were caught only after a test was added (a late profile, and the unit column used for another answer, which is now refused). All data are synthetic; this is no real-data validation.
+- Slice 5:
+  - `tests/integration/test_units_from_columns.py` (5 new tests) covers:
+    - each column of a time course becoming one unit at every time, with the time's type kept, the missing reading recorded and the step reproduced;
+    - a record from before the choice rebuilding as cell units;
+    - wells summarised first, then one unit per culture;
+    - a blank or repeated time refused, storing nothing;
+    - the time column required.
+  - `tests/ui/test_units_dialog.py`: the choice in the window, its texts, the refusal without a time column, and the inspector rows.
+  - `tests/integration/test_reports.py`: the sources say that each column was one unit and how many readings were missing.
+  - The exit gate was rewritten for the owner's layout: time in minutes as rows and three wells per culture. It runs two cases in real R:
+    - three cultures per group, with one well and one whole reading missing, reach Welch's t test (NumPy and SciPy references and tolerances as in slice 4);
+    - one culture per group (the owner's current experiment) is described and drawn, and the test is refused for a single unit per group.
+
+  Fifteen planted faults in the step, its record, the dialog, the report, the inspector and the assistant were each caught. Two (the report wording, and the assistant's advice, whose tests were not in the script's list) were caught only after a test was added or listed. All data are synthetic.

@@ -1,6 +1,8 @@
-"""Data › One Row per Unit…: each filled cell of value columns becomes a unit (ADR-029).
+"""Data › One Row per Unit…: each filled cell of value columns becomes a unit (ADR-029), or
+each value column is one unit measured on every row, as in a time course (ADR-030).
 
-For tables with no unit column, such as a Groups table or an X–Y table. The result is
+For tables with no unit column, such as a Groups table, an X–Y table, or a growth curve
+with one row per time and one column per culture. The result is
 a new dataset with a unit column, a group column and the values, with the roles set so
 that New Design proposes the design. When the dataset came from a typed table, the
 choices start from what the table declared; they can all be changed.
@@ -13,6 +15,7 @@ from typing import Any
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QComboBox,
     QFormLayout,
     QGridLayout,
     QHeaderView,
@@ -47,13 +50,13 @@ class UnitsFromColumnsDialog(OperationDialog):
             tr("One Row per Unit · {dataset_name}", dataset_name=self.version.dataset_name)
         )
         self.resize(720, 600)
-        intro = plain_label(
-            tr(
-                "Each filled cell of the ticked value columns becomes one unit, labelled by "
-                "its column and row. A blank cell is not a unit: it makes no row, and how "
-                "many there were, and where, is recorded."
-            )
+        self.mode = QComboBox()
+        self.mode.addItem(tr("Each filled cell is one unit (a Groups or X–Y table)"), False)
+        self.mode.addItem(
+            tr("Each column is one unit, measured on every row (a time course)"), True
         )
+        self.mode.setAccessibleName(tr("What is one unit?"))
+        intro = self.intro = plain_label()
         intro.setWordWrap(True)
         self.advice = plain_label("")
         self.advice.setWordWrap(True)
@@ -86,9 +89,10 @@ class UnitsFromColumnsDialog(OperationDialog):
             tr("{dataset_name} (one row per unit)", dataset_name=self.version.dataset_name)
         )
 
+        self.keep_label = QLabel()
         grid = QGridLayout()
         grid.addWidget(QLabel(tr("Value columns (numbers, same unit), each with its group")), 0, 0)
-        grid.addWidget(QLabel(tr("Columns repeated on each row, such as X")), 0, 1)
+        grid.addWidget(self.keep_label, 0, 1)
         grid.addWidget(self.values, 1, 0)
         grid.addWidget(self.keep, 1, 1)
         grid.setColumnStretch(0, 3)
@@ -99,12 +103,43 @@ class UnitsFromColumnsDialog(OperationDialog):
         names.addRow(tr("Group column name"), self.group_to)
         names.addRow(tr("Value column name"), self.value_to)
         names.addRow(tr("New dataset name"), self.dataset_name)
+        mode_row = QFormLayout()
+        mode_row.addRow(tr("What is one unit?"), self.mode)
+        self.body.addLayout(mode_row)
         self.body.addWidget(intro)
         self.body.addWidget(self.advice)
         self.body.addLayout(grid, 1)
         self.body.addLayout(names)
         self.layout_kind: str | None = None
+        self.mode.currentIndexChanged.connect(self._mode_changed)
+        self._mode_changed()
         self._prefill(typed_layout(self._datasets, self._session, self.version))
+
+    @property
+    def per_column(self) -> bool:
+        return bool(self.mode.currentData())
+
+    def _mode_changed(self, *_: object) -> None:
+        if self.per_column:
+            self.intro.setText(
+                tr(
+                    "Each ticked value column is one unit, such as one culture, measured on "
+                    "every row; keep the column that says the time of each row. Each time must "
+                    "appear once. A blank cell is a missing reading: it makes no row, is "
+                    "recorded and is never filled in. Wells of one culture are technical "
+                    "repeats: summarise them first with Data › Summarise Technical Repeats."
+                )
+            )
+            self.keep_label.setText(tr("The time of each row (kept beside each value)"))
+        else:
+            self.intro.setText(
+                tr(
+                    "Each filled cell of the ticked value columns becomes one unit, labelled "
+                    "by its column and row. A blank cell is not a unit: it makes no row, and "
+                    "how many there were, and where, is recorded."
+                )
+            )
+            self.keep_label.setText(tr("Columns repeated on each row, such as X"))
 
     # ------------------------------------------------------------------ prefill
     def _prefill(self, layout: dict[str, Any] | None) -> None:
@@ -153,6 +188,13 @@ class UnitsFromColumnsDialog(OperationDialog):
             self._tick({n: tr("Y") for n in groups})
             self.group_to.clear()
             self.value_to.setText(tr("Y"))
+            if layout.get("replicates") != "technical":
+                time_hint = tr(
+                    "If X is a time and each Y column is one culture or animal followed over "
+                    "time, choose that each column is one unit."
+                )
+                self.advice.setText(f"{self.advice.text()} {time_hint}".strip())
+                self.advice.show()
         elif kind == "two_factors":
             self._tick(groups)
             self.group_to.clear()
@@ -190,6 +232,7 @@ class UnitsFromColumnsDialog(OperationDialog):
             self.value_to.text().strip(),
             self.dataset_name.text(),
             self.note(),
+            self.per_column,
         )
 
 

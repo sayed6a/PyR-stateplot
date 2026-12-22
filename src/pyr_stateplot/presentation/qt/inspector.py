@@ -169,6 +169,8 @@ RESULT_LABELS = (
     ("repeat_sets", tr("Sets of technical repeats")),
     ("units_with_missing_repeats", tr("Units with a repeat missing")),
     ("blank_cells_left_out", tr("Blank cells left out (no unit)")),
+    ("units", tr("Units")),
+    ("missing_readings", tr("Missing readings (left out, not filled in)")),
     ("units_with_missing_times", tr("Units with a time missing")),
     ("units_without_summary", tr("Units without a summary (missing)")),
 )
