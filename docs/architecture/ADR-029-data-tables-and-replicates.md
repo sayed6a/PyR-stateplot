@@ -1,6 +1,6 @@
 # ADR-029 — Data tables, replicates and an easier start (M10)
 
-- **Status:** Slices 1 to 4 accepted and implemented (2026-12-22; slices 1 to 3 on macOS and by the automatic tests on Windows; slice 4 on macOS only so far; not reviewed by the owner). M10 is complete when the Windows tests of slice 4 pass.
+- **Status:** Slices 1 to 4 accepted and implemented (2026-12-22; on macOS and by the automatic tests on Windows, run 51104380874; not reviewed by the owner). M10 is complete.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs; the open decision on technical replicates), ADR-023 (measured variables), ADR-024 (guided rules); PRD v1.0 §7, §8.1
 
