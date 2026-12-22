@@ -214,6 +214,9 @@ class FigurePanel(QWidget):
         side = QWidget()
         side_layout = QVBoxLayout(side)
         form = QFormLayout()
+        # A label goes above its field when both do not fit side by side: Windows draws
+        # wider buttons and text than macOS, and the pane has a fixed width.
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         form.addRow(tr("Name"), self.name)
         size = QHBoxLayout()
         size.addWidget(self.page_size, 1)
@@ -254,6 +257,7 @@ class FigurePanel(QWidget):
         self.properties = QWidget()
         prop_form = QFormLayout(self.properties)
         prop_form.setContentsMargins(0, 0, 0, 0)
+        prop_form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         for label, widget in (
             (tr("From left"), self.x),
             (tr("From top"), self.y),

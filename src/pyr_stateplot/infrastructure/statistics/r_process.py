@@ -150,3 +150,33 @@ def run_process(
         stdout_path=stdout_path,
         stderr_path=stderr_path,
     )
+
+
+def run_captured(
+    args: Sequence[str],
+    *,
+    timeout: float,
+    cwd: str | Path,
+    env: Mapping[str, str],
+    shell: bool = False,
+) -> subprocess.CompletedProcess[str]:
+    """Run a short command (the R checks) and return its output as text.
+
+    Like ``subprocess.run(capture_output=True, text=True)``, but started as ``run_process``
+    starts an analysis: no input, no console window, output in files of ``cwd`` instead of
+    pipes, and at the time limit the whole process tree is ended. On Windows ``Rscript.exe``
+    starts R as a second process; with pipes, ``subprocess.run`` ended only the first and then
+    waited for R to close the pipes, which could be forever. Raises ``TimeoutExpired``.
+    """
+    if shell:
+        raise ValueError("Commands are never run through a shell")
+    outcome = run_process(args, workdir=Path(cwd), timeout_seconds=timeout, env=env)
+    if outcome.timed_out:
+        raise subprocess.TimeoutExpired(list(args), timeout)
+
+    def text(path: Path) -> str:  # R 4.2 and later writes UTF-8 on every platform
+        return path.read_text(encoding="utf-8", errors="replace")
+
+    return subprocess.CompletedProcess(
+        list(args), outcome.exit_code or 0, text(outcome.stdout_path), text(outcome.stderr_path)
+    )

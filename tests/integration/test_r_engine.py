@@ -18,16 +18,13 @@ from pyr_stateplot.domain.analysis import (
     FailureKind,
 )
 from pyr_stateplot.infrastructure.statistics.r_engine import REngine
-from pyr_stateplot.infrastructure.statistics.r_process import run_process
 from tests.fixtures.analysis import (
     FAKE_SUPPORTED,
-    REAL_RSCRIPT,
     make_fake_rscript,
     seen,
     set_mode,
 )
 from tests.fixtures.data_files import reference_rows
-from tests.fixtures.processes import alive
 
 pytestmark = pytest.mark.skipif(not FAKE_SUPPORTED, reason="fake Rscript needs POSIX shebangs")
 
@@ -243,27 +240,3 @@ def test_a_resolver_is_asked_again_when_the_check_is_refreshed(tmp_path):
     refreshed = engine.runtime_check(refresh=True)
     assert refreshed.ok, refreshed.message
     assert engine.rscript == first and refreshed.runtime.executable == str(first)
-
-
-@pytest.mark.skipif(REAL_RSCRIPT is None, reason="Rscript not on PATH: NOT RUN")
-@pytest.mark.parametrize("why", ["cancelled", "timed out"])
-def test_stopping_ends_r_itself_not_only_the_program_that_started_it(tmp_path, why):
-    """``Rscript`` starts R; on Windows as a second process, which must not go on calculating."""
-    marker, script = tmp_path / "pid.txt", tmp_path / "wait.R"
-    script.write_text(
-        'cat(Sys.getpid(), "\\n", file = "part.txt")\n'
-        'invisible(file.rename("part.txt", "pid.txt"))\nSys.sleep(120)\n',
-        encoding="utf-8",
-    )
-    outcome = run_process(
-        [REAL_RSCRIPT, "--vanilla", str(script)],
-        workdir=tmp_path,
-        timeout_seconds=60 if why == "cancelled" else 10,
-        cancel=marker.exists if why == "cancelled" else None,
-    )
-    assert (outcome.cancelled, outcome.timed_out) == (why == "cancelled", why != "cancelled")
-    pid = int(marker.read_text(encoding="utf-8"))
-    deadline = time.monotonic() + 10
-    while alive(pid) and time.monotonic() < deadline:
-        time.sleep(0.1)
-    assert not alive(pid)

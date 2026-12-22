@@ -26,7 +26,7 @@ from pyr_stateplot.bootstrap.app_config import RSCRIPT_ENV_VAR, AppConfig
 from pyr_stateplot.bootstrap.user_settings import UserSettings, load_settings, settings_path
 from pyr_stateplot.infrastructure.database.migrator import load_migrations
 from pyr_stateplot.infrastructure.statistics.r_engine import R_SCRIPTS, missing_scripts
-from pyr_stateplot.infrastructure.statistics.r_process import NO_WINDOW, bounded_environment
+from pyr_stateplot.infrastructure.statistics.r_process import bounded_environment, run_captured
 from pyr_stateplot.shared.errors import ConfigurationError
 
 MIN_PYTHON: tuple[int, int] = (3, 13)
@@ -225,7 +225,7 @@ def find_rscript(
 def check_r(
     rscript: Path | None,
     *,
-    run: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    run: Callable[..., subprocess.CompletedProcess[str]] = run_captured,
     timeout: float = R_TIMEOUT_SECONDS,
 ) -> CheckResult:
     """Probe Rscript for its version and for the jsonlite package."""
@@ -245,14 +245,10 @@ def check_r(
         with tempfile.TemporaryDirectory(prefix="pyr-stateplot-check-") as folder:
             completed = run(
                 [str(rscript), "--vanilla", "-e", _R_PROBE],
-                capture_output=True,
-                text=True,
                 timeout=timeout,
                 cwd=folder,
                 env=bounded_environment(Path(folder)),
-                check=False,
                 shell=False,
-                creationflags=NO_WINDOW,
             )
     except subprocess.TimeoutExpired:
         return CheckResult(
@@ -354,7 +350,7 @@ def check_program_files() -> CheckResult:
 def check_located_r(
     location: RscriptLocation,
     *,
-    run: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    run: Callable[..., subprocess.CompletedProcess[str]] = run_captured,
     timeout: float = R_TIMEOUT_SECONDS,
 ) -> CheckResult:
     """Check R and say where it was found (or why the search stopped)."""

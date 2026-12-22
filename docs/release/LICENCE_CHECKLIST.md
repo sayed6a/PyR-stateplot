@@ -2,7 +2,7 @@
 
 For whoever prepares a release. Go through it for every build that leaves this computer. It follows ADR-001 (condition 3) and ADR-015. It was prepared by the development assistant and is not legal advice.
 
-**Result on 2026-12-20, macOS build: not ready to share. One point is open (marked Open), and one is prepared for the release.**
+**Result on 2026-12-22, macOS build: not ready to share. Nothing is open; two points are prepared and are done at the release (marked Prepared). Windows not checked.**
 
 ## Qt and Qt for Python (LGPL version 3)
 
@@ -36,7 +36,7 @@ When the version of Qt changes, download the new archives, unpack them and run t
 | Duty | How it is met | State |
 |---|---|---|
 | Licence text and copyright notice | `LICENSE` in the package; Help › About; `--version` | **Met** |
-| The complete source code of exactly this build | Nothing is published yet | **Open:** publish the source with the build, under the same version |
+| The complete source code of exactly this build | The source is public at https://github.com/sayed6a/PyR-stateplot since 2026-12-21, under GPL-3.0-or-later. A build from a commit without a tag cannot be traced to its source | **Prepared:** at the release, tag the commit the build was made from (for example `v0.1.0`) and attach the source archive of that tag next to the download |
 
 ## Other parts
 
@@ -60,6 +60,6 @@ When the version of Qt changes, download the new archives, unpack them and run t
 2. Run `python packaging/pyinstaller/recipe.py "<package>"`. It must say OK.
 3. Open Help › Third-party Notices in the built program and click Show Licence Files.
 4. Replace a Qt library in a copy of the **signed** build, sign the copy again as the notice says, and start it.
-5. Put the source of the program, of Qt and of Qt for Python next to the download.
+5. Tag the commit the build was made from, and put the source of that tag, of Qt and of Qt for Python next to the download.
 6. Repeat the list on Windows. The folder named in the Qt notice, `_internal\PySide6`, has not been checked there.
 7. Update the dates and states above.

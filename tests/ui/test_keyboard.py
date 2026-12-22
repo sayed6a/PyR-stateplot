@@ -248,7 +248,7 @@ def test_every_dialog_can_be_used_with_the_keyboard(
 
 
 def test_the_ring_follows_the_control_and_yields_to_the_mouse(keys):
-    from PySide6.QtCore import Qt
+    from PySide6.QtCore import QPoint, QRect, Qt
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
@@ -272,7 +272,13 @@ def test_the_ring_follows_the_control_and_yields_to_the_mouse(keys):
         keys.processEvents()
         middle = buttons[1].rect().center()  # wide buttons can begin outside the area
         assert ring.isVisible() and ring.geometry().contains(buttons[1].mapTo(area, middle))
-        assert ring.geometry().width() == buttons[1].width() + 4
+        # Around the part of the button that can be seen: on Windows the scroll bar takes
+        # room, so a button wider than the rest is cut at the edge of the scrolled area.
+        port = area.viewport()
+        seen = QRect(buttons[1].mapTo(area, QPoint()), buttons[1].size()) & QRect(
+            port.mapTo(area, QPoint()), port.size()
+        )
+        assert ring.geometry() == seen.adjusted(-2, -2, 2, 2) & area.rect()
         area.verticalScrollBar().setValue(10)
         assert ring.geometry().contains(buttons[1].mapTo(area, middle))
         area.verticalScrollBar().setValue(area.verticalScrollBar().maximum())

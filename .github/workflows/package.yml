@@ -1,0 +1,95 @@
+# Packaged application on clean macOS and Windows machines (M9 slice 5; ADR-001 condition 2).
+# Builds both PyInstaller packages, checks their files against the repository, starts the
+# application's environment check, and runs the frozen smoke test, whose stored numbers must be
+# identical to the same script run from the checkout. Nothing built here is uploaded or shared:
+# the licence checklist is not passed (docs/release/LICENCE_CHECKLIST.md).
+# Actions are pinned to the same commit SHAs as ci.yml.
+name: package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            app: "PyR stateplot"
+            exe: "PyR stateplot/pyr-stateplot.exe"
+            smoke: "frozen-smoke/frozen-smoke.exe"
+          - os: macos-latest
+            app: "PyR stateplot.app"
+            exe: "PyR stateplot.app/Contents/MacOS/pyr-stateplot"
+            smoke: "frozen-smoke/frozen-smoke"
+    env:
+      PYTHONUTF8: "1"
+      DIST: .build-tools/dist
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.16"
+          python-version: "3.13.15"
+
+      - name: Install the locked Python environment with the packaging group
+        run: uv sync --locked --group packaging
+
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          r-version: "4.5.2"
+
+      - name: Install the locked R packages (r-runtime/renv.lock)
+        shell: Rscript {0}
+        run: |
+          install.packages("renv", repos = "https://cloud.r-project.org")
+          renv::restore(lockfile = "r-runtime/renv.lock", library = .libPaths()[1], prompt = FALSE)
+
+      - name: Build the application and the smoke test
+        run: |
+          for spec in pyr-stateplot frozen-smoke; do
+            uv run --group packaging pyinstaller --noconfirm \
+              --distpath "$DIST" --workpath .build-tools/build "packaging/pyinstaller/$spec.spec"
+          done
+
+      - name: Files in both packages match the repository
+        run: |
+          uv run python packaging/pyinstaller/recipe.py "$DIST/${{ matrix.app }}"
+          uv run python packaging/pyinstaller/recipe.py "$DIST/frozen-smoke"
+
+      - name: The packaged application starts and checks its environment
+        # A windowed program prints nothing on Windows; its exit status still counts.
+        run: '"$DIST/${{ matrix.exe }}" --check-environment'
+
+      - name: Frozen smoke test
+        run: |
+          mkdir -p "$RUNNER_TEMP/frozen" "$RUNNER_TEMP/checkout"
+          "$DIST/${{ matrix.smoke }}" "$RUNNER_TEMP/frozen/work" prototype_data/reference_groups.csv \
+            prototype_data/reference_groups_expected.json "$RUNNER_TEMP/frozen/results.json"
+
+      - name: The same numbers as from the checkout
+        run: |
+          PYTHONPATH=. uv run python packaging/pyinstaller/frozen_smoke.py "$RUNNER_TEMP/checkout/work" \
+            prototype_data/reference_groups.csv prototype_data/reference_groups_expected.json \
+            "$RUNNER_TEMP/checkout/results.json"
+          cmp "$RUNNER_TEMP/frozen/results.json" "$RUNNER_TEMP/checkout/results.json"
+          echo "Stored numbers identical"

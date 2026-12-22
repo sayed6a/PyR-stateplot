@@ -9,7 +9,7 @@ import sqlite3
 import subprocess
 import sys
 import textwrap
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 import pytest
@@ -445,7 +445,9 @@ def test_image_is_copied_unchanged_registered_and_exported(project, tmp_path):
     assert stored.read_bytes() == source.read_bytes()
     assert (asset.width_px, asset.height_px, asset.name) == (800, 400, "blot.png")
     manifest = json.loads((project.root / "manifest.json").read_text())
-    assert {"figures/assets"} <= {str(Path(f["path"]).parent) for f in manifest["files"]}
+    paths = [f["path"] for f in manifest["files"]]
+    assert not [p for p in paths if "\\" in p]  # stored with forward slashes on every system
+    assert {"figures/assets"} <= {str(PurePosixPath(p).parent) for p in paths}
     figure = with_image(project, project.figure(), asset)
     [record] = project.figures.export(project.session, figure.figure_id, [ExportFormat.PDF])
     assert record.metadata["raster_content_in_vector_files"] == ["blot.png"]

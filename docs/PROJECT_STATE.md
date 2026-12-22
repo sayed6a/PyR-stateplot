@@ -54,7 +54,15 @@
   - causes found in the Windows log, and fixed: files were flushed through a handle opened for reading, which Windows refuses (most failures); a CSV file could stay open after import, so a cancelled import could not remove its copy; stopping R ended only `Rscript.exe`, not R itself; a failed clean-up hid the original error. The other failures were in the tests (Unix-only signals and paths, process numbers, exact equality of a residual computed in floating point, a log left open);
   - new tests: a flush through a read-only handle, a copy that cannot be removed at once, and stopping R itself on cancel and on time-out.
 
-  **Checks passed on macOS (2026-12-21):** full suite 1862 passed, 1 skipped by design, 94% branch coverage. **Not yet shown on Windows:** the fixes must pass the next automatic run there; more Windows faults may appear once these are gone.
+  **Checks passed on macOS (2026-12-21):** full suite 1862 passed, 1 skipped by design, 94% branch coverage.
+
+  **Second Windows run (2026-12-22, commit `0da6af9`):** macOS passed (1862 passed, 1 skipped); **Windows 4 failed, 1827 passed, 32 skipped**. Two were faults of the program, two of the tests:
+  - the R checks (before the first analysis, and at start-up) called R with pipes, the input of the program and no time-out of the whole process tree; on Windows a check could wait forever, and it would have shown a console window. Both checks now start R as analyses do (`run_captured` in `r_process.py`);
+  - the figure pane was 399 pixels wide on Windows, for a pane of 310; its forms now put a label above its field when both do not fit. Reproduced and checked on macOS with Qt's Windows style;
+  - tests: a stored path compared in Windows spelling (the stored paths do use forward slashes, now also checked), and the keyboard ring compared with the whole of a button that the scroll bar partly covers;
+  - the real-R test of stopping R, added on 2026-12-21, was in a file skipped on Windows, so it had not run there; it moved to `tests/integration/test_r_process.py`, which runs everywhere, with new tests of the R checks. The 32 skipped tests need POSIX scripts, signals or links, and are listed in the run.
+
+  **Checks passed on macOS (2026-12-22):** full suite 1866 passed, 1 skipped by design, 94% branch coverage; one planted fault (the old way of running a check) caught. **Not yet shown on Windows.**
 
   **Next:** the Windows run; then ADR-001 condition 1 and the source-code point of the licence checklist. After M9, the owner asked (2026-12-22) to plan mixed-model analysis and an easier experimental design (a data sheet with templates, time-course designs).
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
@@ -531,7 +539,7 @@ P4 reproduces the synthetic reference values and agrees with SciPy, an independe
 - **XLSX speed:** XLSX import is about 70× slower than CSV because the workbook is parsed twice, which is needed to detect uncalculated formulas.
 - **Source paths:** `raw_files.source_path` records local absolute paths in the live project. Archives leave them out unless the user chooses otherwise; ADR-013 lists what this does not cover.
 - **XML hardening:** `defusedxml` is not needed: tests show that Python's expat 2.8.2 refuses multiplying entities and other files (M9, `docs/testing/SECURITY_REVIEW.md`).
-- **Licences:** the notices were compared with the licence files of the packages (M9 slice 4), not by a lawyer. Before a package may be shared, the program's source must be published with it, and the list repeated on Windows: `docs/release/LICENCE_CHECKLIST.md`.
+- **Licences:** the notices were compared with the licence files of the packages (M9 slice 4), not by a lawyer. The source is public since 2026-12-21; before a package may be shared, the commit it was built from must be tagged and its source put next to the download, and the list repeated on Windows: `docs/release/LICENCE_CHECKLIST.md`.
 - **Git:** published on 2026-12-20, at the owner's request, as the public GitHub repository `sayed6a/PyR-stateplot`. Commit and push only when the owner asks.
 - **P7 spike:** development mode only (uses the checkout's `.venv`); `rustfmt` and `clippy` not available in the minimal Rust toolchain, so not run; benchmark taken on battery with Low Power Mode on; UI test automation for Tauri on macOS not tried. See `docs/testing/P7_SHELL_COMPARISON.md` §8.
 - **Disk:** the P7 tools and build folders (`.toolchain/`, `src-tauri/target/`, `node_modules/`, about 1.9 GB) were deleted on 2026-12-11 at the owner's request; about 14 GB free. The spike's source and lockfiles remain, so it can be rebuilt after the tools are downloaded again.
@@ -609,7 +617,7 @@ M5's slices are all implemented on macOS (exit gate: each method passes referenc
   - **Not done:** Developer ID signing and notarisation (needs an Apple Developer account), a clean machine, a Windows installer, the release bundle identifier and icon.
   - **Finding R from Finder: done 2026-12-12** (owner approval; ADR-009 amendment). Search order: `PYR_STATEPLOT_RSCRIPT`, the path saved in the new Settings dialog (File › Settings…, the app menu on macOS), `PATH`, then the standard install locations. The status bar says where R was found. With a stripped environment (`env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin`) the packaged app found R in a standard location, and the frozen smoke test passed. Windows and Linux locations are tested with fake folders only. The product owner tried the Settings dialog in the development app on 2026-12-12 and confirmed it works.
   - **Lock files bundled: done 2026-12-12.** `renv.lock` and `uv.lock` are in the app's `environment/` folder; packaged runs record "matches renv.lock", and archives include both files.
-- **Qt licence checklist:** prepared on 2026-12-20, **not passed** (`docs/release/LICENCE_CHECKLIST.md`).
+- **Qt licence checklist:** prepared on 2026-12-20, **not passed** (`docs/release/LICENCE_CHECKLIST.md`). Since 2026-12-22 nothing is open; the source of the exact build is attached at the release, and Windows is not checked.
 
 Still open from earlier milestones: scientific review of ADR-010, ADR-012 and `REPORT.md`; a published Tukey, Games–Howell or Dunn reference; the two printed ANOVA F values in Kruskal and Wallis (1952) that are not reproduced (p agrees); citation gaps for Dunn (1964), ε² and the Dunnett product-correlation reduction (ADR-022).
 

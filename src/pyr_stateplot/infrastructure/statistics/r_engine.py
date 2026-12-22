@@ -78,7 +78,11 @@ from pyr_stateplot.infrastructure.statistics.kruskal_schemas import (
     KruskalWallisSettings,
     kruskal_wallis_response_from_json,
 )
-from pyr_stateplot.infrastructure.statistics.r_process import bounded_environment, run_process
+from pyr_stateplot.infrastructure.statistics.r_process import (
+    bounded_environment,
+    run_captured,
+    run_process,
+)
 from pyr_stateplot.infrastructure.statistics.schemas import (
     AnalysisRequest,
     RequestColumns,
@@ -276,15 +280,11 @@ class REngine:
             )
         with tempfile.TemporaryDirectory(prefix="pyr-stateplot-probe-") as tmp:
             try:
-                completed = subprocess.run(  # noqa: S603 (argument list, no shell)
+                completed = run_captured(
                     [str(self.rscript), "--vanilla", "-e", PROBE],
-                    capture_output=True,
-                    text=True,
                     timeout=self.probe_timeout_seconds,
                     cwd=tmp,
                     env=bounded_environment(Path(tmp)),
-                    shell=False,
-                    check=False,
                 )
             except subprocess.TimeoutExpired:
                 return RuntimeCheck(False, FailureKind.TIMEOUT, "Rscript did not respond in time")
