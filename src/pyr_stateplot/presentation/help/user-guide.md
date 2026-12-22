@@ -64,7 +64,7 @@ A Groups table can have several **Replicates per group**; the Y columns of an X�
 
 Type or paste the cells (paste takes tab-separated cells, as spreadsheets copy them). Write numbers with a point for decimals, and leave a cell empty for a missing value. Nothing you type is changed: a cell that is not a number in a number column, or that starts or ends with a space, is listed under the table, and **Create Table** stays off until every problem is gone. The table is kept as an original file with its checksum, like an imported file, and a later change to it makes a new version.
 
-A Groups table, like a table imported with groups side by side, still needs **Data › Reshape** to one row for each measurement before it can be analysed. Making that step for you is planned.
+A Groups or X–Y table has no column naming each unit, so before analysis it becomes one row per unit with **Data › One Row per Unit** (see below). A Paired table already has one row per unit; use **Data › Reshape** if you need its two measurements in one column.
 
 ### Importing
 
@@ -78,13 +78,15 @@ A Groups table, like a table imported with groups side by side, still needs **Da
 Data are never overwritten. You can type into the latest version, paste from a spreadsheet, or use the **Data** menu. Each change makes a new version when you save it, and the earlier versions stay.
 
 - **Edit Column Details**: names, roles, units, levels and detection limits.
-- **Change Column Type**, **Calculate New Column**, **Filter Rows**, **Reshape**.
+- **Change Column Type**, **Calculate New Column**, **Filter Rows**, **Reshape**, **Summarise Technical Repeats**, **One Row per Unit**.
 - **Check Data Quality** lists missing values, repeated identifiers, categories spelt in two ways and similar findings. It changes nothing.
 - **Reproduce This Version** repeats the recorded steps and compares the result.
 
 Removing rows needs a reason, which is kept with the new version.
 
 **Summarise Technical Repeats** is only for repeats of one measurement on the same unit, such as three wells of one sample or a reading taken twice. Tick the repeat columns of a set, name the summary, and choose the mean or the median and what happens when a repeat is missing; nothing is chosen for you. Each set becomes one column with the summary and one with the number of repeats it used, and the step is named in the report. Replicates that are separate units (cultures, animals, plants) are the n of your experiment: do not summarise them.
+
+**One Row per Unit** makes a new dataset from a table with no unit column, such as a Groups or an X–Y table. Each filled cell of the ticked value columns becomes one unit, labelled by its column and row (for example "Group A · row 3"), with its group and its value. Columns you tick on the right, such as X, are repeated beside each value. A blank cell is not a unit: it makes no row, and how many there were and where is kept with the step and named in the report. The unit, group and value columns get their roles, so **Experiment › New Design from Dataset** starts with them chosen. For a table typed in the program, the choices start from the table. Technical repeats must be summarised first; they are not offered as units.
 
 ## Describing the experiment
 

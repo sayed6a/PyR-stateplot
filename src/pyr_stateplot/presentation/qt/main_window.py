@@ -113,6 +113,7 @@ from pyr_stateplot.presentation.qt.transform_dialogs import (
     ReshapeDialog,
 )
 from pyr_stateplot.presentation.qt.two_way_view import TwoWayDialog
+from pyr_stateplot.presentation.qt.units_dialog import UnitsFromColumnsDialog
 from pyr_stateplot.presentation.qt.variables_view import (
     CorrelationDialog,
     RegressionDialog,
@@ -502,6 +503,8 @@ class MainWindow(QMainWindow):
         self.reshape_action.triggered.connect(lambda: self._exec_dialog(ReshapeDialog))
         self.summarise_action = QAction(tr("&Summarise Technical Repeats…"), self)
         self.summarise_action.triggered.connect(lambda: self._exec_dialog(SummariseRepeatsDialog))
+        self.units_action = QAction(tr("One Row per &Unit…"), self)
+        self.units_action.triggered.connect(lambda: self._exec_dialog(UnitsFromColumnsDialog))
         self.quality_action = QAction(tr("Check Data &Quality…"), self)
         self.quality_action.triggered.connect(lambda: self.quality_dialog().show())
         self.reproduce_action = QAction(tr("Re&produce This Version"), self)
@@ -513,6 +516,7 @@ class MainWindow(QMainWindow):
             self.filter_action,
             self.reshape_action,
             self.summarise_action,
+            self.units_action,
             None,
             *self.data_studio.sort_actions,
             None,
@@ -760,6 +764,7 @@ class MainWindow(QMainWindow):
                 self.filter_action,
                 self.reshape_action,
                 self.summarise_action,
+                self.units_action,
                 None,
                 self.quality_action,
                 self.reproduce_action,
@@ -819,6 +824,7 @@ class MainWindow(QMainWindow):
             action.setEnabled(clean and studio.latest)
         self.filter_action.setEnabled(clean)  # an older version can still be viewed filtered
         self.reshape_action.setEnabled(clean)  # a reshape makes a new dataset from any version
+        self.units_action.setEnabled(clean)  # so does one row per unit
         self.quality_action.setEnabled(shown)
         self.reproduce_action.setEnabled(shown and not self._reproducing)
         self.new_design_action.setEnabled(is_open and self._current_version is not None)
@@ -1311,7 +1317,7 @@ class MainWindow(QMainWindow):
         studio = self.data_studio
         assert self._session is not None and studio.version is not None
         dialog = kind(self._datasets, self._session, studio.version, self, **options)
-        if not studio.latest and kind is not ReshapeDialog:
+        if not studio.latest and kind not in (ReshapeDialog, UnitsFromColumnsDialog):  # new dataset
             dialog.run_button.setEnabled(False)
             dialog.run_button.setToolTip(tr("Only the latest version can be changed"))
         dialog.accepted.connect(lambda: self._transform_finished(dialog))

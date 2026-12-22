@@ -35,6 +35,7 @@ from pyr_stateplot.domain.operations import (
     RepeatSet,
     RepeatStatistic,
     SummariseRepeats,
+    UnitsFromColumns,
 )
 from pyr_stateplot.domain.report import BlockKind, ReportBlock, ReportSpec, replace_block
 from pyr_stateplot.domain.result_tables import result_tables
@@ -231,6 +232,35 @@ def test_the_sources_name_how_technical_repeats_were_summarised(project):
     assert "; Technical repeats summarised from Reference version 2; the median of" in made
     assert "(1 set(s) of 2 repeats)" in made
     assert "a unit with any repeat missing has no summary" in made
+
+
+def test_the_sources_say_how_units_were_made_from_cells(project):
+    session, datasets = project.session, project.reports._datasets
+    version = project.version
+    ids = {c.name: c.column_id for c in version.columns}
+    made_version = datasets.transform(
+        session,
+        UnitsFromColumns(
+            version.dataset_version_id, (ids["response"],), ("All",), (ids["group"],),
+            "Unit", None, "Value", "Units",
+        ),
+    )  # fmt: skip
+    ids = {c.name: c.column_id for c in made_version.columns}
+    graph = project.graphs.save(
+        session, "Units",
+        project.graphs.spec_from_dataset(
+            session, made_version.dataset_version_id, ids["group"], ids["Value"]
+        ),
+    )  # fmt: skip
+    spec = ReportSpec("T", blocks=(
+        ReportBlock("g", BlockKind.GRAPH, graph_id=graph.graph_id),
+        ReportBlock("r", BlockKind.REPRODUCIBILITY),
+    ))  # fmt: skip
+    resolved = project.reports.resolve(session, spec)
+    data = next(p for p in resolved.parts if isinstance(p, TablePart) and p.title == "Data")
+    made = dict(data.rows)["Units, version 1"]
+    assert "One row per unit from Reference version 1" in made
+    assert "each filled cell made one unit; 0 blank cell(s) were not units" in made
 
 
 def test_only_the_chosen_tables_are_shown_and_numbered(project):

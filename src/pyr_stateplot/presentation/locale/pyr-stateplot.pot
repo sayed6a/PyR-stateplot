@@ -1053,7 +1053,7 @@ msgstr ""
 msgid "Findings"
 msgstr ""
 
-#: design_view.py import_dialog.py transform_dialogs.py
+#: design_view.py import_dialog.py transform_dialogs.py units_dialog.py
 msgid "Unit"
 msgstr ""
 
@@ -1325,10 +1325,6 @@ msgid "Graph to add"
 msgstr ""
 
 #: figure_view.py
-msgid "Group"
-msgstr ""
-
-#: figure_view.py
 msgid "Images (*.png *.jpg *.jpeg)"
 msgstr ""
 
@@ -1512,6 +1508,10 @@ msgstr ""
 
 #: figure_view.py report_view.py
 msgid "Page size"
+msgstr ""
+
+#: figure_view.py units_dialog.py
+msgid "Group"
 msgstr ""
 
 #: graph_view.py
@@ -2178,6 +2178,14 @@ msgstr ""
 #: inspector.py
 #, python-brace-format
 msgid "Analysis {analysis_id}, revision {revision}"
+msgstr ""
+
+#: inspector.py
+msgid "Blank cells (column and row)"
+msgstr ""
+
+#: inspector.py
+msgid "Blank cells left out (no unit)"
 msgstr ""
 
 #: inspector.py
@@ -3038,6 +3046,10 @@ msgstr ""
 
 #: main_window.py
 msgid "Not the same"
+msgstr ""
+
+#: main_window.py
+msgid "One Row per &Unit…"
 msgstr ""
 
 #: main_window.py
@@ -3965,10 +3977,6 @@ msgid "Count Matching Rows"
 msgstr ""
 
 #: transform_dialogs.py
-msgid "Create Dataset"
-msgstr ""
-
-#: transform_dialogs.py
 #, python-brace-format
 msgid "Data quality · {dataset_name} v{version_number}"
 msgstr ""
@@ -4052,10 +4060,6 @@ msgstr ""
 
 #: transform_dialogs.py
 msgid "New column names from"
-msgstr ""
-
-#: transform_dialogs.py
-msgid "New dataset name"
 msgstr ""
 
 #: transform_dialogs.py
@@ -4147,10 +4151,6 @@ msgstr ""
 
 #: transform_dialogs.py
 msgid "Unit of the result"
-msgstr ""
-
-#: transform_dialogs.py
-msgid "Value"
 msgstr ""
 
 #: transform_dialogs.py
@@ -4248,6 +4248,18 @@ msgstr ""
 msgid "{row_count:,} rows checked: {problems} problem(s), {warnings} warning(s), {notes} note(s)."
 msgstr ""
 
+#: transform_dialogs.py units_dialog.py
+msgid "Create Dataset"
+msgstr ""
+
+#: transform_dialogs.py units_dialog.py
+msgid "New dataset name"
+msgstr ""
+
+#: transform_dialogs.py units_dialog.py
+msgid "Value"
+msgstr ""
+
 #: two_way_view.py
 msgid "Sums of squares"
 msgstr ""
@@ -4272,6 +4284,72 @@ msgstr ""
 #: two_way_view.py
 #, python-brace-format
 msgid "{n_values} experimental units in {n_levels} combinations of levels ({n_levels_a} × {n_levels_b})"
+msgstr ""
+
+#: units_dialog.py
+msgid "Columns repeated on each row"
+msgstr ""
+
+#: units_dialog.py
+msgid "Columns repeated on each row, such as X"
+msgstr ""
+
+#: units_dialog.py
+msgid "Each filled cell of the ticked value columns becomes one unit, labelled by its column and row. A blank cell is not a unit: it makes no row, and how many there were, and where, is recorded."
+msgstr ""
+
+#: units_dialog.py
+msgid "Group column name"
+msgstr ""
+
+#: units_dialog.py
+msgid "Leave empty when every value is one group"
+msgstr ""
+
+#: units_dialog.py
+#, python-brace-format
+msgid "One Row per Unit · {dataset_name}"
+msgstr ""
+
+#: units_dialog.py
+msgid "The table declared technical repeats. Summarise them first with Data › Summarise Technical Repeats, then make one row per unit from the summaries; the repeat columns are not ticked here."
+msgstr ""
+
+#: units_dialog.py
+msgid "This table already has one row for each unit, so its cells are not separate units. To put two measurements of each unit in one column, use Data › Reshape (wide to long) instead."
+msgstr ""
+
+#: units_dialog.py
+msgid "Tick at least one value column."
+msgstr ""
+
+#: units_dialog.py
+msgid "Unit column name"
+msgstr ""
+
+#: units_dialog.py
+msgid "Value column"
+msgstr ""
+
+#: units_dialog.py
+msgid "Value column name"
+msgstr ""
+
+#: units_dialog.py
+msgid "Value columns (numbers, same unit), each with its group"
+msgstr ""
+
+#: units_dialog.py
+msgid "Value columns and their groups"
+msgstr ""
+
+#: units_dialog.py
+msgid "Y"
+msgstr ""
+
+#: units_dialog.py
+#, python-brace-format
+msgid "{dataset_name} (one row per unit)"
 msgstr ""
 
 #: variables_view.py

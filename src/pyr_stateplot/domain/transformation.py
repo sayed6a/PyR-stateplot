@@ -42,6 +42,7 @@ class TransformationKind(StrEnum):
     RESHAPE_WIDER = "reshape_wider"
     # M10 (ADR-029)
     SUMMARISE_REPEATS = "summarise_repeats"
+    UNITS_FROM_COLUMNS = "units_from_columns"
 
 
 @dataclass(frozen=True)

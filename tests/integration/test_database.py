@@ -51,6 +51,7 @@ SHIPPED = [
     (9, "reports"),
     (10, "several_designs_per_dataset"),
     (11, "summarise_repeats"),
+    (12, "units_from_columns"),
 ]
 NEXT = LATEST_SCHEMA_VERSION + 1
 
@@ -212,7 +213,7 @@ def test_migration_002_upgrades_existing_data_without_loss(tmp_path):
             "VALUES ('v1', 'd1', 1, 'parquet', 'data/imported/v1.parquet', 18, 3, ?, 't0')",
             ("a" * 64,),
         )
-        assert apply_migrations(conn, now=fake_clock()) == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        assert apply_migrations(conn, now=fake_clock()) == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
         row = conn.execute(
             "SELECT dataset_version_id, row_count, raw_file_id, size_bytes FROM dataset_versions"
         ).fetchone()

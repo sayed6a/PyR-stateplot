@@ -48,6 +48,7 @@ from pyr_stateplot.domain.operations import (
     ReshapeWider,
     RowCondition,
     SummariseRepeats,
+    UnitsFromColumns,
     decode_value,
     encode_value,
     value_problem,
@@ -61,6 +62,7 @@ KINDS: dict[type, TransformationKind] = {
     FilterRows: TransformationKind.FILTER_ROWS,
     ReshapeLonger: TransformationKind.RESHAPE_LONGER,
     SummariseRepeats: TransformationKind.SUMMARISE_REPEATS,
+    UnitsFromColumns: TransformationKind.UNITS_FROM_COLUMNS,
     ReshapeWider: TransformationKind.RESHAPE_WIDER,
 }
 
@@ -153,6 +155,8 @@ def plan(operation: Operation, version: DatasetVersionInfo) -> OperationPlan:
         return _plan_longer(operation, columns)
     if isinstance(operation, SummariseRepeats):
         return _plan_summary(operation, columns)
+    if isinstance(operation, UnitsFromColumns):
+        return _plan_units(operation, columns)
     return _plan_wider(operation, columns)
 
 
@@ -484,6 +488,90 @@ def _plan_summary(operation: SummariseRepeats, columns: _Columns) -> OperationPl
     )
 
 
+def _same_measurement(values: list[ColumnInfo]) -> list[str]:
+    first = values[0]
+    problems = []
+    for other in values[1:]:
+        for label, attribute in (
+            ("type", "data_type"),
+            ("unit", "unit"),
+            ("measurement level", "measurement_level"),
+            ("limits", "limits"),
+        ):
+            if getattr(other, attribute) != getattr(first, attribute):
+                problems.append(
+                    f"{other.name!r} and {first.name!r} differ in {label}: "
+                    f"{getattr(other, attribute)!r} and {getattr(first, attribute)!r}"
+                )
+    return problems
+
+
+def _plan_units(operation: UnitsFromColumns, columns: _Columns) -> OperationPlan:
+    name = validate_dataset_name(operation.dataset_name)
+    values = _ids(columns, operation.value_column_ids, "a value column")
+    keep = _ids(columns, operation.keep_column_ids, "a column to keep")
+    if not values:
+        _refuse("Choose at least one value column")
+    if {c.column_id for c in keep} & {c.column_id for c in values}:
+        _refuse("A column cannot be both kept and a value column")
+    if len(operation.groups) != len(values):
+        _refuse("Give one group for each value column")
+    groups = [g.strip() if isinstance(g, str) else "" for g in operation.groups]
+    if not all(groups):
+        _refuse("Every value column needs a group")
+    if operation.group_to is None and len(set(groups)) > 1:
+        _refuse("The value columns belong to several groups, so a group column is needed")
+    names = [operation.unit_to, operation.group_to, *(c.name for c in keep), operation.value_to]
+    taken: list[str] = []
+    for new_name in (n for n in names if n is not None):
+        if not new_name.strip():
+            _refuse("Every new column needs a name")
+        if new_name.strip().casefold() in taken:
+            _refuse(f"The name {new_name.strip()!r} is used twice; choose another")
+        taken.append(new_name.strip().casefold())
+    problems = [
+        f"{c.name!r} does not hold numbers" for c in values if c.data_type not in NUMERIC_TYPES
+    ]
+    problems += _same_measurement(values)
+    if problems:
+        _refuse(
+            "The value columns must hold the same kind of measurement",
+            problems,
+            "Revise the column details first so they agree, or choose other columns.",
+        )
+    first = values[0]
+    specs = [
+        ColumnSpec(
+            0, operation.unit_to, DataType.STRING, ColumnRole.EXPERIMENTAL_UNIT_ID,
+            MeasurementLevel.NOMINAL,
+            description="Made from the column and row of each value",
+        )
+    ]  # fmt: skip
+    origins: list[str | None] = [None]
+    if operation.group_to is not None:
+        specs.append(
+            ColumnSpec(
+                1, operation.group_to, DataType.STRING, ColumnRole.GROUP,
+                MeasurementLevel.NOMINAL, levels=tuple(dict.fromkeys(groups)),
+            )
+        )  # fmt: skip
+        origins.append(None)
+    for column in keep:
+        specs.append(_spec(column, len(specs)))
+        origins.append(column.column_id)
+    specs.append(
+        _spec(first, len(specs), name=operation.value_to, role=ColumnRole.OUTCOME, description=None)
+    )
+    origins.append(None)
+    return OperationPlan(
+        TransformationKind.UNITS_FROM_COLUMNS,
+        _checked(specs),
+        tuple(origins),
+        _note(operation.note),
+        name,
+    )
+
+
 def summary_text(parameters: dict[str, Any]) -> str:
     """How the repeats were summarised, in words for the inspector and the report."""
     statistic = "median" if parameters.get("statistic") == RepeatStatistic.MEDIAN else "mean"
@@ -550,6 +638,16 @@ def to_parameters(operation: Operation) -> dict[str, Any]:
                 {"column_id": c.column_id, "op": str(c.op), "value": encode_value(c.value)}
                 for c in operation.conditions
             ],
+        }
+    if isinstance(operation, UnitsFromColumns):
+        return {
+            "value_column_ids": list(operation.value_column_ids),
+            "groups": list(operation.groups),
+            "keep_column_ids": list(operation.keep_column_ids),
+            "unit_to": operation.unit_to,
+            "group_to": operation.group_to,
+            "value_to": operation.value_to,
+            "dataset_name": operation.dataset_name,
         }
     if isinstance(operation, SummariseRepeats):
         return {
@@ -651,6 +749,18 @@ def from_parameters(
             p["dataset_name"],
             note,
         )
+    if kind is TransformationKind.UNITS_FROM_COLUMNS:
+        return UnitsFromColumns(
+            source,
+            tuple(p["value_column_ids"]),
+            tuple(p["groups"]),
+            tuple(p["keep_column_ids"]),
+            p["unit_to"],
+            p.get("group_to"),
+            p["value_to"],
+            p["dataset_name"],
+            note,
+        )
     if kind is TransformationKind.SUMMARISE_REPEATS:
         return SummariseRepeats(
             source,
@@ -674,4 +784,5 @@ def describe(kind: TransformationKind) -> str:
         TransformationKind.RESHAPE_LONGER: "Reshaped wide to long",
         TransformationKind.RESHAPE_WIDER: "Reshaped long to wide",
         TransformationKind.SUMMARISE_REPEATS: "Technical repeats summarised",
+        TransformationKind.UNITS_FROM_COLUMNS: "One row per unit",
     }[kind]

@@ -47,7 +47,7 @@ def test_schema_6_project_upgrades_to_7_and_keeps_its_records(schema_6_project):
     }
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [7, 8, 9, 10, 11]
+    assert projects.migrate_project(root) == [7, 8, 9, 10, 11, 12]
     for table, old in before.items():
         assert rows(root, f"SELECT * FROM {table} ORDER BY 1") == old
     assert len(list((root / "backups").glob("*schema-v6.sqlite"))) == 1

@@ -366,6 +366,28 @@ class SummariseRepeats:
     note: str | None = None
 
 
+@dataclass(frozen=True)
+class UnitsFromColumns:
+    """Cells of value columns become one row per unit, labelled by column and row (ADR-029).
+
+    For tables with no unit column, such as a Groups table (each cell is one unit) or an
+    X–Y table: each filled cell of a value column becomes a row with a unit label
+    "<column> · row <n>", the group of its column (when ``group_to`` is given), the
+    columns in ``keep_column_ids`` repeated, and the value. A blank cell is no unit and
+    makes no row; how many there were and where is recorded. The output is a new dataset.
+    """
+
+    source_version_id: str
+    value_column_ids: tuple[str, ...]
+    groups: tuple[str, ...]  # the group of each value column, in the same order
+    keep_column_ids: tuple[str, ...]
+    unit_to: str
+    group_to: str | None  # None: every value column is the same group, so no group column
+    value_to: str
+    dataset_name: str
+    note: str | None = None
+
+
 Operation = (
     EditCells
     | ChangeType
@@ -374,5 +396,6 @@ Operation = (
     | ReshapeLonger
     | ReshapeWider
     | SummariseRepeats
+    | UnitsFromColumns
 )
-NEW_DATASET_OPERATIONS = (ReshapeLonger, ReshapeWider)
+NEW_DATASET_OPERATIONS = (ReshapeLonger, ReshapeWider, UnitsFromColumns)

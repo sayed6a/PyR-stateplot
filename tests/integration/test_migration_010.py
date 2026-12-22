@@ -51,7 +51,7 @@ def test_schema_9_project_upgrades_keeps_everything_and_drops_only_the_rule(sche
     triggers = trigger_names(root)
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [10, 11]
+    assert projects.migrate_project(root) == [10, 11, 12]
     assert len(list((root / "backups").glob("*schema-v9.sqlite"))) == 1
     assert projects.inspect_project(root).ok
     assert {t: rows(root, f"SELECT * FROM {t} ORDER BY 1") for t in TABLES} == before

@@ -51,7 +51,7 @@ def test_schema_10_project_upgrades_and_keeps_every_row(schema_10_project):
         insert_kind(root, "summarise_repeats")  # schema 10 does not know the kind
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
-    assert projects.migrate_project(root) == [11]
+    assert projects.migrate_project(root) == [11, 12]
     assert len(list((root / "backups").glob("*schema-v10.sqlite"))) == 1
     assert projects.inspect_project(root).ok
     assert {t: rows(root, f"SELECT * FROM {t} ORDER BY 1") for t in TABLES} == before
@@ -68,5 +68,5 @@ def test_the_new_kind_is_accepted_and_others_are_still_refused(tmp_path):
         ).fetchone()[0]
     finally:
         conn.close()
-    assert "'summarise_repeats'" in sql
+    assert "'summarise_repeats'" in sql and "'units_from_columns'" in sql
     assert "'reshape_wider'" in sql  # every earlier kind is still listed

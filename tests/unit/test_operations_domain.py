@@ -29,9 +29,14 @@ from pyr_stateplot.domain.operations import (
     DeriveOperation,
     EditCells,
     FilterRows,
+    MissingRepeats,
+    RepeatSet,
+    RepeatStatistic,
     ReshapeLonger,
     ReshapeWider,
     RowCondition,
+    SummariseRepeats,
+    UnitsFromColumns,
     decode_value,
     encode_value,
     parse_cell_text,
@@ -171,6 +176,11 @@ OPERATIONS = [
     ),
     ReshapeLonger("v1", ("c0",), ("c3", "c7"), "name", "value", "Long"),
     ReshapeWider("v1", ("c0",), "c1", "c3", "Wide"),
+    SummariseRepeats(
+        "v1", (RepeatSet("S", ("c3", "c7")),), RepeatStatistic.MEDIAN, MissingRepeats.REQUIRE_ALL
+    ),
+    UnitsFromColumns("v1", ("c3", "c7"), ("A", "B"), ("c0",), "Cell", "Group", "Value", "U", "w"),
+    UnitsFromColumns("v1", ("c3",), ("A",), (), "Unit", None, "Value", "One group"),
 ]
 
 

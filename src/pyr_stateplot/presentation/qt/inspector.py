@@ -141,7 +141,14 @@ OPERATION_KINDS = frozenset(
         TransformationKind.RESHAPE_LONGER,
         TransformationKind.RESHAPE_WIDER,
         TransformationKind.SUMMARISE_REPEATS,
+        TransformationKind.UNITS_FROM_COLUMNS,
     }
+)
+# Operations that make a new dataset, so their source is named with its dataset.
+NEW_DATASET_KINDS = (
+    TransformationKind.RESHAPE_LONGER,
+    TransformationKind.RESHAPE_WIDER,
+    TransformationKind.UNITS_FROM_COLUMNS,
 )
 # Stored results shown in the inspector, in this order (the record holds them all).
 RESULT_LABELS = (
@@ -159,6 +166,7 @@ RESULT_LABELS = (
     ("missing_values", tr("Missing values")),
     ("repeat_sets", tr("Sets of technical repeats")),
     ("units_with_missing_repeats", tr("Units with a repeat missing")),
+    ("blank_cells_left_out", tr("Blank cells left out (no unit)")),
 )
 
 
@@ -172,7 +180,7 @@ def _operation_rows(record: TransformationRecord) -> list[tuple[str, str]]:
     params = record.parameters
     source = params.get("source_version_number")
     made = describe(record.kind)
-    if record.kind in (TransformationKind.RESHAPE_LONGER, TransformationKind.RESHAPE_WIDER):
+    if record.kind in NEW_DATASET_KINDS:
         made += tr(
             " from {source_dataset_name} version {source}",
             source_dataset_name=params.get("source_dataset_name"),
@@ -197,6 +205,11 @@ def _operation_rows(record: TransformationRecord) -> list[tuple[str, str]]:
     left_out = results.get("left_out_columns") or []
     if left_out:
         rows.append((tr("Columns left out"), ", ".join(str(c.get("name")) for c in left_out)))
+    blank = results.get("left_out_cells") or []
+    if blank:
+        shown = ", ".join(f"{c.get('column')} row {c.get('row')}" for c in blank[:20])
+        more = len(blank) > 20 or not results.get("left_out_cells_listed_in_full", True)
+        rows.append((tr("Blank cells (column and row)"), shown + (", …" if more else "")))
     rows.append((tr("Reproducible"), tr("Data › Reproduce This Version re-runs this record")))
     return rows
 

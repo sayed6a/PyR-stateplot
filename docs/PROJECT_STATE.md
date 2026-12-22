@@ -80,7 +80,9 @@
   | 1 | Several designs per dataset (migration 010); a one-variable measured-variables design; guided rule G08; analysis commands that say what they need | **Done on macOS** (2026-12-22): full suite 1875 passed, 1 skipped by design, 94% branch coverage; 2 of 2 planted faults caught. Windows by the next automatic run |
   | 2 | New data tables typed into the app, stored as preserved originals with checksums | **Done on macOS** (2026-12-22): Data › New Data Table… with six kinds; see ADR-029. Windows by the next automatic run |
   | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | **Done on macOS** (2026-12-22): Data › Summarise Technical Repeats…, a recorded and reproducible step (migration 011); replicate columns declared in New Data Table. Windows by the next automatic run |
-  | 4 | Typed tables propose their design; the M10 exit gate | Next |
+  | 4 | Typed tables propose their design; the M10 exit gate | **Done on macOS** (2026-12-22): Data › One Row per Unit…, a recorded step that makes a dataset with unit, group and outcome roles from a wide table, so New Design proposes the design (migration 012). Full suite 1958 passed, 1 skipped by design, 94% branch coverage; 14 of 14 planted faults caught. **Exit gate met on macOS** (`tests/integration/test_m10_exit_gate.py`, real R, synthetic data): typed tables with technical repeats are saved, reopened, summarised by a recorded step and analysed by one-way ANOVA and linear regression on units, not repeats. Windows by the next automatic run |
+
+  **M10 is complete when the Windows tests of slice 4 pass.** Not reviewed by the owner; no real-data case yet (the owner's growth-curve data are not used until the owner approves it). **Next:** M11 (time-course and repeated-measures designs) after the owner has tried M10.
 
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
   - a report is a list of blocks (heading, text, methods, results, tables, graph, figure, reproducibility) linked to stored results, graphs and figures; no number is copied;

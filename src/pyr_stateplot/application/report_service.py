@@ -529,6 +529,9 @@ class ReportService:
                 )
             if record.kind is TransformationKind.SUMMARISE_REPEATS:  # named in the methods
                 made += "; " + summary_text(record.parameters)
+            if record.kind is TransformationKind.UNITS_FROM_COLUMNS:
+                blank = (record.parameters.get("results") or {}).get("blank_cells_left_out", 0)
+                made += f"; each filled cell made one unit; {blank} blank cell(s) were not units"
             if record.parameters.get("note"):  # why rows or values were changed
                 made += f"; reason: {record.parameters['note']}"
             sources.origins[current] = made
