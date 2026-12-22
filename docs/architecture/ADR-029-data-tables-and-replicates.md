@@ -1,6 +1,6 @@
 # ADR-029 — Data tables, replicates and an easier start (M10)
 
-- **Status:** Slices 1 and 2, and part 1 of slice 3, accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
+- **Status:** Slices 1 to 3 accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs; the open decision on technical replicates), ADR-023 (measured variables), ADR-024 (guided rules); PRD v1.0 §7, §8.1
 
@@ -48,6 +48,17 @@ This settles the open decision of ADR-019 as the approved Release 2 scope says: 
 5. **Where it is shown:** the summary column's description names the statistic and the repeats; the inspector shows "Summary", the units with a repeat missing and the number of sets; the report's provenance table says "Technical repeats summarised from … ; the median of each unit's technical repeats (n set(s) of k repeats); …", so the methods can name it. Data › Reproduce This Version runs it again.
 6. **Deciding which replicates are technical is the user's job.** The dialog says that replicates that are separate units are the n and must not be summarised. Part 2 lets a typed table declare this, so that the sets are known.
 
+## Decisions — slice 3, part 2: replicate columns declared in typed tables
+
+1. **Replicate sets.** A column of a typed table may belong to a replicate set: the columns of one set are replicates of one measurement. In a Groups table, **Replicates per group** (1 to 20) gives each group that many columns ("Group A 1", "Group A 2", …), which are added, renamed and removed together; changing the number keeps every cell that still has a column and asks before cells are dropped. The Y columns of an X–Y table are one set.
+2. **What the replicates are is declared, never assumed.** When a set has two or more columns, the table cannot be created until **Replicate columns are** says either *separate units* (each column its own culture, animal or plant) or *technical repeats of one unit* (wells, repeated readings). Choosing another kind of table clears the answer.
+3. **Recorded with the dataset.** The layout of the typed table holds each column's set, the sets (`replicate_sets`) and the declaration (`replicates`: `units`, `technical` or none).
+4. **Technical repeats lead to the summary.** After a table with technical repeats is created, the status bar says that its repeats are not yet one value per unit. Data › Summarise Technical Repeats… starts with the declared sets filled in, while the statistic and the treatment of missing repeats are still chosen there. Separate units are never offered as repeats.
+
+### Adaptations in slice 3
+- An X–Y table holds one data set: all its Y columns are replicates of one another. Several curves (for example one per treatment) need one table each, or a long table, until slice 4 or M11 provides more.
+- Declaring separate units does not yet change the table: slice 4 reshapes it to one row per unit for the design.
+
 ### Adaptation in slice 3, part 1
 - The summary makes a new version of the same dataset, like Calculate New Column, rather than a new dataset; the earlier version keeps the repeats.
 
@@ -71,3 +82,4 @@ The proposal says that "a single column can be described without a design". This
 - `tests/integration/test_typed_tables.py`: the stored original equals the bytes written and its checksum; values read back with blank cells missing; layout and event recorded; no outside path; reproduction and the project check pass; every kind with its column types; a refused table and a duplicate name leave nothing behind.
 - `tests/ui/test_data_table_dialog.py`: typing, refusing a decimal comma, creating and showing the table; adding, renaming and removing columns where the kind allows; paste adding rows and columns, and refused whole when it does not fit; the question before another kind drops cells; a failed store keeps the dialog. `tests/ui/test_keyboard.py` includes the dialog.
 - `tests/integration/test_repeat_summary.py`: mean of the repeats present against `statistics.fmean` (relative 1e-15), counts, unchanged columns, the record, reproduction; median with any repeat missing; median of an even number of repeats against `statistics.median` (exact); seven refusals that store nothing. `tests/integration/test_migration_011.py`: a schema 10 project refuses the kind, upgrades with a backup and keeps every row. `tests/integration/test_reports.py`: the report's provenance names the summary. `tests/ui/test_repeats_dialog.py`: the dialog offers number columns, suggests a name, refuses to run until both choices are made, stores the version and shows it in the inspector.
+- Slice 3, part 2: `tests/unit/test_data_tables.py` (replicates per group, the declaration, resizing that keeps cells, groups added and renamed together, one Y column needing no declaration, the layout); `tests/ui/test_data_table_dialog.py` (a Groups table with technical repeats created and then summarised with the declared sets filled in; groups renamed, removed and resized together, with the question before cells go; the Y columns of an X–Y table declared as separate units and not offered as repeats; another kind asks again).

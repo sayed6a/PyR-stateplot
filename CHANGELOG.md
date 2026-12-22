@@ -5,6 +5,7 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
 ## Unreleased
 
 ### Added
+- 2026-12-22 — **Replicates in typed tables.** A Groups table can have several replicate columns per group, and the Y columns of an X–Y table are replicates; you say whether they are separate units or technical repeats of one unit before the table is created. Technical repeats are offered to Summarise Technical Repeats as ready-made sets (M10; ADR-029).
 - 2026-12-22 — **Data › Summarise Technical Repeats…** Repeats of one measurement on the same unit (wells of one sample, repeated readings) become one value per unit: the mean or the median, as you choose, with the number of repeats used beside it. The step is recorded, can be reproduced, and is named in reports. Projects are upgraded once, with a backup (M10; ADR-029).
 - 2026-12-22 — **Data › New Data Table…** Type or paste a small table into the app: groups, two factors, paired, X–Y and time course, measured variables, or blank. It is kept as an original file with its checksum, like an imported one; cells are never changed, and problems are listed until they are corrected (M10; ADR-029).
 - 2026-12-22 — **One dataset, several designs.** A table no longer has to be imported again for a second outcome or another view of it; each design keeps its own analyses. Older projects are upgraded once, with a backup (M10; ADR-029).

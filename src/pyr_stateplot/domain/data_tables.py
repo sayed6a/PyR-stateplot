@@ -66,6 +66,16 @@ class TableKind(StrEnum):
     BLANK = "blank"
 
 
+class ReplicateKind(StrEnum):
+    """What the columns of one replicate set are (ADR-029, slice 3)."""
+
+    UNITS = "units"  # each column is its own unit: a culture, an animal, a plant
+    TECHNICAL = "technical"  # the columns are repeated readings of one unit: wells, re-reads
+
+
+MAX_REPEATS_PER_GROUP = 20
+
+
 class ColumnKind(StrEnum):
     LABEL = "label"  # text: a unit, a group or a factor level
     VALUE = "value"  # a number measured or counted
@@ -143,6 +153,7 @@ KINDS: dict[TableKind, KindInfo] = {
 class TableColumn:
     name: str
     kind: ColumnKind
+    replicate_set: str | None = None  # columns of one set are replicates of one measurement
 
 
 @dataclass(frozen=True)
@@ -152,12 +163,33 @@ class DataTableDraft:
     kind: TableKind
     columns: tuple[TableColumn, ...]
     rows: tuple[tuple[str, ...], ...]
+    replicates: ReplicateKind | None = None  # declared when a set has two or more columns
 
     @classmethod
-    def starting(cls, kind: TableKind, rows: int = 0) -> DataTableDraft:
-        info = KINDS[TableKind(kind)]
-        columns = tuple(TableColumn(name, ck) for name, ck in info.starting_columns)
-        return cls(TableKind(kind), columns, tuple(("",) * len(columns) for _ in range(rows)))
+    def starting(cls, kind: TableKind, rows: int = 0, repeats: int = 1) -> DataTableDraft:
+        kind = TableKind(kind)
+        info = KINDS[kind]
+        columns = tuple(
+            TableColumn(name, ck, "Y" if kind is TableKind.XY and ck is ColumnKind.VALUE else None)
+            for name, ck in info.starting_columns
+        )
+        draft = cls(kind, columns, tuple(("",) * len(columns) for _ in range(rows)))
+        return with_repeats(draft, repeats) if repeats > 1 else draft
+
+    def replicate_sets(self) -> dict[str, list[str]]:
+        """Each set of two or more replicate columns, by set name, with its column names."""
+        sets: dict[str, list[str]] = {}
+        for column in self.columns:
+            if column.replicate_set is not None:
+                sets.setdefault(column.replicate_set, []).append(column.name)
+        return {name: columns for name, columns in sets.items() if len(columns) >= 2}
+
+    def repeats_per_group(self) -> int:
+        """Replicate columns per group of a Groups table (1 when there are none)."""
+        if self.kind is not TableKind.GROUPS:
+            return 1
+        sizes = {len(c) for c in self.replicate_sets().values()}
+        return max(sizes, default=1)
 
     # ----------------------------------------------------------------- checking
     def filled_rows(self) -> tuple[tuple[str, ...], ...]:
@@ -168,6 +200,11 @@ class DataTableDraft:
     def problems(self) -> list[str]:
         """Every reason the table cannot be stored, in reading order; empty when it can."""
         problems = self._column_problems()
+        if self.replicate_sets() and self.replicates is None:
+            problems.append(
+                "Say whether the replicate columns are separate units or technical repeats "
+                "of one unit"
+            )
         rows = self.filled_rows()
         if any(len(row) != len(self.columns) for row in self.rows):
             return [*problems, "Every row must have one cell for each column"]
@@ -240,7 +277,7 @@ class DataTableDraft:
         problems = self.problems()
         if problems:
             raise InvalidDataTableError(problems)
-        return DataTableDraft(self.kind, self.columns, self.filled_rows())
+        return DataTableDraft(self.kind, self.columns, self.filled_rows(), self.replicates)
 
     # -------------------------------------------------------------- storing it
     def storage_types(self) -> tuple[DataType, ...]:
@@ -296,11 +333,18 @@ class DataTableDraft:
     def layout(self) -> dict[str, Any]:
         """What the table is, recorded with the dataset for later slices."""
         table = self.validated()
+        sets = table.replicate_sets()
         return {
             "layout_version": LAYOUT_VERSION,
             "kind": table.kind.value,
-            "columns": [{"name": c.name, "kind": c.kind.value} for c in table.columns],
+            "columns": [
+                {"name": c.name, "kind": c.kind.value}
+                | ({"replicate_set": c.replicate_set} if c.replicate_set in sets else {})
+                for c in table.columns
+            ],
             "rows": len(table.rows),
+            "replicate_sets": sets,
+            "replicates": None if not sets or table.replicates is None else table.replicates.value,
         }
 
 
@@ -328,8 +372,11 @@ def add_column(draft: DataTableDraft, name: str | None = None) -> DataTableDraft
     info = KINDS[draft.kind]
     if info.new_column is None:
         raise InvalidDataTableError([f"A {info.title} table has fixed columns"])
+    repeats = draft.repeats_per_group()
     if name is None:
-        taken = {c.name.casefold() for c in draft.columns}
+        taken = {c.name.casefold() for c in draft.columns} | {
+            (c.replicate_set or "").casefold() for c in draft.columns
+        }
         letters = draft.kind is TableKind.GROUPS
         n = 1
         while True:
@@ -338,8 +385,84 @@ def add_column(draft: DataTableDraft, name: str | None = None) -> DataTableDraft
             if name.casefold() not in taken:
                 break
             n += 1
-    columns = (*draft.columns, TableColumn(name, info.added_kind))
-    return DataTableDraft(draft.kind, columns, tuple((*row, "") for row in draft.rows))
+    if repeats > 1:
+        added = tuple(
+            TableColumn(f"{name} {i}", info.added_kind, name) for i in range(1, repeats + 1)
+        )
+    else:
+        added = (TableColumn(name, info.added_kind, "Y" if draft.kind is TableKind.XY else None),)
+    columns = (*draft.columns, *added)
+    rows = tuple((*row, *("",) * len(added)) for row in draft.rows)
+    return DataTableDraft(draft.kind, columns, rows, draft.replicates)
+
+
+def group_names(draft: DataTableDraft) -> list[str]:
+    """The groups of a Groups table, in order: a set's name, or a single column's."""
+    names: list[str] = []
+    for column in draft.columns:
+        name = column.replicate_set or column.name
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def with_repeats(draft: DataTableDraft, repeats: int) -> DataTableDraft:
+    """A Groups table with ``repeats`` replicate columns per group; typed cells are kept.
+
+    Column ``i`` of a group keeps its cells; cells of columns that no longer exist go,
+    so the dialog asks first when any of them is filled.
+    """
+    if draft.kind is not TableKind.GROUPS:
+        raise InvalidDataTableError(["Only a Groups table has replicates per group"])
+    if not 1 <= repeats <= MAX_REPEATS_PER_GROUP:
+        raise InvalidDataTableError(
+            [f"A group can have 1 to {MAX_REPEATS_PER_GROUP} replicate columns"]
+        )
+    old: dict[tuple[str, int], int] = {}
+    counters: dict[str, int] = {}
+    for position, column in enumerate(draft.columns):
+        group = column.replicate_set or column.name
+        counters[group] = counters.get(group, 0) + 1
+        old[(group, counters[group])] = position
+    columns: list[TableColumn] = []
+    sources: list[int | None] = []
+    for group in group_names(draft):
+        for i in range(1, repeats + 1):
+            if repeats == 1:
+                columns.append(TableColumn(group, ColumnKind.VALUE))
+            else:
+                columns.append(TableColumn(f"{group} {i}", ColumnKind.VALUE, group))
+            sources.append(old.get((group, i)))
+    rows = tuple(
+        tuple("" if source is None else row[source] for source in sources) for row in draft.rows
+    )
+    return DataTableDraft(draft.kind, tuple(columns), rows, draft.replicates)
+
+
+def lost_cells(draft: DataTableDraft, repeats: int) -> int:
+    """How many filled cells :func:`with_repeats` would drop."""
+    kept = with_repeats(draft, repeats)
+    return sum(1 for row in draft.rows for cell in row if cell) - sum(
+        1 for row in kept.rows for cell in row if cell
+    )
+
+
+def rename_group(draft: DataTableDraft, position: int, name: str) -> DataTableDraft:
+    """Rename one column, or the whole group of replicate columns it belongs to."""
+    target = draft.columns[position]
+    if target.replicate_set is None or draft.kind is not TableKind.GROUPS:
+        columns = list(draft.columns)
+        columns[position] = TableColumn(name, target.kind, target.replicate_set)
+        return DataTableDraft(draft.kind, tuple(columns), draft.rows, draft.replicates)
+    columns = []
+    counter = 0
+    for column in draft.columns:
+        if column.replicate_set == target.replicate_set:
+            counter += 1
+            columns.append(TableColumn(f"{name} {counter}", column.kind, name))
+        else:
+            columns.append(column)
+    return DataTableDraft(draft.kind, tuple(columns), draft.rows, draft.replicates)
 
 
 def _letters(n: int) -> str:

@@ -269,16 +269,16 @@ msgstr ""
 msgid "{path_name} already exists. Replace it?"
 msgstr ""
 
+#: archive_dialogs.py data_table_dialog.py guidance_view.py main_window.py
+msgid "Choose…"
+msgstr ""
+
 #: archive_dialogs.py export_dialog.py
 msgid "Export"
 msgstr ""
 
 #: archive_dialogs.py export_dialog.py
 msgid "Show in Folder"
-msgstr ""
-
-#: archive_dialogs.py guidance_view.py main_window.py
-msgid "Choose…"
 msgstr ""
 
 #: archive_dialogs.py import_dialog.py main_window.py
@@ -567,7 +567,15 @@ msgid "Create Table"
 msgstr ""
 
 #: data_table_dialog.py
+msgid "Drop typed cells?"
+msgstr ""
+
+#: data_table_dialog.py
 msgid "Enter a dataset name"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Fewer replicate columns drop the cells typed in the columns that go."
 msgstr ""
 
 #: data_table_dialog.py
@@ -620,11 +628,27 @@ msgid "Remove Column"
 msgstr ""
 
 #: data_table_dialog.py
+msgid "Replicate columns are"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Replicate columns per group"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Replicates per group"
+msgstr ""
+
+#: data_table_dialog.py
 msgid "Selected column"
 msgstr ""
 
 #: data_table_dialog.py
-msgid "Start a new table?"
+msgid "Separate units: each column its own culture, animal or plant"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "Technical repeats of one unit: wells, repeated readings"
 msgstr ""
 
 #: data_table_dialog.py
@@ -638,6 +662,10 @@ msgstr ""
 
 #: data_table_dialog.py
 msgid "Two factors"
+msgstr ""
+
+#: data_table_dialog.py
+msgid "What the replicate columns are"
 msgstr ""
 
 #: data_table_dialog.py
@@ -2765,6 +2793,10 @@ msgstr ""
 
 #: main_window.py
 msgid "&View"
+msgstr ""
+
+#: main_window.py
+msgid ". Its technical repeats are not yet one value per unit: use Data › Summarise Technical Repeats"
 msgstr ""
 
 #: main_window.py

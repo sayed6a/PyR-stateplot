@@ -60,6 +60,8 @@ If your groups stand side by side in columns, import the file as it is and use *
 - **Measured variables**: one row for each unit and one column for each variable.
 - **Blank**: columns of your own. A column is stored as numbers when every filled cell is a number, and as text otherwise.
 
+A Groups table can have several **Replicates per group**; the Y columns of an X–Y table are replicates too. Then say what the replicate columns are: *separate units* (each column its own culture, animal or plant), or *technical repeats of one unit* (wells, repeated readings). The table cannot be created until you do. Technical repeats are later made into one value per unit with **Data › Summarise Technical Repeats**, which starts with your sets filled in.
+
 Type or paste the cells (paste takes tab-separated cells, as spreadsheets copy them). Write numbers with a point for decimals, and leave a cell empty for a missing value. Nothing you type is changed: a cell that is not a number in a number column, or that starts or ends with a space, is listed under the table, and **Create Table** stays off until every problem is gone. The table is kept as an original file with its checksum, like an imported file, and a later change to it makes a new version.
 
 A Groups table, like a table imported with groups side by side, still needs **Data › Reshape** to one row for each measurement before it can be analysed. Making that step for you is planned.

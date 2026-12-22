@@ -161,3 +161,108 @@ def test_a_failed_store_says_so_and_keeps_the_dialog(window, monkeypatch):
     assert "not stored" in dialog.problems.text() and "Rename." in dialog.problems.text()
     assert dialog.create_button.isEnabled()
     dialog.done(0)
+
+
+def choose_replicates(dialog, kind):
+    index = dialog.replicate_kind.findData(kind.value)
+    dialog.replicate_kind.setCurrentIndex(index)
+
+
+def test_a_groups_table_with_technical_repeats_is_created_then_summarised(window):
+    from pyr_stateplot.domain.data_tables import ReplicateKind
+    from pyr_stateplot.presentation.qt.repeats_dialog import SummariseRepeatsDialog
+    from tests.ui.test_data_grid import wait_until
+
+    dialog = window.new_data_table_dialog()
+    assert not dialog._names_form.isRowVisible(dialog.replicate_kind)  # no replicates yet
+    dialog.repeats.setValue(3)
+    assert headers(dialog)[:3] == ["Group A 1", "Group A 2", "Group A 3"]
+    assert dialog._names_form.isRowVisible(dialog.replicate_kind)
+    dialog.dataset_name.setText("Wells")
+    for column in range(9):
+        type_cell(dialog, 0, column, str(column + 1))
+        type_cell(dialog, 1, column, f"{column + 1}.5")
+    assert not dialog.create_button.isEnabled()  # what the replicates are is not said yet
+    assert "separate units or technical repeats" in dialog.problems.text()
+    choose_replicates(dialog, ReplicateKind.TECHNICAL)
+    assert dialog.create_button.isEnabled(), dialog.problems.text()
+    dialog.create()
+    wait_until(lambda: not dialog.busy)
+    version = dialog.result_version
+    assert version is not None, dialog.problems.text()
+    layout = version.transformation["typed_table"]
+    assert layout["replicates"] == "technical"
+    assert layout["replicate_sets"]["Group B"] == ["Group B 1", "Group B 2", "Group B 3"]
+    assert "Summarise Technical Repeats" in window.statusBar().currentMessage()
+
+    summary = window.transform_dialog(SummariseRepeatsDialog)
+    assert [summary.chosen_sets.item(i).text() for i in range(3)] == [
+        f"Group {g}: Group {g} 1, Group {g} 2, Group {g} 3" for g in "ABC"
+    ]
+    assert not summary.start()  # the statistic is still the user's choice
+    summary.mean.setChecked(True)
+    summary.use_present.setChecked(True)
+    assert summary.start()
+    wait_until(lambda: not summary.busy)
+    assert summary.result_version is not None, summary.error.text()
+    assert [c.name for c in summary.result_version.columns] == [
+        name for g in "ABC" for name in (f"Group {g}", f"Group {g} (repeats used)")
+    ]
+
+
+def test_replicate_groups_are_renamed_removed_and_resized_together(window):
+    dialog = window.new_data_table_dialog()
+    dialog.repeats.setValue(2)
+    dialog.grid.setCurrentCell(0, 3)  # the second replicate of Group B
+    assert dialog.column_name.text() == "Group B"
+    dialog.column_name.setText("Control")
+    dialog.column_name.textEdited.emit("Control")
+    assert headers(dialog)[2:4] == ["Control 1", "Control 2"]
+    dialog.remove_column()
+    assert headers(dialog) == ["Group A 1", "Group A 2", "Group C 1", "Group C 2"]
+    type_cell(dialog, 0, 1, "5")  # a second replicate holds a value
+    asked = []
+    dialog.confirm_discard = lambda text=None: asked.append(text) or False
+    dialog.repeats.setValue(1)
+    assert asked and "Fewer replicate columns" in asked[0]
+    assert dialog.repeats.value() == 2 and dialog.grid.item(0, 1).text() == "5"
+    dialog.confirm_discard = lambda text=None: True
+    dialog.repeats.setValue(1)
+    assert headers(dialog) == ["Group A", "Group C"]
+    assert not dialog._names_form.isRowVisible(dialog.replicate_kind)
+    dialog.done(0)
+
+
+def test_the_y_columns_of_an_x_y_table_are_declared(window):
+    from pyr_stateplot.domain.data_tables import ReplicateKind
+    from pyr_stateplot.presentation.qt.repeats_dialog import SummariseRepeatsDialog
+    from tests.ui.test_data_grid import wait_until
+
+    dialog = window.new_data_table_dialog()
+    choose_kind(dialog, "X–Y and time course")
+    assert not dialog._names_form.isRowVisible(dialog.repeats)
+    assert dialog._names_form.isRowVisible(dialog.replicate_kind)
+    for row, (x, y1, y2) in enumerate([("0", "1.0", "1.2"), ("1", "2.0", "2.4")]):
+        for column, text in enumerate((x, y1, y2)):
+            type_cell(dialog, row, column, text)
+    assert not dialog.create_button.isEnabled()
+    choose_replicates(dialog, ReplicateKind.UNITS)
+    dialog.create()
+    wait_until(lambda: not dialog.busy)
+    assert dialog.result_version.transformation["typed_table"]["replicates"] == "units"
+    summary = window.transform_dialog(SummariseRepeatsDialog)
+    assert summary.chosen_sets.count() == 0  # separate units are not offered as repeats
+    summary.done(0)
+
+
+def test_another_kind_of_table_asks_again_what_its_replicates_are(window):
+    from pyr_stateplot.domain.data_tables import ReplicateKind
+
+    dialog = window.new_data_table_dialog()
+    dialog.repeats.setValue(2)
+    choose_replicates(dialog, ReplicateKind.TECHNICAL)
+    dialog.confirm_discard = lambda text=None: True
+    choose_kind(dialog, "X–Y and time course")
+    assert dialog.replicate_kind.currentData() is None  # the Y columns are declared afresh
+    assert dialog.draft().replicates is None
+    dialog.done(0)

@@ -8,7 +8,12 @@ import sqlite3
 import pytest
 
 from pyr_stateplot.bootstrap import services
-from pyr_stateplot.domain.data_tables import DataTableDraft, InvalidDataTableError, TableKind
+from pyr_stateplot.domain.data_tables import (
+    DataTableDraft,
+    InvalidDataTableError,
+    ReplicateKind,
+    TableKind,
+)
 from pyr_stateplot.domain.dataset import DataType
 from pyr_stateplot.domain.errors import DuplicateDatasetNameError
 from pyr_stateplot.domain.transformation import ReproductionStatus
@@ -105,7 +110,8 @@ def test_each_kind_is_stored_with_its_column_types(project):
     with projects.open_project(root) as session:
         for kind, rows in cells.items():
             start = DataTableDraft.starting(kind)
-            draft = DataTableDraft(kind, start.columns, tuple(rows))
+            replicates = ReplicateKind.UNITS if kind is TableKind.XY else None
+            draft = DataTableDraft(kind, start.columns, tuple(rows), replicates)
             version = datasets.create_data_table(session, draft, f"Table {kind.value}")
             assert [c.data_type.value for c in version.columns] == expected[kind], kind
             assert version.transformation["typed_table"]["kind"] == kind.value

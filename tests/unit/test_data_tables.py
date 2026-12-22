@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import dataclasses
 import io
 
 import pytest
@@ -13,9 +14,14 @@ from pyr_stateplot.domain.data_tables import (
     ColumnKind,
     DataTableDraft,
     InvalidDataTableError,
+    ReplicateKind,
     TableColumn,
     TableKind,
     add_column,
+    group_names,
+    lost_cells,
+    rename_group,
+    with_repeats,
 )
 from pyr_stateplot.domain.dataset import DataType
 
@@ -33,7 +39,11 @@ def test_every_kind_starts_with_named_columns_and_empty_rows(kind):
     draft = DataTableDraft.starting(kind, rows=4)
     assert [c.name for c in draft.columns] == [n for n, _ in KINDS[kind].starting_columns]
     assert draft.rows == (("",) * len(draft.columns),) * 4
-    assert draft.problems() == ["The table has no values yet"]
+    ask = "Say whether the replicate columns are separate units or technical repeats of one unit"
+    # an X–Y table starts with two Y columns, which are replicates of one another
+    assert draft.problems() == ([ask] if kind is TableKind.XY else []) + [
+        "The table has no values yet"
+    ]
     assert KINDS[kind].title and KINDS[kind].description
 
 
@@ -121,7 +131,7 @@ def test_added_columns_get_free_names():
     assert [c.name for c in draft.columns][-1] == "Group D"
     assert all(len(row) == 4 for row in draft.rows)
     draft = add_column(DataTableDraft.starting(TableKind.XY))
-    assert draft.columns[-1] == TableColumn("Y 3", ColumnKind.VALUE)
+    assert draft.columns[-1] == TableColumn("Y 3", ColumnKind.VALUE, "Y")
     blank = add_column(DataTableDraft.starting(TableKind.BLANK), "Notes")
     assert blank.columns[-1] == TableColumn("Notes", ColumnKind.FREE)
     with pytest.raises(InvalidDataTableError, match="fixed columns"):
@@ -172,15 +182,87 @@ def test_reading_back_counts_only_blank_cells_as_missing():
     assert options.decimal_separator == "."
 
 
-def test_the_layout_records_kind_columns_and_rows():
-    draft = table(TableKind.XY, [("0", "1", "2"), ("1", "", "3"), ("", "", "")])
+def test_the_layout_records_kind_columns_rows_and_replicates():
+    start = table(TableKind.XY, [("0", "1", "2"), ("1", "", "3"), ("", "", "")])
+    draft = dataclasses.replace(start, replicates=ReplicateKind.TECHNICAL)
     assert draft.layout() == {
         "layout_version": 1,
         "kind": "xy",
         "columns": [
             {"name": "X", "kind": "x"},
-            {"name": "Y 1", "kind": "value"},
-            {"name": "Y 2", "kind": "value"},
+            {"name": "Y 1", "kind": "value", "replicate_set": "Y"},
+            {"name": "Y 2", "kind": "value", "replicate_set": "Y"},
         ],
         "rows": 2,
+        "replicate_sets": {"Y": ["Y 1", "Y 2"]},
+        "replicates": "technical",
     }
+    plain = table(TableKind.GROUPS, [("1", "2", "3")]).layout()
+    assert plain["replicate_sets"] == {} and plain["replicates"] is None
+
+
+def names(draft):
+    return [c.name for c in draft.columns]
+
+
+def test_a_groups_table_can_have_replicate_columns_per_group():
+    draft = DataTableDraft.starting(TableKind.GROUPS, rows=2, repeats=3)
+    assert names(draft) == [f"Group {g} {i}" for g in "ABC" for i in (1, 2, 3)]
+    assert draft.replicate_sets() == {
+        f"Group {g}": [f"Group {g} {i}" for i in (1, 2, 3)] for g in "ABC"
+    }
+    assert draft.repeats_per_group() == 3
+    filled = dataclasses.replace(draft, rows=(("1",) * 9,))
+    assert filled.problems() == [
+        "Say whether the replicate columns are separate units or technical repeats of one unit"
+    ]
+    declared = dataclasses.replace(filled, replicates=ReplicateKind.TECHNICAL)
+    assert declared.problems() == []
+    assert declared.validated().replicates is ReplicateKind.TECHNICAL
+
+
+def test_changing_the_number_of_replicates_keeps_the_cells_that_still_have_a_column():
+    one = table(TableKind.GROUPS, [("1", "2", "3"), ("4", "", "6")])
+    two = with_repeats(one, 2)
+    assert names(two) == [
+        "Group A 1",
+        "Group A 2",
+        "Group B 1",
+        "Group B 2",
+        "Group C 1",
+        "Group C 2",
+    ]
+    assert two.rows == (("1", "", "2", "", "3", ""), ("4", "", "", "", "6", ""))
+    assert lost_cells(one, 2) == 0
+    typed = dataclasses.replace(two, rows=(("1", "1.5", "2", "", "3", "3.5"),))
+    assert lost_cells(typed, 1) == 2  # the second replicates of A and C
+    back = with_repeats(typed, 1)
+    assert names(back) == ["Group A", "Group B", "Group C"]
+    assert back.rows == (("1", "2", "3"),)
+    assert back.replicate_sets() == {}
+    with pytest.raises(InvalidDataTableError, match="1 to 20"):
+        with_repeats(one, 21)
+    with pytest.raises(InvalidDataTableError, match="Only a Groups table"):
+        with_repeats(DataTableDraft.starting(TableKind.XY), 2)
+
+
+def test_a_group_of_replicates_is_added_and_renamed_together():
+    draft = add_column(DataTableDraft.starting(TableKind.GROUPS, repeats=2))
+    assert names(draft)[-2:] == ["Group D 1", "Group D 2"]
+    assert draft.columns[-1].replicate_set == "Group D"
+    renamed = rename_group(draft, 3, "Control")  # the second column of Group B
+    assert names(renamed)[2:4] == ["Control 1", "Control 2"]
+    assert group_names(renamed) == ["Group A", "Control", "Group C", "Group D"]
+    single = rename_group(DataTableDraft.starting(TableKind.XY), 1, "Day 0")
+    assert single.columns[1] == TableColumn("Day 0", ColumnKind.VALUE, "Y")
+
+
+def test_one_y_column_needs_no_declaration():
+    names_ = [("X", ColumnKind.X), ("Y", ColumnKind.VALUE)]
+    draft = DataTableDraft(
+        TableKind.XY,
+        tuple(TableColumn(n, k, "Y" if k is ColumnKind.VALUE else None) for n, k in names_),
+        (("1", "2"),),
+    )
+    assert draft.problems() == []
+    assert draft.layout()["replicates"] is None

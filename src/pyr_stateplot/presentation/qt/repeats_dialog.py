@@ -118,7 +118,21 @@ class SummariseRepeatsDialog(OperationDialog):
         self.columns.itemChanged.connect(lambda _item: self._suggest_name())
         self.add_set_button.clicked.connect(self.add_set)
         self.remove_set_button.clicked.connect(self.remove_set)
+        for name, column_ids in self.declared_sets():
+            self._add(name, column_ids)
         self._update()
+
+    def declared_sets(self) -> list[tuple[str, tuple[str, ...]]]:
+        """The technical repeats a typed table declared, when this is still that table."""
+        layout = (self.version.transformation or {}).get("typed_table") or {}
+        if layout.get("replicates") != "technical":
+            return []
+        by_name = {c.name: c for c in self.columns_of(NUMERIC_TYPES)}
+        found = []
+        for name, columns in (layout.get("replicate_sets") or {}).items():
+            if all(c in by_name for c in columns):
+                found.append((name, tuple(by_name[c].column_id for c in columns)))
+        return found
 
     def _suggest_name(self) -> None:
         """The common start of the chosen names, such as "OD" for "OD 1", "OD 2"."""
@@ -139,6 +153,9 @@ class SummariseRepeatsDialog(OperationDialog):
         if len(column_ids) < 2 or not name:
             self.show_error(tr("Tick two or more repeat columns and name their summary."))
             return
+        self._add(name, column_ids)
+
+    def _add(self, name: str, column_ids: tuple[str, ...]) -> None:
         self.sets.append(RepeatSet(name, column_ids))
         item = QListWidgetItem(f"{name}: " + ", ".join(self._names[i] for i in column_ids))
         self.chosen_sets.addItem(item)

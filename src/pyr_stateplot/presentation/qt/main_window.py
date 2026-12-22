@@ -1466,16 +1466,20 @@ class MainWindow(QMainWindow):
         version = dialog.result_version
         if version is None:
             return
-        self.statusBar().showMessage(
-            tr(
-                "Created {dataset_name}: {row_count:,} rows × {column_count} columns, "
-                "kept as an original file with its checksum",
-                dataset_name=version.dataset_name,
-                row_count=version.row_count,
-                column_count=version.column_count,
-            ),
-            15_000,
+        message = tr(
+            "Created {dataset_name}: {row_count:,} rows × {column_count} columns, "
+            "kept as an original file with its checksum",
+            dataset_name=version.dataset_name,
+            row_count=version.row_count,
+            column_count=version.column_count,
         )
+        layout = (version.transformation or {}).get("typed_table") or {}
+        if layout.get("replicates") == "technical":
+            message += tr(
+                ". Its technical repeats are not yet one value per unit: "
+                "use Data › Summarise Technical Repeats"
+            )
+        self.statusBar().showMessage(message, 20_000)
         self.refresh_datasets(select=version.dataset_version_id)
 
     def _import_finished(self, dialog: ImportDialog) -> None:

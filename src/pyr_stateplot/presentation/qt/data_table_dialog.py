@@ -12,6 +12,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFormLayout,
@@ -22,6 +23,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -32,13 +34,18 @@ from pyr_stateplot.application.dataset_service import DatasetService
 from pyr_stateplot.application.project_service import ProjectSession
 from pyr_stateplot.domain.data_tables import (
     KINDS,
+    MAX_REPEATS_PER_GROUP,
     MAX_TYPED_COLUMNS,
     MAX_TYPED_ROWS,
     ColumnKind,
     DataTableDraft,
+    ReplicateKind,
     TableColumn,
     TableKind,
     add_column,
+    lost_cells,
+    rename_group,
+    with_repeats,
 )
 from pyr_stateplot.domain.dataset import DatasetVersionInfo
 from pyr_stateplot.domain.errors import ProjectError
@@ -114,6 +121,20 @@ class NewDataTableDialog(QDialog):
         self.description.setAccessibleName(tr("Description"))
         self.column_name = QLineEdit()
         self.column_name.setAccessibleName(tr("Name of the selected column"))
+        self.repeats = QSpinBox()
+        self.repeats.setRange(1, MAX_REPEATS_PER_GROUP)
+        self.repeats.setAccessibleName(tr("Replicate columns per group"))
+        self.replicate_kind = QComboBox()
+        self.replicate_kind.setAccessibleName(tr("What the replicate columns are"))
+        self.replicate_kind.addItem(tr("Choose…"), None)
+        self.replicate_kind.addItem(
+            tr("Separate units: each column its own culture, animal or plant"),
+            ReplicateKind.UNITS.value,
+        )
+        self.replicate_kind.addItem(
+            tr("Technical repeats of one unit: wells, repeated readings"),
+            ReplicateKind.TECHNICAL.value,
+        )
 
         self.grid = QTableWidget(STARTING_ROWS, 0)
         self.grid.setAccessibleName(tr("Cells of the table"))
@@ -138,6 +159,9 @@ class NewDataTableDialog(QDialog):
         names.addRow(tr("Dataset name"), self.dataset_name)
         names.addRow(tr("Description"), self.description)
         names.addRow(tr("Selected column"), self.column_name)
+        names.addRow(tr("Replicates per group"), self.repeats)
+        names.addRow(tr("Replicate columns are"), self.replicate_kind)
+        self._names_form = names
         grid_buttons = QHBoxLayout()
         for button in (self.add_column_button, self.remove_column_button, self.add_rows_button):
             grid_buttons.addWidget(button)
@@ -161,7 +185,9 @@ class NewDataTableDialog(QDialog):
         self.setTabOrder(self.kinds, self.dataset_name)
         self.setTabOrder(self.dataset_name, self.description)
         self.setTabOrder(self.description, self.column_name)
-        self.setTabOrder(self.column_name, self.grid)
+        self.setTabOrder(self.column_name, self.repeats)
+        self.setTabOrder(self.repeats, self.replicate_kind)
+        self.setTabOrder(self.replicate_kind, self.grid)
         self.setTabOrder(self.grid, self.add_column_button)
         self.setTabOrder(self.add_column_button, self.remove_column_button)
         self.setTabOrder(self.remove_column_button, self.add_rows_button)
@@ -178,6 +204,8 @@ class NewDataTableDialog(QDialog):
         self.grid.currentCellChanged.connect(lambda *_: self._show_column())
         self.column_name.textEdited.connect(self._rename_column)
         self.dataset_name.textChanged.connect(lambda _t: self._update())
+        self.repeats.valueChanged.connect(self._repeats_chosen)
+        self.replicate_kind.currentIndexChanged.connect(lambda _i: self._update())
         self.add_column_button.clicked.connect(self.add_column)
         self.remove_column_button.clicked.connect(self.remove_column)
         self.add_rows_button.clicked.connect(lambda: self.add_rows(10))
@@ -198,7 +226,11 @@ class NewDataTableDialog(QDialog):
         for c in range(self.grid.columnCount()):
             header = self.grid.horizontalHeaderItem(c)
             assert header is not None
-            columns.append(TableColumn(header.text(), ColumnKind(header.data(_KIND_ROLE))))
+            columns.append(
+                TableColumn(
+                    header.text(), ColumnKind(header.data(_KIND_ROLE)), header.data(_SET_ROLE)
+                )
+            )
         rows = []
         for r in range(self.grid.rowCount()):
             row = []
@@ -206,7 +238,9 @@ class NewDataTableDialog(QDialog):
                 item = self.grid.item(r, c)
                 row.append(item.text() if item is not None else "")
             rows.append(tuple(row))
-        return DataTableDraft(self.kind, tuple(columns), tuple(rows))
+        chosen = self.replicate_kind.currentData()
+        replicates = None if chosen is None else ReplicateKind(chosen)
+        return DataTableDraft(self.kind, tuple(columns), tuple(rows), replicates)
 
     def _show(self, draft: DataTableDraft) -> None:
         self.grid.blockSignals(True)
@@ -224,8 +258,27 @@ class NewDataTableDialog(QDialog):
             self.grid.blockSignals(False)
         if self.grid.currentColumn() < 0 and self.grid.columnCount():
             self.grid.setCurrentCell(0, 0)
+        groups = self.kind is TableKind.GROUPS
+        self._names_form.setRowVisible(self.repeats, groups)
+        self._names_form.setRowVisible(self.replicate_kind, bool(draft.replicate_sets()))
+        self.repeats.blockSignals(True)
+        self.repeats.setValue(draft.repeats_per_group())
+        self.repeats.blockSignals(False)
         self._show_column()
         self._update()
+
+    def _repeats_chosen(self, repeats: int) -> None:
+        draft = self.draft()
+        if self.kind is not TableKind.GROUPS or repeats == draft.repeats_per_group():
+            return
+        if lost_cells(draft, repeats) and not self.confirm_discard(
+            tr("Fewer replicate columns drop the cells typed in the columns that go.")
+        ):
+            self.repeats.blockSignals(True)
+            self.repeats.setValue(draft.repeats_per_group())
+            self.repeats.blockSignals(False)
+            return
+        self._show(with_repeats(draft, repeats))
 
     def _kind_chosen(self, row: int) -> None:
         if row < 0:
@@ -240,14 +293,18 @@ class NewDataTableDialog(QDialog):
             return
         self.kind = kind
         self.kind_text.setText(_KIND_TEXTS[kind]())
+        self.replicate_kind.setCurrentIndex(0)  # chosen again for the new table, never kept
         self._show(DataTableDraft.starting(kind, STARTING_ROWS))
 
-    def confirm_discard(self) -> bool:
-        """Asked before another kind replaces typed cells; tests replace it."""
+    def confirm_discard(self, text: str | None = None) -> bool:
+        """Asked before typed cells are dropped; tests replace it."""
         answer = QMessageBox.question(
             self,
-            tr("Start a new table?"),
-            tr("Another kind of table starts empty. The cells typed so far are not kept."),
+            tr("Drop typed cells?"),
+            plain(
+                text
+                or tr("Another kind of table starts empty. The cells typed so far are not kept.")
+            ),
         )
         return answer == QMessageBox.StandardButton.Yes
 
@@ -257,6 +314,18 @@ class NewDataTableDialog(QDialog):
             return
         self._show(add_column(draft))
         self.grid.setCurrentCell(max(self.grid.currentRow(), 0), self.grid.columnCount() - 1)
+
+    def _members(self, column: int) -> list[int]:
+        """The columns removed with ``column``: its whole group of replicates in a Groups table."""
+        header = self.grid.horizontalHeaderItem(column)
+        group = header.data(_SET_ROLE) if header is not None else None
+        if group is None or self.kind is not TableKind.GROUPS:
+            return [column]
+        return [
+            c
+            for c in range(self.grid.columnCount())
+            if (h := self.grid.horizontalHeaderItem(c)) and h.data(_SET_ROLE) == group
+        ]
 
     def _removable(self, column: int) -> bool:
         info = KINDS[self.kind]
@@ -268,14 +337,18 @@ class NewDataTableDialog(QDialog):
             for c in range(self.grid.columnCount())
             if (h := self.grid.horizontalHeaderItem(c)) and h.data(_KIND_ROLE) == info.added_kind
         ]
-        return header is not None and header.data(_KIND_ROLE) == info.added_kind and len(added) > 1
+        return (
+            header is not None
+            and header.data(_KIND_ROLE) == info.added_kind
+            and len(added) > len(self._members(column))
+        )
 
     def remove_column(self) -> None:
         column = self.grid.currentColumn()
         if self._removable(column):
-            self.grid.removeColumn(column)
-            self._show_column()
-            self._update()
+            for member in reversed(self._members(column)):
+                self.grid.removeColumn(member)
+            self._show(self.draft())  # the question about replicates may no longer apply
 
     def add_rows(self, count: int) -> None:
         self.grid.setRowCount(min(self.grid.rowCount() + count, MAX_TYPED_ROWS + 1))
@@ -284,7 +357,11 @@ class NewDataTableDialog(QDialog):
         column = self.grid.currentColumn()
         header = self.grid.horizontalHeaderItem(column) if column >= 0 else None
         self.column_name.setEnabled(header is not None)
-        self.column_name.setText(header.text() if header is not None else "")
+        group = header.data(_SET_ROLE) if header is not None else None
+        if group is not None and self.kind is TableKind.GROUPS:
+            self.column_name.setText(group)  # the name of the whole group of replicates
+        else:
+            self.column_name.setText(header.text() if header is not None else "")
         self.remove_column_button.setEnabled(self._removable(column))
         can_add = KINDS[self.kind].new_column is not None
         self.add_column_button.setEnabled(can_add and self.grid.columnCount() < MAX_TYPED_COLUMNS)
@@ -292,9 +369,18 @@ class NewDataTableDialog(QDialog):
     def _rename_column(self, text: str) -> None:
         column = self.grid.currentColumn()
         header = self.grid.horizontalHeaderItem(column) if column >= 0 else None
-        if header is not None:
+        if header is None:
+            return
+        if header.data(_SET_ROLE) is not None and self.kind is TableKind.GROUPS:
+            renamed = rename_group(self.draft(), column, text.strip())
+            for c, new in enumerate(renamed.columns):
+                item = self.grid.horizontalHeaderItem(c)
+                if item is not None:
+                    item.setText(new.name)
+                    item.setData(_SET_ROLE, new.replicate_set)
+        else:
             header.setText(text.strip())
-            self._update()
+        self._update()
 
     def clear_selected(self) -> None:
         for item in self.grid.selectedItems():
@@ -411,10 +497,12 @@ class NewDataTableDialog(QDialog):
 
 
 _KIND_ROLE = Qt.ItemDataRole.UserRole + 1
+_SET_ROLE = Qt.ItemDataRole.UserRole + 2
 
 
 def _header(column: TableColumn) -> QTableWidgetItem:
     item = QTableWidgetItem(column.name)
     item.setData(_KIND_ROLE, column.kind.value)
+    item.setData(_SET_ROLE, column.replicate_set)
     item.setToolTip(plain(_COLUMN_KIND_NAMES[column.kind]()))
     return item

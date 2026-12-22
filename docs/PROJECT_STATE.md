@@ -79,8 +79,8 @@
   |---|---|---|
   | 1 | Several designs per dataset (migration 010); a one-variable measured-variables design; guided rule G08; analysis commands that say what they need | **Done on macOS** (2026-12-22): full suite 1875 passed, 1 skipped by design, 94% branch coverage; 2 of 2 planted faults caught. Windows by the next automatic run |
   | 2 | New data tables typed into the app, stored as preserved originals with checksums | **Done on macOS** (2026-12-22): Data › New Data Table… with six kinds; see ADR-029. Windows by the next automatic run |
-  | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | **Part 1 done on macOS** (2026-12-22): Data › Summarise Technical Repeats…, a recorded and reproducible step (migration 011). Part 2, declaring repeats in New Data Table, next |
-  | 4 | Typed tables propose their design; the M10 exit gate | Planned |
+  | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | **Done on macOS** (2026-12-22): Data › Summarise Technical Repeats…, a recorded and reproducible step (migration 011); replicate columns declared in New Data Table. Windows by the next automatic run |
+  | 4 | Typed tables propose their design; the M10 exit gate | Next |
 
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
   - a report is a list of blocks (heading, text, methods, results, tables, graph, figure, reproducibility) linked to stored results, graphs and figures; no number is copied;
