@@ -42,6 +42,7 @@ from pyr_stateplot.infrastructure.rendering.group_marks import draw_groups, draw
 from pyr_stateplot.infrastructure.rendering.heat_marks import draw_heatmap
 from pyr_stateplot.infrastructure.rendering.palettes import INK
 from pyr_stateplot.infrastructure.rendering.shape_marks import draw_shape
+from pyr_stateplot.infrastructure.rendering.time_marks import draw_time_course
 from pyr_stateplot.infrastructure.rendering.xy_marks import draw_xy
 
 _LOCK = threading.Lock()
@@ -200,6 +201,9 @@ class MatplotlibRenderer:
         if drawing.heat is not None:
             self._heatmap(figure, axes, rect, drawing)
             return
+        if drawing.graph_type is GraphType.TIME_COURSE:
+            self._time_graph(figure, axes, rect, drawing)
+            return
         if drawing.series or drawing.bins:
             self._xy_graph(figure, axes, rect, drawing)
             return
@@ -325,6 +329,27 @@ class MatplotlibRenderer:
         used = self._key(figure, axes, rect, key, font) if key else 0.0
         self._annotations(figure, axes, rect, drawing, above=used)
         self._fit(figure, axes, rect)
+
+    def _time_graph(self, figure: Figure, axes: Axes, rect: Bbox, drawing: GraphDrawing) -> None:
+        """Values over time: the times along the axis as measured, a key of treatments."""
+        font = drawing.style.font_size_pt
+        key = draw_time_course(axes, drawing)
+        axes.margins(x=0.05, y=0.08)
+        limits = drawing.axes
+        if limits.y_min is not None or limits.y_max is not None:
+            axes.set_ylim(bottom=limits.y_min, top=limits.y_max)
+        axes.set_xticks(drawing.tick_positions, drawing.ticks, fontsize=font, parse_math=False)
+        axes.tick_params(labelsize=font, which="both")
+        axes.yaxis.get_offset_text().set_fontsize(font)
+        self._axis_options(axes, drawing, numeric_x=False)
+        self._axis_labels(axes, drawing)
+        used = self._key(figure, axes, rect, key, font, drawing.series_label) if key else 0.0
+        self._annotations(figure, axes, rect, drawing, above=used)
+        self._fit(figure, axes, rect)
+        if self._labels_collide(figure, axes):
+            for label in axes.get_xticklabels():
+                label.set(rotation=40, ha="right", rotation_mode="anchor")
+            self._fit(figure, axes, rect)
 
     @staticmethod
     def _room(figure: Figure, rect: Bbox) -> float:

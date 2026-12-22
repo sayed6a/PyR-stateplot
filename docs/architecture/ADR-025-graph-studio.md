@@ -3,6 +3,7 @@
 - **Status:** Slices 1 to 3 accepted and implemented (2026-12-18; macOS only; Windows not run; not scientifically reviewed).
 - **Date:** 2026-12-18
 - **Related:** ADR-010 (graph model), ADR-012, ADR-020 to ADR-024; PRD v1.0 §10.1, §10.3 to §10.6; Release 1 scope, M6
+- **Later addition (Release 2, 2026-12-22):** a tenth graph type, Values over time, linked to a stored description of a repeated-measures design, is decided in ADR-030, slice 3. It follows the rules here: stored numbers only, no hidden aggregation, and refusal rather than a misleading drawing.
 
 ## Context
 

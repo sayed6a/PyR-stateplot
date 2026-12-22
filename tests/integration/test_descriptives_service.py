@@ -82,10 +82,11 @@ def test_groups_are_described_stored_rerun_and_reported(project, tmp_path):
         again = analyses.rerun(session, stored)
         assert (again.revision, again.result.series) == (2, run.result.series)
         assert again.configuration == stored.configuration
-        with pytest.raises(InvalidGraphicError, match="not linked to graphs"):
-            services.create_graph_service().spec_from_analysis(
-                session, run.analysis_id, 1, GraphType.MEAN_CI
-            )
+        for kind in (GraphType.MEAN_CI, GraphType.TIME_COURSE):  # over time: repeated only
+            with pytest.raises(InvalidGraphicError, match="not linked to graphs"):
+                services.create_graph_service().spec_from_analysis(
+                    session, run.analysis_id, 1, kind
+                )
 
 
 @needs_r

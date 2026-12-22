@@ -587,15 +587,16 @@ class GraphPanel(QWidget):
         paired = kind is GraphType.PAIRED
         histogram, heatmap = kind is GraphType.HISTOGRAM, kind is GraphType.HEATMAP
         groups = not (xy or paired or histogram or heatmap)
+        time = kind is GraphType.TIME_COURSE  # no test: a description over time
         grouped = self._base is not None and self._base.is_grouped
         x_log, y_log = (c.currentData() == "log10" for c in (self.x_scale, self.y_scale))
         own = self.palette.currentData() == str(Palette.OWN)
         for widgets, shown in (
             ((self.centre, self.error_bar), groups),
-            ((self.pairs,), groups and not grouped),
+            ((self.pairs,), groups and not grouped and not time),
             ((self.swap_button,), grouped),
             ((self.points,), not histogram),
-            ((self.overall,), not histogram and not heatmap),
+            ((self.overall,), not histogram and not heatmap and not time),
             ((self.x_scale,), xy),
             ((self.x_min, self.x_max, self.x_step, self.x_line, self.x_line_label),
              xy or histogram),
@@ -615,7 +616,13 @@ class GraphPanel(QWidget):
         self.y_step.setEnabled(not y_log or kind is GraphType.BAR or histogram)
         self.x_line_label.setEnabled(bool(self.x_line.text().strip()))
         self.y_line_label.setEnabled(bool(self.y_line.text().strip()))
-        self.points.setText(tr("Print the values") if heatmap else tr("Show every value"))
+        self.points.setText(
+            tr("Print the values")
+            if heatmap
+            else tr("Show each unit's curve")
+            if time
+            else tr("Show every value")
+        )
         fitted = self._base is not None and self._base.fit is not FitDisplay.NONE
         self._form.setRowVisible(self.fit, kind is GraphType.SCATTER and (fitted or self._has_fit))
         self._form.labelForField(self.x_label).setText(
@@ -623,6 +630,8 @@ class GraphPanel(QWidget):
             if heatmap
             else tr("Horizontal label")
             if xy or histogram
+            else tr("Time label")
+            if time
             else tr("Group label")
         )
         self._form.labelForField(self.y_label).setText(

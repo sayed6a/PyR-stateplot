@@ -1,6 +1,6 @@
 # ADR-030 — Repeated measures, summary measures and their graphs (M11)
 
-- **Status:** Slices 1 and 2 and slice 3, part 1 accepted and implemented (2026-12-22, on macOS; not yet run by the automatic tests on Windows; not reviewed by the owner). Slice 3, part 2 and slice 4 proposed.
+- **Status:** Slices 1 to 3 accepted and implemented (2026-12-22, on macOS; slices 1 and 2 and slice 3, part 1 also by the automatic tests on Windows once their run passes; not reviewed by the owner). Slice 4 proposed.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` §3 and §5 (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs and pseudoreplication), ADR-024 (guided rules), ADR-025 (Graph Studio), ADR-029 (typed tables, technical repeats); PRD v1.0 §7.3, §8.1, §9.4
 
@@ -66,6 +66,24 @@ A time course or growth curve measures each unit several times. In Release 1 suc
 
 These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI over time.
 
+## Decisions — slice 3, part 2: values over time
+
+1. **A new graph type, `time_course` ("Values over time").** It is linked only to a stored descriptive result of a repeated-measures design. The time is along the horizontal axis, the outcome up the vertical axis, and the treatments are in the key (at most four, told apart by colour, symbol and line pattern).
+2. **Each unit's curve** is drawn from the dataset as a thin line joining its own values in the order of the times. A missing value breaks the line and is never bridged, averaged or filled in. Two values of a unit at one time, or a unit with two treatments, stop the drawing.
+3. **The means and their error bars** are drawn as larger symbols joined by a thicker line:
+   - the mean and the 95% confidence interval are the numbers stored with the result;
+   - SD is the stored SD;
+   - SEM is the stored SD divided by √n, as for the other graphs of means.
+
+   The means of different treatments at one time are moved apart by 1.2% of the span of the times, so that their bars do not hide each other.
+4. **The graph must show what was described.** It uses the design's unit, time, treatment and outcome columns, and every time and treatment in the order of the result. The number of units drawn at each time must equal the stored n, or nothing is drawn. A newer revision of the description is reported as for other linked graphs.
+5. **The horizontal axis.** When every time is a number, the times are placed by their values (0, 2, 4, 10). Otherwise they are placed one step apart, in their order, and the legend says so. The horizontal axis has no other scale, limits or ticks.
+6. **The legend** says:
+   - what the thin lines are, and that gaps are not filled in;
+   - what the means and bars are, with n at each time;
+   - that the means at different times are not independent, and that no test is shown.
+7. **Other graph types are refused** for a repeated-measures description; the message says to choose Values over time. Descriptions of other designs are still not linked to graphs.
+
 ### Adaptations and evidence gaps in slices 1 and 2
 - **Citation.** The summary-measures approach is catalogued as Matthews, Altman, Campbell and Royston (1990), BMJ 300:230–235, doi:10.1136/bmj.300.6719.230 (`docs/research/open_access_sources.json`, `method_sources_2026_12_22`). Only the abstract and metadata could be read, so the entry is marked abstract only. The rules below are this project's choices and are not confirmed from that source:
   - the trapezoid rule;
@@ -81,7 +99,7 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
 
 ## Open points
 
-- Slice 3, part 2: the graphs.
+- Slice 4: the design assistant and the exit gate.
 - The full text of Matthews et al. (1990), or another source on summary measures with a readable licence, is needed to confirm the adaptations above.
 
 ## Tests
@@ -123,3 +141,16 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
   - `tests/unit/test_descriptives_domain.py`: units counted once at each time; five refusals.
   - `tests/integration/test_repeated_measures_design.py`: the guided rules count units at each time.
   - `tests/unit/test_guidance_rules.py`: describing is recommended, and other aims are sent to a summary measure.
+- Slice 3, part 2:
+  - `tests/integration/test_graph_time_course.py` (real R) covers:
+    - the starting graph;
+    - each unit's line, with its raw values and the gap at the missing day;
+    - the means and the CI ends equal to the stored numbers and to NumPy on the raw values (relative 1e-12), and their positions;
+    - SD and SEM bars;
+    - the curves alone, or the means alone;
+    - seven settings refused and four mismatches with the result;
+    - a stored n that differs from the data, and a duplicated row, stopping the drawing;
+    - other graph types refused;
+    - saving, the SVG export and the stale warning after a new revision;
+    - a time course without a treatment, and conditions named in words.
+  - `tests/ui/test_repeated_measures_ui.py` (real R): through the window, Describe the Data at each treatment and time, the refusal of another graph type, Values over time with only its options, SEM bars, saving and the inspector rows.

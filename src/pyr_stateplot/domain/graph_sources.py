@@ -24,6 +24,7 @@ from pyr_stateplot.domain.graph_model import (
     GraphSpec,
     GraphType,
 )
+from pyr_stateplot.domain.graph_time import REPEATED, check_time_source
 from pyr_stateplot.domain.graphics import GraphicIssue, graphic_error, graphic_warning
 from pyr_stateplot.domain.kruskal_wallis import (
     P_EXACT,
@@ -47,8 +48,8 @@ PAIRED_ESTIMATES = {
 
 def linked_types(config: object) -> tuple[GraphType, ...]:
     """The graphs that show what an analysis compared, and nothing that it did not."""
-    if isinstance(config, DescriptivesConfiguration):
-        return ()
+    if isinstance(config, DescriptivesConfiguration):  # only time courses are drawn from one
+        return (GraphType.TIME_COURSE,) if config.design_type == REPEATED else ()
     if isinstance(config, CorrelationConfiguration):
         return (GraphType.SCATTER,)
     if isinstance(config, RegressionConfiguration):
@@ -131,8 +132,10 @@ def check_source(
             graphic_error("type_mismatch", message, "Choose one of the other graph types.")
         )
     if isinstance(config, DescriptivesConfiguration):
-        return issues, []
-    if not _columns_match(spec, config):
+        if spec.graph_type is not GraphType.TIME_COURSE:
+            return issues, []
+        issues += check_time_source(spec, config)
+    elif not _columns_match(spec, config):
         issues.append(
             graphic_error("column_mismatch", "The linked analysis used different columns")
         )

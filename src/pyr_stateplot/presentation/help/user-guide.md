@@ -144,6 +144,7 @@ Please keep in mind:
 A graph of an analysis is linked to one stored result. It never calculates a test itself. If the analysis has been run again, the graph says so and offers the newer revision.
 
 - From an analysis: **Individual values**, **Box plot**, **Means with error bars**, **Bar graph of means**, **Paired values** or **Scatter plot**. Only the types that suit the analysis are offered.
+- From **Describe the Data** of a repeated-measures design: **Values over time**. It draws each unit's curve as a thin line, which breaks where a value is missing. It also draws the stored mean at each time, with SD, SEM or a 95% confidence interval. The times are placed by their values, or one step apart when they are words. No test is shown, because the same units were measured at every time.
 - From a dataset, with **Graph › New from Dataset**: also **Line graph**, **Histogram** and **Heatmap**, without statistics.
 
 Some graphs are refused on purpose: bars that do not start at zero, means after a Kruskal–Wallis test, and lines that would join several values at one position. The message says what to use instead. Means after a Mann–Whitney test are drawn with a note that the test compared ranks.

@@ -65,6 +65,7 @@ from pyr_stateplot.domain.graph_sources import (
     overall_test_text,
     result_sentences,
 )
+from pyr_stateplot.domain.graph_time import build_time_course, time_course_legend_text
 from pyr_stateplot.domain.graph_xy import build_xy_drawing, xy_legend_text
 from pyr_stateplot.domain.graphics import GraphicIssue, graphic_error, graphic_warning
 from pyr_stateplot.domain.project import Severity
@@ -301,6 +302,7 @@ def build_drawing(
     latest_result_revision: int | None = None,
     series_values: Sequence[object] | None = None,
     colour_values: Sequence[object] | None = None,
+    unit_values: Sequence[object] | None = None,
 ) -> DrawingResult:
     """Turn a specification, the stored columns and the stored result into drawing data."""
     issues = validate_spec(spec)
@@ -324,6 +326,11 @@ def build_drawing(
         )
     if spec.is_xy:
         return build_xy_drawing(spec, x_values, y_values, series_values, run, source_issues, notes)
+    if spec.graph_type is GraphType.TIME_COURSE:
+        assert unit_values is not None
+        return build_time_course(
+            spec, x_values, y_values, unit_values, series_values, run, source_issues, notes
+        )
     cells = _cells(spec, run)
     grouped, value_issues = _clean_values(
         cells, x_values, y_values, series_values if spec.is_grouped else None
@@ -509,6 +516,8 @@ def _drawing_legend(
         return xy_legend_text(spec, drawing, run, unit_type)
     if spec.graph_type is GraphType.PAIRED:
         return paired_legend_text(spec, drawing, run, unit_type)
+    if spec.graph_type is GraphType.TIME_COURSE:
+        return time_course_legend_text(spec, drawing, run, unit_type)
     sizes = ", ".join(f"{g.level} n = {len(g.values)}" for g in drawing.groups)
     sentences = []
     if spec.show_points:

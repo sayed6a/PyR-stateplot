@@ -47,6 +47,7 @@ from pyr_stateplot.domain.graph import (
     FitDisplay,
     GraphInfo,
     GraphSpec,
+    GraphStyle,
     GraphType,
     Palette,
     build_drawing,
@@ -131,6 +132,8 @@ class GraphService:
             raise self._unsuitable(config, graph_type)
         if isinstance(config, CorrelationConfiguration | RegressionConfiguration):
             return self._scatter_of_result(session, run)
+        if isinstance(config, DescriptivesConfiguration):
+            return self._time_course_of_result(session, run)
         version = self._datasets(session.root).get_version(config.dataset_version_id)
         columns = {c.column_id: c for c in version.columns}
         reference = AnalysisReference(run.analysis_id, run.revision, run.result_id)
@@ -177,13 +180,46 @@ class GraphService:
             axes=dataclasses.replace(spec.axes, x_label=config.factor_name),
         )
 
+    def _time_course_of_result(self, session: ProjectSession, run: AnalysisRun) -> GraphSpec:
+        """Each unit's curve and the stored means ± 95% CI at each time (ADR-030)."""
+        config = run.configuration
+        assert isinstance(config, DescriptivesConfiguration) and run.result_id is not None
+        version = self._datasets(session.root).get_version(config.dataset_version_id)
+        columns = {c.column_id: c for c in version.columns}
+        (time_name, time_column, times), *rest = config.factors
+        outcome = config.variables[0][0]
+        treatment = rest[0] if rest else None
+        return GraphSpec(
+            graph_type=GraphType.TIME_COURSE,
+            dataset_id=version.dataset_id,
+            dataset_version_id=version.dataset_version_id,
+            x_column_id=time_column,
+            y_column_id=outcome,
+            levels=times,
+            unit_column_id=config.unit_column_id,
+            analysis=AnalysisReference(run.analysis_id, run.revision, run.result_id),
+            centre=Centre.MEAN,
+            error_bar=ErrorBar.CI,
+            axes=AxisSpec(x_label=time_name, y_label=self._axis_label(columns[outcome])),
+            series_column_id=treatment[1] if treatment else None,
+            series_levels=treatment[2] if treatment else (),
+            style=GraphStyle(palette=Palette.OKABE_ITO) if treatment else GraphStyle(),
+        )
+
     @staticmethod
     def _unsuitable(config: object, graph_type: GraphType) -> InvalidGraphicError:
         """Why this type of graph would not show what the analysis compared."""
+        if isinstance(config, DescriptivesConfiguration) and linked_types(config):
+            return InvalidGraphicError(
+                "A description of a repeated-measures design is drawn over time; groups of "
+                "values would hide which units recur at each time",
+                user_action="Choose Values over time.",
+            )
         if isinstance(config, DescriptivesConfiguration):
             return InvalidGraphicError(
-                "Descriptive statistics are not linked to graphs: the linked graphs annotate a "
-                "test, and a description has none",
+                "Descriptive statistics are not linked to graphs, except over time for a "
+                "repeated-measures design: the linked graphs annotate a test, and a "
+                "description has none",
                 user_action="Draw the data with Graph › New from Dataset, or run a comparison "
                 "and link that.",
             )
@@ -489,6 +525,7 @@ class GraphService:
             latest,
             column(spec.series_column_id),
             column(spec.value_column_id),
+            column(spec.unit_column_id) if spec.graph_type is GraphType.TIME_COURSE else None,
         )
         legend = ""
         if result.drawing is not None:

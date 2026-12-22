@@ -31,6 +31,8 @@ def opened(tmp_path):
 
 
 def every_analysis(session, tmp_path, analyses):
+    from tests.integration.test_descriptives_service import repeated
+
     """One stored result of each family that can be drawn. (One-way ANOVA: test_graphics.py.)"""
     two = independent(session, tmp_path)
     pairs = paired(session, tmp_path, drop_last=False)[:2]
@@ -44,6 +46,7 @@ def every_analysis(session, tmp_path, analyses):
         analyses.plan_two_way_anova(session, *factors),
         analyses.plan_correlation(session, experiment, version, ids["x"], ids["y"]),
         analyses.plan_linear_regression(session, experiment, version, ids["y"], [ids["x"]]),
+        analyses.plan_descriptives(session, *repeated(session, tmp_path)),  # values over time
     )
     return [analyses.run(session, plan) for plan in plans]
 

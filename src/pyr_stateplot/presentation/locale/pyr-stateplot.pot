@@ -1786,6 +1786,10 @@ msgid "Save the graph before exporting it"
 msgstr ""
 
 #: graph_view.py
+msgid "Show each unit's curve"
+msgstr ""
+
+#: graph_view.py
 msgid "Show every value"
 msgstr ""
 
@@ -1823,6 +1827,10 @@ msgstr ""
 
 #: graph_view.py
 msgid "Tick every"
+msgstr ""
+
+#: graph_view.py
+msgid "Time label"
 msgstr ""
 
 #: graph_view.py
@@ -2502,7 +2510,15 @@ msgid "Stored type before"
 msgstr ""
 
 #: inspector.py
+msgid "Times"
+msgstr ""
+
+#: inspector.py
 msgid "Times missing (unit: times)"
+msgstr ""
+
+#: inspector.py
+msgid "Treatments"
 msgstr ""
 
 #: inspector.py

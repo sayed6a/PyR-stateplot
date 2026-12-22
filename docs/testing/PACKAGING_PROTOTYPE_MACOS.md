@@ -97,6 +97,8 @@ The first build since M4. Same Mac and tools, still signed ad hoc and not tested
 
 **Rebuilt with the licences of HACL\*, BLAKE2 and SQLite (same day).** 75 of 75 files match in both packages. The environment check and all 59 checks of the frozen smoke test pass, with numbers identical to the checkout's. Size: 253 MB, 1,215 files. The window of this build was not opened.
 
+**Rebuilt after M10 and M11 slices 1–3 (2026-12-22).** Built from the working tree, which held uncommitted M11 slice 3 work (time-course graphs). Same Mac, on battery, still signed ad hoc. 79 of 79 files match in both packages. `--check-environment` with a short `PATH` is all OK (7 R scripts, database version 13, R 4.5.2 found in a standard location, PySide6 6.12.0). All 59 checks of the frozen smoke test pass with a short `PATH`, and the stored numbers are identical to the checkout's. Launched through LaunchServices with a scratch data folder: the window starts and R is found; stopped afterwards and not driven. Size: 253 MB, 1,219 files. The smoke test does not yet exercise the M10/M11 features.
+
 ## Problems found and not fixed
 | Problem | Effect | What it needs |
 |---|---|---|

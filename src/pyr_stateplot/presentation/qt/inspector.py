@@ -450,6 +450,10 @@ def graph_details(info: GraphInfo) -> Details:
     levels = ((shown, ", ".join(spec.levels) or tr("None")), *second)
     if spec.graph_type is GraphType.HISTOGRAM:  # one column of values, without groups
         levels = ((tr("Values"), spec.axes.x_label),)
+    if spec.graph_type is GraphType.TIME_COURSE:  # each unit at every time
+        levels = ((tr("Times"), ", ".join(spec.levels)),)
+        if spec.series_levels:
+            levels += ((tr("Treatments"), ", ".join(spec.series_levels)),)
     rows = (
         (tr("Type"), GRAPH_TYPE_LABELS.get(spec.graph_type, str(spec.graph_type))),
         *levels,

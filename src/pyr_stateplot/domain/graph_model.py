@@ -48,6 +48,7 @@ class GraphType(StrEnum):
     LINE = "line"
     HISTOGRAM = "histogram"
     HEATMAP = "heatmap"
+    TIME_COURSE = "time_course"  # repeated measures: curves and stored means (ADR-030)
 
 
 class AxisScale(StrEnum):
@@ -98,6 +99,7 @@ GRAPH_TYPE_LABELS = {
     GraphType.LINE: "Line graph",
     GraphType.HISTOGRAM: "Histogram",
     GraphType.HEATMAP: "Heatmap",
+    GraphType.TIME_COURSE: "Values over time",
 }
 XY_TYPES = (GraphType.SCATTER, GraphType.LINE)  # both axes hold numbers
 MEAN_TYPES = (GraphType.MEAN_CI, GraphType.BAR)  # stored means, so always linked
@@ -209,6 +211,8 @@ class GraphSpec:
     def column_ids(self) -> tuple[str, ...]:
         """The dataset columns that the graph shows, each once."""
         used = (self.x_column_id, self.y_column_id, self.series_column_id, self.value_column_id)
+        if self.graph_type is GraphType.TIME_COURSE:  # one line for each unit
+            used += (self.unit_column_id,)
         return tuple(dict.fromkeys(c for c in used if c))
 
     @property
@@ -234,6 +238,8 @@ class GraphSpec:
             parts.append("the two values of each pair joined")
         if self.graph_type is GraphType.LINE:
             parts.append("values of each series joined in order of x, not averaged")
+        if self.graph_type is GraphType.TIME_COURSE:
+            parts.append("values of each unit joined in order of time, not averaged")
         if self.fit is not FitDisplay.NONE:
             parts.append("stored regression line")
         if self.fit is FitDisplay.LINE_CI:
@@ -681,6 +687,10 @@ def validate_spec(spec: GraphSpec) -> list[GraphicIssue]:
         issues += _heatmap_issues(spec)
     elif spec.is_xy:
         issues += _xy_issues(spec)
+    elif spec.graph_type is GraphType.TIME_COURSE:
+        from pyr_stateplot.domain.graph_time import time_course_issues  # imports this module
+
+        issues += time_course_issues(spec)
     else:
         paired = spec.graph_type is GraphType.PAIRED
         issues += _paired_issues(spec) if paired else _group_issues(spec)
@@ -820,6 +830,7 @@ class GraphDrawing:
     bins: tuple[BinDrawing, ...] = ()  # histogram
     bin_rule: str = ""  # what chose the width; empty when the user set it
     heat: HeatDrawing | None = None  # heatmap; its columns are ``ticks``
+    tick_positions: tuple[float, ...] = ()  # values over time: where each of ``ticks`` stands
 
 
 @dataclass(frozen=True)
