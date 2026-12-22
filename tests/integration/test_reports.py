@@ -26,7 +26,16 @@ from pyr_stateplot.domain.errors import (
 from pyr_stateplot.domain.figure import FigureObject, ObjectType, PageSpec
 from pyr_stateplot.domain.graph import GraphType
 from pyr_stateplot.domain.graph_model import AnalysisReference
-from pyr_stateplot.domain.operations import CellEdit, EditCells
+from pyr_stateplot.domain.operations import (
+    CellEdit,
+    DeriveColumn,
+    DeriveOperation,
+    EditCells,
+    MissingRepeats,
+    RepeatSet,
+    RepeatStatistic,
+    SummariseRepeats,
+)
 from pyr_stateplot.domain.report import BlockKind, ReportBlock, ReportSpec, replace_block
 from pyr_stateplot.domain.result_tables import result_tables
 from pyr_stateplot.infrastructure.rendering.report_renderer import MatplotlibReportRenderer
@@ -182,6 +191,46 @@ def test_the_sources_of_an_edited_dataset_go_back_to_the_original_file(project):
     assert resolved.parts.index(data) < next(
         i for i, p in enumerate(resolved.parts) if isinstance(p, PicturePart)
     )
+
+
+def test_the_sources_name_how_technical_repeats_were_summarised(project):
+    session, datasets = project.session, project.reports._datasets
+    version = project.version
+    response = next(c for c in version.columns if c.name == "response")
+    copy = datasets.transform(
+        session,
+        DeriveColumn(
+            version.dataset_version_id, "response b", DeriveOperation.ADD, response.column_id,
+            constant=0.0,
+        ),
+    )  # fmt: skip
+    ids = {c.name: c.column_id for c in copy.columns}
+    summarised = datasets.transform(
+        session,
+        SummariseRepeats(
+            copy.dataset_version_id,
+            (RepeatSet("response", (ids["response"], ids["response b"])),),
+            RepeatStatistic.MEDIAN,
+            MissingRepeats.REQUIRE_ALL,
+        ),
+    )
+    ids = {c.name: c.column_id for c in summarised.columns}
+    graph = project.graphs.save(
+        session, "Summarised",
+        project.graphs.spec_from_dataset(
+            session, summarised.dataset_version_id, ids["group"], ids["response"]
+        ),
+    )  # fmt: skip
+    spec = ReportSpec("T", blocks=(
+        ReportBlock("g", BlockKind.GRAPH, graph_id=graph.graph_id),
+        ReportBlock("r", BlockKind.REPRODUCIBILITY),
+    ))  # fmt: skip
+    resolved = project.reports.resolve(session, spec)
+    data = next(p for p in resolved.parts if isinstance(p, TablePart) and p.title == "Data")
+    made = dict(data.rows)["Reference, version 3"]
+    assert "; Technical repeats summarised from Reference version 2; the median of" in made
+    assert "(1 set(s) of 2 repeats)" in made
+    assert "a unit with any repeat missing has no summary" in made
 
 
 def test_only_the_chosen_tables_are_shown_and_numbered(project):

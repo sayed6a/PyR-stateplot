@@ -68,6 +68,8 @@
 
   **Fourth Windows run (run 51051746801, commit `57cfe64`):** 1 failed, 1845 passed, 30 skipped; again only the figure pane, now with its widest controls named (Windows draws them about 1.6 times as wide as macOS). The pane now takes the width of its widest row of controls instead of a fixed 310 to 330 pixels, which it keeps on macOS. The macOS job of that run had one timing failure on a slow machine; the test now checks for gaps in the event loop, not a count of ticks. Packages passed again on both systems (run 51051746928).
 
+  **Fifth run (run 51059074473, commit `5586876`): passed on both systems.** Windows 1886 passed, 30 skipped; macOS 1915 passed, 1 skipped. The Windows package of that commit passed again (run 51059074461); its macOS job was not started by GitHub for lack of machines and was rerun.
+
   **Packages on both systems (`.github/workflows/package.yml`, run 51030460911):** Windows and macOS both passed: 75 of 75 files match, the environment check passes, frozen smoke test 59 of 59 checks, stored numbers identical to the checkout (`docs/testing/PACKAGING_WINDOWS.md`).
 
   **Next:** the Windows run; then ADR-001 condition 1 and the source-code point of the licence checklist. After M9, the owner asked (2026-12-22) to plan mixed-model analysis and an easier experimental design (a data sheet with templates, time-course designs). The proposal is `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (milestones M10–M12), **approved by the owner on 2026-12-22**; M10 started the same day.
@@ -77,7 +79,7 @@
   |---|---|---|
   | 1 | Several designs per dataset (migration 010); a one-variable measured-variables design; guided rule G08; analysis commands that say what they need | **Done on macOS** (2026-12-22): full suite 1875 passed, 1 skipped by design, 94% branch coverage; 2 of 2 planted faults caught. Windows by the next automatic run |
   | 2 | New data tables typed into the app, stored as preserved originals with checksums | **Done on macOS** (2026-12-22): Data › New Data Table… with six kinds; see ADR-029. Windows by the next automatic run |
-  | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | Next |
+  | 3 | Replicate columns: independent units or technical repeats; the recorded summary of technical repeats | **Part 1 done on macOS** (2026-12-22): Data › Summarise Technical Repeats…, a recorded and reproducible step (migration 011). Part 2, declaring repeats in New Data Table, next |
   | 4 | Typed tables propose their design; the M10 exit gate | Planned |
 
 - **Previous milestone:** M8 — Reports (ADR-027). **Implemented and tested on macOS arm64 (2026-12-19); Windows NOT RUN; not yet tried by the owner.**
@@ -625,7 +627,7 @@ M5's slices are all implemented on macOS (exit gate: each method passes referenc
 **M1 (2026-12-12):** see ADR-016 and `docs/testing/README.md`. Windows not run.
 
 **ADR-001 conditions (M0, parked):**
-- **Windows run:** started, not passed. `.github/workflows/ci.yml` runs on every push to the public repository since 2026-12-21; the first full run failed on Windows (M9 slice 5).
+- **Windows run:** **partly met 2026-12-22.** The whole test suite passes on Windows (run 51059074473, commit `5586876`: 1886 passed, 30 skipped as POSIX-only), after four runs that found and fixed real faults (M9 slice 5). Not yet shown: Windows 11 itself (GitHub's machine runs Windows Server 2025, build 26100), the window on a real display, benchmarks on Windows.
 - **Packaging prototype:** **partial**, `docs/testing/PACKAGING_PROTOTYPE_MACOS.md` and, since 2026-12-22, `docs/testing/PACKAGING_WINDOWS.md`: the Windows package builds on a clean GitHub machine, its files match, its environment check passes and the frozen smoke test passes all 59 checks with numbers identical to the checkout. Not shown on Windows: the window of the package, finding R without `PATH`, an installer and a signature.
   - **Done:** PyInstaller 6.22.3 builds a 250 MB app (104.5 MB as a compressed disk image). It starts through LaunchServices in about 1.1 s once Matplotlib's font cache exists. A frozen build reproduces the reference ANOVA (F = 61, p within 1e-12) and exports PDF, PNG, SVG and TIFF; the PNG and PDF are byte-identical to the development ones.
   - **Three packaging bugs found and fixed:** Qt version metadata missing; a 16 s start at every launch (Matplotlib cache); PDF and SVG export missing from the frozen build.

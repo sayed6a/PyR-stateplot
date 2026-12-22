@@ -159,7 +159,7 @@ class ProgramFilesTests(unittest.TestCase):
     def test_a_complete_program(self):
         result = check_program_files()
         self.assertIs(result.status, CheckStatus.OK)
-        self.assertIn("7 R scripts, database version 10", result.summary)
+        self.assertIn("7 R scripts, database version 11", result.summary)
 
     def test_an_incomplete_program_is_named(self):
         folder = Path(self.enterContext(tempfile.TemporaryDirectory()))

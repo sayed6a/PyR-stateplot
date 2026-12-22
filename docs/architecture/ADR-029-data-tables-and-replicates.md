@@ -1,6 +1,6 @@
 # ADR-029 — Data tables, replicates and an easier start (M10)
 
-- **Status:** Slices 1 and 2 accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
+- **Status:** Slices 1 and 2, and part 1 of slice 3, accepted and implemented (2026-12-22; macOS; Windows by the automatic tests; not reviewed by the owner). Later slices are added here as they are decided.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs; the open decision on technical replicates), ADR-023 (measured variables), ADR-024 (guided rules); PRD v1.0 §7, §8.1
 
@@ -37,6 +37,20 @@ M10 also adds new data tables typed into the app and replicate columns (later sl
 - A Groups table is stored wide, as typed. The long form that analyses read is still made with Data › Reshape; slice 4 makes it the recorded step that the proposed design starts from.
 - In a Blank table, the type of each column is decided from its cells and shown only as "numbers or text" before the table is created; the stored type is shown afterwards in the tooltip of each column heading in the data grid.
 
+## Decisions — slice 3, part 1: the recorded summary of technical repeats
+
+This settles the open decision of ADR-019 as the approved Release 2 scope says: technical repeats are summarised per unit by an explicit, recorded step before any test.
+
+1. **A new transformation, `summarise_repeats`** (Data › Summarise Technical Repeats…). It takes sets of columns, each the technical repeats of one measurement on the same unit, and makes a new version of the same dataset. Each set is replaced, where its first column stood, by a decimal summary column and an integer column "<name> (repeats used)". Other columns are unchanged. The repeats stay in the earlier version and in the original file. Migration 011 adds the kind to the list of known kinds (a trigger replaced; no row changes).
+2. **Nothing is preset.** The statistic (mean or median) and what happens when a repeat is missing are chosen in the dialog, which refuses to run until both are chosen. The choices are: use the repeats that have a value (the count shows how many), or leave the summary missing when any repeat is missing. A unit with no repeat at all always gets a missing summary.
+3. **Arithmetic that gives the same result everywhere:** the mean is `math.fsum` divided by the count; the median is the middle value, or the mean of the two middle values computed the same way.
+4. **Checks:** every set has 2 to 100 number columns with the same unit; no column is in two sets or chosen twice; the summary and count names are new; at most 200 sets.
+5. **Where it is shown:** the summary column's description names the statistic and the repeats; the inspector shows "Summary", the units with a repeat missing and the number of sets; the report's provenance table says "Technical repeats summarised from … ; the median of each unit's technical repeats (n set(s) of k repeats); …", so the methods can name it. Data › Reproduce This Version runs it again.
+6. **Deciding which replicates are technical is the user's job.** The dialog says that replicates that are separate units are the n and must not be summarised. Part 2 lets a typed table declare this, so that the sets are known.
+
+### Adaptation in slice 3, part 1
+- The summary makes a new version of the same dataset, like Calculate New Column, rather than a new dataset; the earlier version keeps the repeats.
+
 ## Adaptation of the approved scope
 
 The proposal says that "a single column can be described without a design". This slice keeps the design step, with one variable allowed, because n must still be the number of independent units, which only a design states. The typed tables of later M10 slices will propose their own design, so the step becomes a confirmation, not a separate task. The owner may ask for a description without any design.
@@ -56,3 +70,4 @@ The proposal says that "a single column can be described without a design". This
 - `tests/unit/test_data_tables.py`: every kind's starting columns; which cells are numbers; no trimming, no dropped rows; labels needed beside values; column names; columns that fit the kind; the bytes of the original; types; the layout.
 - `tests/integration/test_typed_tables.py`: the stored original equals the bytes written and its checksum; values read back with blank cells missing; layout and event recorded; no outside path; reproduction and the project check pass; every kind with its column types; a refused table and a duplicate name leave nothing behind.
 - `tests/ui/test_data_table_dialog.py`: typing, refusing a decimal comma, creating and showing the table; adding, renaming and removing columns where the kind allows; paste adding rows and columns, and refused whole when it does not fit; the question before another kind drops cells; a failed store keeps the dialog. `tests/ui/test_keyboard.py` includes the dialog.
+- `tests/integration/test_repeat_summary.py`: mean of the repeats present against `statistics.fmean` (relative 1e-15), counts, unchanged columns, the record, reproduction; median with any repeat missing; median of an even number of repeats against `statistics.median` (exact); seven refusals that store nothing. `tests/integration/test_migration_011.py`: a schema 10 project refuses the kind, upgrades with a backup and keeps every row. `tests/integration/test_reports.py`: the report's provenance names the summary. `tests/ui/test_repeats_dialog.py`: the dialog offers number columns, suggests a name, refuses to run until both choices are made, stores the version and shows it in the inspector.

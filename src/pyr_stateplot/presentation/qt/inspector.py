@@ -39,7 +39,7 @@ from pyr_stateplot.domain.graph import GRAPH_TYPE_LABELS, GraphInfo, GraphType
 from pyr_stateplot.domain.kruskal_wallis import KruskalWallisConfiguration
 from pyr_stateplot.domain.linear_regression import RegressionConfiguration
 from pyr_stateplot.domain.measured_variables import MissingValuePolicy
-from pyr_stateplot.domain.operation_plans import describe
+from pyr_stateplot.domain.operation_plans import describe, summary_text
 from pyr_stateplot.domain.project import ProjectIdentity
 from pyr_stateplot.domain.report import PICTURE_KINDS, ReportInfo
 from pyr_stateplot.domain.transformation import TransformationKind, TransformationRecord
@@ -140,6 +140,7 @@ OPERATION_KINDS = frozenset(
         TransformationKind.FILTER_ROWS,
         TransformationKind.RESHAPE_LONGER,
         TransformationKind.RESHAPE_WIDER,
+        TransformationKind.SUMMARISE_REPEATS,
     }
 )
 # Stored results shown in the inspector, in this order (the record holds them all).
@@ -156,6 +157,8 @@ RESULT_LABELS = (
     ("rows", tr("Rows")),
     ("absent_combinations", tr("Absent combinations (missing)")),
     ("missing_values", tr("Missing values")),
+    ("repeat_sets", tr("Sets of technical repeats")),
+    ("units_with_missing_repeats", tr("Units with a repeat missing")),
 )
 
 
@@ -178,6 +181,8 @@ def _operation_rows(record: TransformationRecord) -> list[tuple[str, str]]:
     else:
         made += tr(" in version {source}", source=source)
     rows = [(tr("Made by"), made)]
+    if record.kind is TransformationKind.SUMMARISE_REPEATS:
+        rows.append((tr("Summary"), summary_text(params)))
     if params.get("note"):
         rows.append((tr("Reason"), str(params["note"])))
     results = params.get("results") or {}

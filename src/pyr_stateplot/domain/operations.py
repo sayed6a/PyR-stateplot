@@ -331,5 +331,48 @@ class ReshapeWider:
     note: str | None = None
 
 
-Operation = EditCells | ChangeType | DeriveColumn | FilterRows | ReshapeLonger | ReshapeWider
+class RepeatStatistic(StrEnum):
+    MEAN = "mean"
+    MEDIAN = "median"
+
+
+class MissingRepeats(StrEnum):
+    USE_PRESENT = "use_present"  # summarise the repeats that have a value; the count says how many
+    REQUIRE_ALL = "require_all"  # a unit with any repeat missing gets a missing summary
+
+
+@dataclass(frozen=True)
+class RepeatSet:
+    """Columns that are technical repeats of one measurement on the same unit."""
+
+    name: str  # the name of the summary column
+    column_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class SummariseRepeats:
+    """Technical repeats become one value per unit: their mean or median (ADR-029).
+
+    Each set of repeat columns is replaced, where its first column stood, by the summary
+    and by the number of repeats it used. The statistic and the treatment of missing
+    repeats are chosen, never assumed, and are recorded; the repeats stay in the
+    earlier version and in the original file.
+    """
+
+    source_version_id: str
+    sets: tuple[RepeatSet, ...]
+    statistic: RepeatStatistic
+    missing: MissingRepeats
+    note: str | None = None
+
+
+Operation = (
+    EditCells
+    | ChangeType
+    | DeriveColumn
+    | FilterRows
+    | ReshapeLonger
+    | ReshapeWider
+    | SummariseRepeats
+)
 NEW_DATASET_OPERATIONS = (ReshapeLonger, ReshapeWider)

@@ -2360,6 +2360,10 @@ msgid "Select an item to see its details."
 msgstr ""
 
 #: inspector.py
+msgid "Sets of technical repeats"
+msgstr ""
+
+#: inspector.py
 msgid "Shared with the earlier version (values unchanged)"
 msgstr ""
 
@@ -2398,6 +2402,10 @@ msgstr ""
 
 #: inspector.py
 msgid "Units independent"
+msgstr ""
+
+#: inspector.py
+msgid "Units with a repeat missing"
 msgstr ""
 
 #: inspector.py
@@ -2507,6 +2515,10 @@ msgstr ""
 
 #: inspector.py main_window.py
 msgid "Run"
+msgstr ""
+
+#: inspector.py repeats_dialog.py
+msgid "Summary"
 msgstr ""
 
 #: inspector.py transform_dialogs.py
@@ -2737,6 +2749,10 @@ msgstr ""
 
 #: main_window.py
 msgid "&Sort the List by"
+msgstr ""
+
+#: main_window.py
+msgid "&Summarise Technical Repeats…"
 msgstr ""
 
 #: main_window.py
@@ -3514,6 +3530,87 @@ msgstr ""
 msgid "Problem"
 msgstr ""
 
+#: repeats_dialog.py
+msgid "Add Set"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Add at least one set of technical repeats."
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Choose the mean or the median of the repeats."
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Choose what happens when a repeat is missing."
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Leave the summary missing when any repeat is missing"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Mean of the repeats"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Median of the repeats"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Name of the summary column"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Only for technical repeats: readings of the same unit, such as three wells of one sample. Replicates that are separate units (cultures, animals, plants) are the n of the experiment and must not be summarised."
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Remove Set"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Repeat columns (numbers, same unit)"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Repeat columns of the new set"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Sets to summarise"
+msgstr ""
+
+#: repeats_dialog.py
+#, python-brace-format
+msgid "Summarise Technical Repeats · {dataset_name}"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Summary column name"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Summary of each unit's repeats"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Tick two or more repeat columns and name their summary."
+msgstr ""
+
+#: repeats_dialog.py
+msgid "Use the repeats that have a value; their number is kept beside the summary"
+msgstr ""
+
+#: repeats_dialog.py
+msgid "When a repeat is missing"
+msgstr ""
+
+#: repeats_dialog.py transform_dialogs.py
+msgid "Save as New Version"
+msgstr ""
+
 #: report_view.py
 msgid " (edited)"
 msgstr ""
@@ -3965,10 +4062,6 @@ msgstr ""
 
 #: transform_dialogs.py
 msgid "Rows must meet every condition. A missing value never meets a comparison, only 'is missing'. Showing the rows changes nothing; saving makes a new version and records the reason and every removed row."
-msgstr ""
-
-#: transform_dialogs.py
-msgid "Save as New Version"
 msgstr ""
 
 #: transform_dialogs.py

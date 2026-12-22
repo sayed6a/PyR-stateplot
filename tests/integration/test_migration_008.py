@@ -50,7 +50,7 @@ def test_schema_7_project_upgrades_and_keeps_its_design(schema_7_project):
     with pytest.raises(MigrationRequiredError):
         projects.open_project(root)
 
-    assert projects.migrate_project(root) == [8, 9, 10]
+    assert projects.migrate_project(root) == [8, 9, 10, 11]
     assert len(list((root / "backups").glob("*schema-v7.sqlite"))) == 1
     assert projects.inspect_project(root).ok
     for table in tables[1:]:

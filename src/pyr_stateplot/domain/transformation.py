@@ -40,6 +40,8 @@ class TransformationKind(StrEnum):
     FILTER_ROWS = "filter_rows"
     RESHAPE_LONGER = "reshape_longer"
     RESHAPE_WIDER = "reshape_wider"
+    # M10 (ADR-029)
+    SUMMARISE_REPEATS = "summarise_repeats"
 
 
 @dataclass(frozen=True)

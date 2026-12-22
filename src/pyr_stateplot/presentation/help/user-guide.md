@@ -82,6 +82,8 @@ Data are never overwritten. You can type into the latest version, paste from a s
 
 Removing rows needs a reason, which is kept with the new version.
 
+**Summarise Technical Repeats** is only for repeats of one measurement on the same unit, such as three wells of one sample or a reading taken twice. Tick the repeat columns of a set, name the summary, and choose the mean or the median and what happens when a repeat is missing; nothing is chosen for you. Each set becomes one column with the summary and one with the number of repeats it used, and the step is named in the report. Replicates that are separate units (cultures, animals, plants) are the n of your experiment: do not summarise them.
+
 ## Describing the experiment
 
 A design tells the program what counts as one independent unit. This decides which tests are valid, so it comes before any analysis.

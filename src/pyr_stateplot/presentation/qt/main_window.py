@@ -100,6 +100,7 @@ from pyr_stateplot.presentation.qt.kruskal_view import KruskalWallisDialog
 from pyr_stateplot.presentation.qt.library import ItemTable, SectionList, short_time
 from pyr_stateplot.presentation.qt.plain_text import plain, plain_label
 from pyr_stateplot.presentation.qt.project_check import ProjectCheckDialog
+from pyr_stateplot.presentation.qt.repeats_dialog import SummariseRepeatsDialog
 from pyr_stateplot.presentation.qt.report_view import ReportPanel
 from pyr_stateplot.presentation.qt.settings_dialog import SettingsDialog
 from pyr_stateplot.presentation.qt.transform_dialogs import (
@@ -499,6 +500,8 @@ class MainWindow(QMainWindow):
         self.filter_action.triggered.connect(lambda: self._exec_dialog(FilterDialog))
         self.reshape_action = QAction(tr("&Reshape…"), self)
         self.reshape_action.triggered.connect(lambda: self._exec_dialog(ReshapeDialog))
+        self.summarise_action = QAction(tr("&Summarise Technical Repeats…"), self)
+        self.summarise_action.triggered.connect(lambda: self._exec_dialog(SummariseRepeatsDialog))
         self.quality_action = QAction(tr("Check Data &Quality…"), self)
         self.quality_action.triggered.connect(lambda: self.quality_dialog().show())
         self.reproduce_action = QAction(tr("Re&produce This Version"), self)
@@ -509,6 +512,7 @@ class MainWindow(QMainWindow):
             self.derive_action,
             self.filter_action,
             self.reshape_action,
+            self.summarise_action,
             None,
             *self.data_studio.sort_actions,
             None,
@@ -755,6 +759,7 @@ class MainWindow(QMainWindow):
                 self.derive_action,
                 self.filter_action,
                 self.reshape_action,
+                self.summarise_action,
                 None,
                 self.quality_action,
                 self.reproduce_action,
@@ -805,7 +810,12 @@ class MainWindow(QMainWindow):
         studio = self.data_studio
         shown = is_open and studio.version is not None and not studio.busy
         clean = shown and not studio.dirty and not self._reproducing
-        for action in (self.column_details_action, self.change_type_action, self.derive_action):
+        for action in (
+            self.column_details_action,
+            self.change_type_action,
+            self.derive_action,
+            self.summarise_action,
+        ):
             action.setEnabled(clean and studio.latest)
         self.filter_action.setEnabled(clean)  # an older version can still be viewed filtered
         self.reshape_action.setEnabled(clean)  # a reshape makes a new dataset from any version

@@ -40,10 +40,14 @@ from pyr_stateplot.domain.operations import (
     DeriveOperation,
     EditCells,
     FilterRows,
+    MissingRepeats,
     Operation,
+    RepeatSet,
+    RepeatStatistic,
     ReshapeLonger,
     ReshapeWider,
     RowCondition,
+    SummariseRepeats,
     decode_value,
     encode_value,
     value_problem,
@@ -56,6 +60,7 @@ KINDS: dict[type, TransformationKind] = {
     DeriveColumn: TransformationKind.DERIVE_COLUMN,
     FilterRows: TransformationKind.FILTER_ROWS,
     ReshapeLonger: TransformationKind.RESHAPE_LONGER,
+    SummariseRepeats: TransformationKind.SUMMARISE_REPEATS,
     ReshapeWider: TransformationKind.RESHAPE_WIDER,
 }
 
@@ -146,6 +151,8 @@ def plan(operation: Operation, version: DatasetVersionInfo) -> OperationPlan:
         return _plan_filter(operation, columns)
     if isinstance(operation, ReshapeLonger):
         return _plan_longer(operation, columns)
+    if isinstance(operation, SummariseRepeats):
+        return _plan_summary(operation, columns)
     return _plan_wider(operation, columns)
 
 
@@ -382,6 +389,117 @@ def _plan_wider(operation: ReshapeWider, columns: _Columns) -> OperationPlan:
     )
 
 
+MAX_REPEAT_SETS = 200
+MAX_REPEATS = 100
+
+
+def count_name(name: str) -> str:
+    """The column that says how many repeats each summary used."""
+    return f"{name} (repeats used)"
+
+
+def _plan_summary(operation: SummariseRepeats, columns: _Columns) -> OperationPlan:
+    if not operation.sets:
+        _refuse("Choose at least one set of technical repeats")
+    if len(operation.sets) > MAX_REPEAT_SETS:
+        _refuse(f"At most {MAX_REPEAT_SETS} sets of repeats can be summarised at once")
+    statistic = RepeatStatistic(operation.statistic)
+    MissingRepeats(operation.missing)
+    problems: list[str] = []
+    used: set[str] = set()
+    starts: dict[str, RepeatSet] = {}  # first column of each set -> the set
+    for repeat_set in operation.sets:
+        found = _ids(columns, repeat_set.column_ids, "a repeat")
+        if not 2 <= len(found) <= MAX_REPEATS:
+            problems.append(f"{repeat_set.name!r} needs between 2 and {MAX_REPEATS} repeat columns")
+            continue
+        if used & {c.column_id for c in found}:
+            problems.append(f"A column of {repeat_set.name!r} is already in another set")
+        used |= {c.column_id for c in found}
+        for column in found:
+            if column.data_type not in NUMERIC_TYPES:
+                problems.append(f"{column.name!r} does not hold numbers")
+            elif column.unit != found[0].unit:
+                problems.append(
+                    f"{column.name!r} and {found[0].name!r} differ in unit: "
+                    f"{column.unit!r} and {found[0].unit!r}"
+                )
+        first_position = min(columns.version.columns.index(c) for c in found)
+        starts[columns.version.columns[first_position].column_id] = repeat_set
+    kept = {c.name.casefold() for c in columns.version.columns if c.column_id not in used}
+    new_names: list[str] = []
+    for repeat_set in operation.sets:
+        for name in (repeat_set.name.strip(), count_name(repeat_set.name.strip())):
+            if not repeat_set.name.strip():
+                problems.append("A set of repeats has no name for its summary")
+                break
+            if name.casefold() in kept or name.casefold() in new_names:
+                problems.append(f"The name {name!r} is already taken; choose another")
+            new_names.append(name.casefold())
+    if problems:
+        _refuse(
+            "These columns cannot be summarised as technical repeats",
+            problems,
+            "Choose two or more number columns with the same unit for each set.",
+        )
+    word = "Mean" if statistic is RepeatStatistic.MEAN else "Median"
+    specs: list[ColumnSpec] = []
+    origins: list[str | None] = []
+    for column in columns.version.columns:
+        if column.column_id in starts:
+            repeat_set = starts[column.column_id]
+            names = ", ".join(columns.get(i).name for i in repeat_set.column_ids)
+            specs.append(
+                ColumnSpec(
+                    len(specs),
+                    repeat_set.name,
+                    DataType.FLOAT64,
+                    column.role,
+                    column.measurement_level,
+                    column.unit,
+                    f"{word} of the technical repeats {names}"[:MAX_DESCRIPTION_LENGTH],
+                    limits=column.limits,
+                )
+            )
+            specs.append(
+                ColumnSpec(
+                    len(specs),
+                    count_name(repeat_set.name),
+                    DataType.INT64,
+                    None,
+                    MeasurementLevel.RATIO,
+                    None,
+                    f"Number of repeats with a value, of {len(repeat_set.column_ids)}",
+                )
+            )
+            origins += [None, None]
+        elif column.column_id not in used:
+            specs.append(_spec(column, len(specs)))
+            origins.append(column.column_id)
+    return OperationPlan(
+        TransformationKind.SUMMARISE_REPEATS,
+        _checked(specs),
+        tuple(origins),
+        _note(operation.note),
+    )
+
+
+def summary_text(parameters: dict[str, Any]) -> str:
+    """How the repeats were summarised, in words for the inspector and the report."""
+    statistic = "median" if parameters.get("statistic") == RepeatStatistic.MEDIAN else "mean"
+    missing = (
+        "a unit with any repeat missing has no summary"
+        if parameters.get("missing") == MissingRepeats.REQUIRE_ALL
+        else "the repeats with a value were used, and their number kept"
+    )
+    sets = parameters.get("sets") or []
+    sizes = sorted({len(s.get("column_ids") or []) for s in sets})
+    return (
+        f"the {statistic} of each unit's technical repeats ({len(sets)} set(s) of "
+        f"{', '.join(str(n) for n in sizes)} repeats); {missing}"
+    )
+
+
 def wider_columns(
     operation: ReshapeWider, version: DatasetVersionInfo, names: list[str]
 ) -> tuple[tuple[ColumnSpec, ...], tuple[str | None, ...]]:
@@ -432,6 +550,12 @@ def to_parameters(operation: Operation) -> dict[str, Any]:
                 {"column_id": c.column_id, "op": str(c.op), "value": encode_value(c.value)}
                 for c in operation.conditions
             ],
+        }
+    if isinstance(operation, SummariseRepeats):
+        return {
+            "sets": [{"name": r.name, "column_ids": list(r.column_ids)} for r in operation.sets],
+            "statistic": str(operation.statistic),
+            "missing": str(operation.missing),
         }
     if isinstance(operation, ReshapeLonger):
         return {
@@ -527,6 +651,14 @@ def from_parameters(
             p["dataset_name"],
             note,
         )
+    if kind is TransformationKind.SUMMARISE_REPEATS:
+        return SummariseRepeats(
+            source,
+            tuple(RepeatSet(r["name"], tuple(r["column_ids"])) for r in p["sets"]),
+            RepeatStatistic(p["statistic"]),
+            MissingRepeats(p["missing"]),
+            note,
+        )
     raise TransformationError(f"A {kind} record cannot be run as an operation")
 
 
@@ -541,4 +673,5 @@ def describe(kind: TransformationKind) -> str:
         TransformationKind.FILTER_ROWS: "Rows filtered",
         TransformationKind.RESHAPE_LONGER: "Reshaped wide to long",
         TransformationKind.RESHAPE_WIDER: "Reshaped long to wide",
+        TransformationKind.SUMMARISE_REPEATS: "Technical repeats summarised",
     }[kind]

@@ -38,10 +38,12 @@ from pyr_stateplot.domain.operations import (
     ReshapeLonger,
     ReshapeWider,
     RowCondition,
+    SummariseRepeats,
     encode_value,
     value_text,
 )
 from pyr_stateplot.infrastructure.importers.conversion import convert_column, prepare
+from pyr_stateplot.infrastructure.transform.repeats import summarise
 from pyr_stateplot.infrastructure.transform.reshape import longer, wider
 
 ARROW_TYPES = {
@@ -105,6 +107,8 @@ def run(operation: Operation, version: DatasetVersionInfo, table: pa.Table) -> E
         output, results = _filter(operation, version, table)
     elif isinstance(operation, ReshapeLonger):
         output, results = longer(operation, version, table, checked)
+    elif isinstance(operation, SummariseRepeats):
+        output, results = summarise(operation, version, table, checked)
     else:
         assert isinstance(operation, ReshapeWider)
         output, results, columns, origins = wider(operation, version, table)

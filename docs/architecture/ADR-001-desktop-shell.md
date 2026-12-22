@@ -103,7 +103,7 @@ Reasoning, in the PRD's own terms (v1.1 §3.4): *"If Candidate B does not demons
 ## Condition progress
 | Condition | State (2026-12-11) | Evidence |
 |---|---|---|
-| 1. Windows run | NOT RUN: the CI workflow is ready but needs a repository host | `.github/workflows/ci.yml` |
+| 1. Windows run | **Partly met 2026-12-22:** the whole test suite passes on Windows (GitHub Actions run 51059074473, commit `5586876`: 1886 passed, 30 skipped because they need POSIX scripts, signals or links), after four runs that found and fixed real faults. Not yet shown: Windows 11 itself (the machine runs Windows Server 2025, build 26100, the same core as Windows 11 24H2), the window on a real display, and the benchmarks on Windows | `.github/workflows/ci.yml`; `docs/testing/README.md` |
 | 2. Packaging prototype | **Partial, macOS only.** PyInstaller builds a working app: it starts through LaunchServices, and a frozen build reproduces the reference ANOVA and all four export formats. Not signed with a Developer ID, not notarised, no clean machine, no Windows installer. R is now found from a Finder-like environment and the lock files are bundled (2026-12-12, ADR-009 amendment) | `docs/testing/PACKAGING_PROTOTYPE_MACOS.md` |
 | 3. Qt licence checklist | **Prepared 2026-12-20, not passed:** dynamic linking, replaceable Qt, notice, licence text and the licences of the code inside Qt are met on macOS; our copy of the Qt sources is kept for the release; open: publishing the program's source with the build, and the Windows build | `docs/release/LICENCE_CHECKLIST.md` |
 

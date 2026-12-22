@@ -48,7 +48,7 @@ from pyr_stateplot.domain.graphics import (
     graphic_error,
     graphic_warning,
 )
-from pyr_stateplot.domain.operation_plans import describe
+from pyr_stateplot.domain.operation_plans import describe, summary_text
 from pyr_stateplot.domain.project import Severity
 from pyr_stateplot.domain.report import (
     ANALYSIS_KINDS,
@@ -67,6 +67,7 @@ from pyr_stateplot.domain.report import (
 )
 from pyr_stateplot.domain.reporting import ManuscriptText
 from pyr_stateplot.domain.result_tables import result_tables
+from pyr_stateplot.domain.transformation import TransformationKind
 from pyr_stateplot.shared.ids import new_id
 
 PREVIEW_DPI = 96
@@ -526,6 +527,8 @@ class ReportService:
                 made += " from " + ", ".join(
                     f"{v.dataset_name} version {v.version_number}" for v in names
                 )
+            if record.kind is TransformationKind.SUMMARISE_REPEATS:  # named in the methods
+                made += "; " + summary_text(record.parameters)
             if record.parameters.get("note"):  # why rows or values were changed
                 made += f"; reason: {record.parameters['note']}"
             sources.origins[current] = made

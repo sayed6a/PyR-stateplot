@@ -49,7 +49,8 @@ def test_toolbar_holds_the_menu_actions_in_sections(app):
         transform = [a for a in main.transform_button.menu().actions() if not a.isSeparator()]
         assert transform == [
             main.column_details_action, main.change_type_action, main.derive_action,
-            main.filter_action, main.reshape_action, main.quality_action, main.reproduce_action,
+            main.filter_action, main.reshape_action, main.summarise_action, main.quality_action,
+            main.reproduce_action,
         ]  # fmt: skip
         assert not any(a.isEnabled() for a in transform)  # nothing shown yet
         archive = main.archive_button.menu().actions()

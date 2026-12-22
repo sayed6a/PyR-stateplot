@@ -43,6 +43,7 @@ SHIPPED = [
     (8, "conditions_unique_per_factor"),
     (9, "reports"),
     (10, "several_designs_per_dataset"),
+    (11, "summarise_repeats"),
 ]
 
 SRC = Path(__file__).resolve().parents[2] / "src"
