@@ -17,6 +17,7 @@ from pyr_stateplot.application.ports import (
 )
 from pyr_stateplot.application.project_service import ProjectSession
 from pyr_stateplot.domain.dataset import DatasetVersionInfo
+from pyr_stateplot.domain.design_assistant import TableProfile, profile_table
 from pyr_stateplot.domain.design_data import validate
 from pyr_stateplot.domain.design_proposals import (
     propose_design,
@@ -218,6 +219,19 @@ class ExperimentService:
             reference_level=reference_level,
             unit_type=unit_type,
             replicate_role=replicate_role,
+        )
+
+    def profile_for_assistant(
+        self, session: ProjectSession, dataset_version_id: str, unit_column_id: str
+    ) -> TableProfile:
+        """Rows per unit, and how every other column behaves within units (read only)."""
+        _, datasets = self._stores(session)
+        version = datasets.get_version(dataset_version_id)
+        others = [c.column_id for c in version.columns if c.column_id != unit_column_id]
+        values = self._read(datasets, version, [unit_column_id, *others])
+        return profile_table(
+            values[unit_column_id],
+            [(c, self._column_name(version, c), values[c]) for c in others],
         )
 
     # ---------------------------------------------------------------- creation

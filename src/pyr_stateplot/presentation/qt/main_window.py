@@ -74,6 +74,7 @@ from pyr_stateplot.presentation.qt.archive_dialogs import (
     ExportArchiveDialog,
     ImportArchiveDialog,
 )
+from pyr_stateplot.presentation.qt.assistant_dialog import DesignAssistantDialog
 from pyr_stateplot.presentation.qt.comparison_view import ComparisonDialog
 from pyr_stateplot.presentation.qt.data_studio import DataStudio, problem_text
 from pyr_stateplot.presentation.qt.data_table_dialog import NewDataTableDialog
@@ -245,6 +246,7 @@ class MainWindow(QMainWindow):
         self._r_status_task: background.BackgroundTask | None = None
         self._reproducing = False
         self.last_reproduction: Reproduction | None = None
+        self.last_design_dialog: DesignDialog | None = None  # opened by the design assistant
         self.message_box: QMessageBox | None = None
         self._help_windows: dict[str, TextWindow] = {}
         self.setWindowTitle(WINDOW_TITLE)
@@ -535,8 +537,11 @@ class MainWindow(QMainWindow):
         experiment_menu = self.menuBar().addMenu(tr("E&xperiment"))
         self.new_design_action = QAction(tr("&New Design from Dataset…"), self)
         self.new_design_action.triggered.connect(lambda: self._exec_design_dialog())
+        self.assistant_action = QAction(tr("Design &Assistant…"), self)
+        self.assistant_action.triggered.connect(lambda: self._exec_assistant_dialog())
         self.validate_action = QAction(tr("&Validate Design"), self)
         self.validate_action.triggered.connect(self.validate_current_design)
+        experiment_menu.addAction(self.assistant_action)
         experiment_menu.addAction(self.new_design_action)
         experiment_menu.addAction(self.validate_action)
 
@@ -834,6 +839,7 @@ class MainWindow(QMainWindow):
         self.quality_action.setEnabled(shown)
         self.reproduce_action.setEnabled(shown and not self._reproducing)
         self.new_design_action.setEnabled(is_open and self._current_version is not None)
+        self.assistant_action.setEnabled(is_open and self._current_version is not None)
         self.validate_action.setEnabled(is_open and self._current_experiment is not None)
         self.run_anova_action.setEnabled(is_open)  # without a design it says what is needed
         self.compare_action.setEnabled(is_open)  # without a design it says what is needed
@@ -1582,6 +1588,35 @@ class MainWindow(QMainWindow):
         dialog = DesignDialog(self._experiments, self._session, version, self)
         dialog.accepted.connect(lambda: self._design_finished(dialog))
         return dialog
+
+    def design_assistant(self) -> DesignAssistantDialog:
+        """Create the design assistant for the selected dataset; the caller shows it. When
+        the user chooses Open New Design, New Design opens with the type and columns filled
+        in."""
+        assert self._session is not None and self._current_version is not None
+        version = self._datasets.get_version(self._session, self._current_version)
+        dialog = DesignAssistantDialog(self._experiments, self._session, version, self)
+        dialog.accepted.connect(lambda: self._assistant_finished(dialog))
+        return dialog
+
+    def _exec_assistant_dialog(self) -> None:
+        if self._session is not None and self._current_version is not None:
+            self.design_assistant().exec()
+
+    def _assistant_finished(self, assistant: DesignAssistantDialog) -> None:
+        advice, unit = assistant.advice, assistant.answers().unit_column_id
+        if not advice.ready or advice.design_type is None or unit is None:
+            return
+        dialog = self.new_design()
+        dialog.preset(
+            advice.design_type,
+            advice.pairing,
+            unit,
+            advice.factor_column_ids,
+            advice.pair_column_id,
+        )
+        self.last_design_dialog = dialog
+        dialog.open()
 
     def _exec_design_dialog(self) -> None:
         if self._session is not None and self._current_version is not None:

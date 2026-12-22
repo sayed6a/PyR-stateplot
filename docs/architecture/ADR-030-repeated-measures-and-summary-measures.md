@@ -1,6 +1,6 @@
 # ADR-030 — Repeated measures, summary measures and their graphs (M11)
 
-- **Status:** Slices 1 to 3 accepted and implemented (2026-12-22, on macOS; slices 1 and 2 and slice 3, part 1 also by the automatic tests on Windows once their run passes; not reviewed by the owner). Slice 4 proposed.
+- **Status:** Slices 1 to 4 accepted and implemented (2026-12-22, on macOS; slices 1 to 3 also by the automatic tests on Windows; slice 4 once its run passes; not reviewed by the owner). The M11 exit gate passes on synthetic data.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` §3 and §5 (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs and pseudoreplication), ADR-024 (guided rules), ADR-025 (Graph Studio), ADR-029 (typed tables, technical repeats); PRD v1.0 §7.3, §8.1, §9.4
 
@@ -84,6 +84,35 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
    - that the means at different times are not independent, and that no test is shown.
 7. **Other graph types are refused** for a repeated-measures description; the message says to choose Values over time. Descriptions of other designs are still not linked to graphs.
 
+## Decisions — slice 4: the design assistant and the exit gate
+
+1. **Experiment › Design Assistant…** asks in words, for the selected dataset:
+   - which column names each unit;
+   - when a unit has several rows, what differs between them (a time or condition, nothing because they are repeated readings, or different measurements);
+   - which column holds the time or condition;
+   - which column holds each unit's group or treatment;
+   - with one row per unit, whether a second factor is crossed with it, or whether the units were matched in pairs.
+
+   Only the questions that apply are shown.
+2. **The data are read, never changed.** A worker thread reads the dataset and counts, for the unit column:
+   - the rows, the units and the rows without a unit name;
+   - the most rows of one unit;
+   - for every other column, the units in which it changes and the units with two rows holding the same value.
+3. **The rules** (`domain/design_assistant.py`, standard library only) are:
+   - one row per unit: no group gives measured variables; a group gives independent groups; a group and a second factor give two crossed factors; a group and a pair column give matched pairs;
+   - several rows that differ by time: two times and no treatment give the paired design (the same unit under both conditions); otherwise repeated measures, with the time first and the treatment second, as New Design wants them;
+   - repeated readings lead first to Reshape and then to Summarise Technical Repeats (ADR-029);
+   - different measurements, one per row, lead to Reshape (long to wide);
+   - no unit column leads to One Row per Unit for a Groups table, or to Reshape (wide to long) when each column is one unit measured on every row; One Row per Unit would count every reading as a unit there, and the advice says so.
+4. **What contradicts the answers is shown, not corrected.** Each of these is listed, and Open New Design stays unavailable:
+   - rows without a unit name;
+   - a group that changes within a unit;
+   - a time that is the same on every row of a unit;
+   - two rows of a unit at one time;
+   - a column used for two answers, or the unit column used for another answer.
+5. **The assistant stores nothing.** Open New Design opens New Design with the type and columns filled in. The user still sees the units and levels, chooses the outcome, reads the independence statement, ticks it and creates the design there.
+6. **The exit gate** (`tests/integration/test_m11_exit_gate.py`) uses synthetic data in the long layout recommended to the owner on 2026-12-21: culture, group, time in hours and optical density. There are three control and three treated cultures at seven unequally spaced times, with one reading missing. The owner's own file has not been seen; it was described only in words. If it has a different layout, such as one column per culture, the route above (Reshape, wide to long) gives the units but not their groups (see Open points).
+
 ### Adaptations and evidence gaps in slices 1 and 2
 - **Citation.** The summary-measures approach is catalogued as Matthews, Altman, Campbell and Royston (1990), BMJ 300:230–235, doi:10.1136/bmj.300.6719.230 (`docs/research/open_access_sources.json`, `method_sources_2026_12_22`). Only the abstract and metadata could be read, so the entry is marked abstract only. The rules below are this project's choices and are not confirmed from that source:
   - the trapezoid rule;
@@ -99,7 +128,8 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
 
 ## Open points
 
-- Slice 4: the design assistant and the exit gate.
+- **A group for each column when reshaping.** A wide growth table (one row per time, one column per culture) becomes long through Reshape, which names each culture but does not say its group. A step that gives each column its group, as One Row per Unit does for Groups tables, is needed if the owner's layout is wide. Not built: the layout is not known.
+- **The assistant does not ask for the outcome.** New Design asks for it.
 - The full text of Matthews et al. (1990), or another source on summary measures with a readable licence, is needed to confirm the adaptations above.
 
 ## Tests
@@ -154,3 +184,24 @@ These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI o
     - saving, the SVG export and the stale warning after a new revision;
     - a time course without a treatment, and conditions named in words.
   - `tests/ui/test_repeated_measures_ui.py` (real R): through the window, Describe the Data at each treatment and time, the refusal of another graph type, Values over time with only its options, SEM bars, saving and the inspector rows.
+- Slice 4:
+  - `tests/unit/test_design_assistant.py` (12 tests) covers:
+    - the counts of the profile, including rows without a unit, which are counted and never dropped;
+    - each design reached from one row per unit;
+    - the question asked before any design when units have several rows;
+    - repeated measures with and without a treatment, and the paired design for two times;
+    - every contradiction listed above;
+    - the steps that come first for repeated readings, for measurements stored one per row and for a missing unit column.
+  - `tests/ui/test_design_assistant_ui.py` (3 tests) covers:
+    - a growth table taken through the window to New Design, and the design created there;
+    - groups, factors and matched pairs, with the pairs found by New Design;
+    - repeated readings leading to a step and no design;
+    - a late read of an earlier unit column being ignored.
+  - `tests/integration/test_m11_exit_gate.py` (real R) runs import, the project opened again, the assistant, the design, the description at each time, Values over time, the area per culture, a design from the areas, Welch's t test, a graph linked to it, lineage, reproduction and the project opened again. The checks:
+    - means and SDs agree with NumPy (relative 1e-12);
+    - areas agree with `np.trapezoid` (relative 1e-12);
+    - t and its degrees of freedom agree with SciPy `ttest_ind(equal_var=False)` (relative 1e-10), and p to 1e-9;
+    - the drawn means and intervals are the stored numbers;
+    - the missing reading is a gap.
+
+  Twenty-four planted faults in the rules, the profile, the window, the preset and the menu were each caught. Two of them were caught only after a test was added (a late profile, and the unit column used for another answer, which is now refused). All data are synthetic; this is no real-data validation.

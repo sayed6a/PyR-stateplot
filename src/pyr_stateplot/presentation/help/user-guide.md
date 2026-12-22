@@ -117,6 +117,12 @@ One dataset can have several designs, for example one by group for each outcome,
 
 A repeated-measures design counts each unit once, however many times it was measured. A missing time is listed and never filled in. **Describe the Data** gives the summaries at each time, or at each treatment and time; the same units recur at every time, so these summaries are not independent of one another. The tests do not run on this design directly. Make one value per unit with **Data › Summary Measures** first, then compare the groups. Mixed models are planned.
 
+### Not sure which design? Ask the assistant
+
+**Experiment › Design Assistant** asks about the selected dataset in words. Which column names each unit? Does a unit have several rows, and if so, what differs between them? Which column holds the time, and which holds the group? After each answer it shows the design that fits and why. It reads the table to check the answers, for example whether a group stays the same for each unit, and lists anything that contradicts them. It never changes the data.
+
+When the rows of a unit are repeated readings of the same thing, or different measurements one per row, the assistant names the data step that comes first. It does the same when no column names the units. **Open New Design** fills in the design and its columns. You still choose the outcome, read the independence statement and create the design there.
+
 Nested samples and blocks are not supported yet. Calculating one value for each unit first, for example its mean, is often a valid way out. Ask a statistician if you are unsure.
 
 ## Analyses

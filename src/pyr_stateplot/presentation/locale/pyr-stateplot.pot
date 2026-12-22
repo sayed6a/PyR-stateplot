@@ -152,7 +152,7 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
-#: analysis_view.py archive_dialogs.py export_dialog.py guidance_view.py project_check.py
+#: analysis_view.py archive_dialogs.py assistant_dialog.py export_dialog.py guidance_view.py project_check.py
 msgid "Close"
 msgstr ""
 
@@ -295,6 +295,107 @@ msgstr ""
 
 #: archive_dialogs.py main_window.py
 msgid "Create the project in"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "A design counts units: the things that were treated or sampled independently, such as an animal, a plant, a culture or a patient. Answer in order; the advice below changes with each answer and with what the table holds."
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Advice"
+msgstr ""
+
+#: assistant_dialog.py
+#, python-brace-format
+msgid "Design assistant for {dataset_name}"
+msgstr ""
+
+#: assistant_dialog.py
+#, python-brace-format
+msgid "Design: {design}"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "First, a step on the data"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Is a second factor crossed with it? Which column?"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Nothing: they are repeated readings of the same thing"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Open New Design"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Open New Design to see the units and levels it finds, read the independence statement and create the design."
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Reading the table…"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "The table could not be read."
+msgstr ""
+
+#: assistant_dialog.py
+msgid "The time or condition at which the unit was measured"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "They are different measurements, one per row"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Were units matched in pairs? Which column names the pair?"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "What differs between the rows of one unit?"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Which column names each unit?"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Which column says the group or treatment of each unit?"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "Which column says the time or condition?"
+msgstr ""
+
+#: assistant_dialog.py
+#, python-brace-format
+msgid "{design}, but the data disagree:"
+msgstr ""
+
+#: assistant_dialog.py
+#, python-brace-format
+msgid "{n_rows} rows, {n_units} units: each unit has one row."
+msgstr ""
+
+#: assistant_dialog.py
+#, python-brace-format
+msgid "{n_rows} rows, {n_units} units: {n_several} units have several rows (up to {n_most})."
+msgstr ""
+
+#: assistant_dialog.py
+msgid "— choose"
+msgstr ""
+
+#: assistant_dialog.py
+msgid "— no such column"
+msgstr ""
+
+#: assistant_dialog.py design_view.py guidance_view.py inspector.py main_window.py
+msgid "Design"
 msgstr ""
 
 #: comparison_view.py
@@ -1105,10 +1206,6 @@ msgstr ""
 #: design_view.py
 #, python-brace-format
 msgid "{units} · {sizes} combinations"
-msgstr ""
-
-#: design_view.py guidance_view.py inspector.py main_window.py
-msgid "Design"
 msgstr ""
 
 #: design_view.py import_dialog.py
@@ -3015,6 +3112,10 @@ msgstr ""
 
 #: main_window.py
 msgid "Datasets"
+msgstr ""
+
+#: main_window.py
+msgid "Design &Assistant…"
 msgstr ""
 
 #: main_window.py

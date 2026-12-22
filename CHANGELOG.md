@@ -5,6 +5,13 @@ All notable user-visible changes are recorded here. Dates are ISO 8601.
 ## Unreleased
 
 ### Added
+- 2026-12-22 — **Experiment › Design Assistant…** For the selected dataset, it asks in words:
+  - which column names each unit;
+  - whether a unit has several rows, and what differs between them;
+  - which column holds the time;
+  - which column holds the group.
+
+  It shows the design that fits and why, and lists anything in the table that contradicts the answers, such as a group that changes within a unit. When the data need a step first (repeated readings, measurements stored one per row, no column naming the units), it names that step. Open New Design fills in the design and its columns; you still choose the outcome and confirm independence there. The data are never changed (M11; ADR-030).
 - 2026-12-22 — **Graph › New from Selected Analysis › Values over time.** For a repeated-measures design, each unit's curve is drawn with the stored mean ± SD, SEM or 95% CI at each time, by treatment. A missing value breaks the unit's line and is never filled in. No test is shown, because the times are not independent (M11; ADR-030).
 - 2026-12-22 — **Describe the Data for repeated measures.** A repeated-measures design is described at each time, or at each treatment and time. Each unit counts once at each time. A missing time is counted, never filled in. The draft methods say that the summaries at different times are not independent (M11; ADR-030).
 - 2026-12-22 — **Data › Summary Measures…** Each unit's measurements over time (a growth curve, a time course) become one value in a new dataset with one row per unit. The measures are the value at a chosen time, the maximum, the time of the maximum, the area under the curve (trapezoid rule) and the slope. You choose what happens when a time is missing; nothing is filled in or extrapolated. The number of times used is kept beside each value. The step is recorded, can be reproduced, and is named in reports. The new dataset goes straight on to a comparison of groups. Projects are upgraded once, with a backup (M11; ADR-030).

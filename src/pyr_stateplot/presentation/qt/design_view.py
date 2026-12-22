@@ -146,6 +146,11 @@ STATUS_TEXT = {
 }
 
 
+def choice_index(kind: DesignType, pairing: PairingKind | None) -> int:
+    """The position in DESIGN_CHOICES of a design type and pairing."""
+    return next(i for i, (_l, k, p, _s) in enumerate(DESIGN_CHOICES) if k is kind and p is pairing)
+
+
 def describe(issue: DesignIssue) -> str:
     prefix = tr("Error") if issue.severity is Severity.ERROR else tr("Warning")
     action = f" — {issue.user_action}" if issue.user_action else ""
@@ -352,6 +357,28 @@ class DesignDialog(QDialog):
             item.setCheckState(Qt.CheckState.Checked if ticked else Qt.CheckState.Unchecked)
             shown.addItem(item)
         return shown
+
+    def preset(
+        self,
+        kind: DesignType,
+        pairing: PairingKind | None,
+        unit_column_id: str,
+        factor_column_ids: Sequence[str] = (),
+        pair_column_id: str | None = None,
+    ) -> None:
+        """Fill in the type and columns the design assistant chose. The independence box
+        stays unticked: the user still reads and confirms the statement here."""
+        self.design_type.setCurrentIndex(choice_index(kind, pairing))
+        factors = [*factor_column_ids, None, None]
+        for box, column_id in (
+            (self.unit_column, unit_column_id),
+            (self.group_column, factors[0]),
+            (self.second_column, factors[1]),
+            (self.pair_column, pair_column_id),
+        ):
+            box.setCurrentIndex(max(box.findData(column_id), 0))
+        self._timer.stop()
+        self.refresh()
 
     def chosen_variables(self) -> tuple[str, ...]:
         """Ticked columns in dataset order."""
