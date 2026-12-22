@@ -31,6 +31,7 @@ KIND_TITLES = {
     SeriesKind.CONDITION: "Condition",
     SeriesKind.COMBINATION: "Combination of levels",
     SeriesKind.VARIABLE: "Variable",
+    SeriesKind.TIME: "Time",
 }
 
 
@@ -91,6 +92,11 @@ def descriptives_manuscript_text(
     )
     if any(s.kind is SeriesKind.DIFFERENCE for s in result.series):
         methods += " Within-pair differences use the pairs with both values."
+    if any(s.kind is SeriesKind.TIME for s in result.series):
+        methods += (
+            " The same units were measured at every time, so the summaries at different times "
+            "are not independent of one another."
+        )
     if any(s.missing for s in result.series):
         methods += " Missing values are stated and were not replaced."
     else:
@@ -115,6 +121,9 @@ def descriptives_tables(run: AnalysisRun) -> list[ResultTable]:
     if not isinstance(result, DescriptivesResult):
         return []
     title = KIND_TITLES.get(result.series[0].kind, "Series")
+    config = run.configuration
+    if result.series[0].kind is SeriesKind.TIME and isinstance(config, DescriptivesConfiguration):
+        title = " × ".join(name for name, _, _ in reversed(config.factors))  # treatment × time
     level = f"{show_number(100 * result.conf_level)}%"
     counted = "pairs" if getattr(run.configuration, "independent_unit", "") == "pair" else "units"
     return [

@@ -89,7 +89,7 @@
   |---|---|---|
   | 1 | The repeated-measures design: a time or condition factor within units, with an optional treatment; the Release 1 analyses refuse it and point to summary measures; guided rule G00 | **Done on macOS** (2026-12-22). 15 of 15 planted faults caught. Windows by the next automatic run |
   | 2 | Data › Summary Measures…: the value at a time, the maximum, its time, the area under the curve (trapezoid rule), the slope; missing times chosen, never filled in or extrapolated (migration 013) | **Done on macOS** (2026-12-22). Full suite with slices 1 and 2: 1994 passed, 1 skipped by design, 94% branch coverage; 16 of 16 planted faults caught. Windows by the next automatic run |
-  | 3 | Graphs: individual curves; mean ± SD, SEM or CI over time from a stored descriptive analysis | Not started |
+  | 3 | Part 1: Describe the Data at each time, or each treatment and time, of a repeated-measures design. Part 2: graphs (individual curves; mean ± SD, SEM or CI over time from the stored descriptive result) | **Part 1 done on macOS** (2026-12-22): full suite 2002 passed, 1 skipped by design, 94% branch coverage; 11 of 11 planted faults caught. Part 2 not started |
   | 4 | The design assistant for imported tables; the M11 exit gate (synthetic growth data until the owner approves the use of their data) | Not started |
 
   Evidence gap: the summary-measures source (Matthews et al., 1990) could be read only as an abstract, so the measure rules are this project's choices, listed in ADR-030; they need a full-text check and review. Synthetic data only; not reviewed by the owner.

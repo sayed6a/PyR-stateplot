@@ -190,7 +190,6 @@ def test_the_release_1_analyses_refuse_the_design_and_say_why(opened):
         ),
         "two-way": analyses.plan_two_way_anova(session, experiment, vid),
         "kruskal": analyses.plan_kruskal_wallis(session, experiment, vid),
-        "descriptives": analyses.plan_descriptives(session, experiment, vid),
         "regression": analyses.plan_linear_regression(
             session, experiment, vid, ids["weight"], [ids["day"]]
         ),
@@ -206,11 +205,14 @@ def test_the_release_1_analyses_refuse_the_design_and_say_why(opened):
     assert "pseudoreplication" in plans["one-way"].issues[-1].message
 
 
-def test_the_guided_rules_know_the_design_without_describing_it(opened):
+def test_the_guided_rules_count_units_once_at_each_time(opened):
     session, tmp_path, _ = opened
-    version, ids = growth(session, tmp_path, growth_rows())
+    version, ids = growth(session, tmp_path, growth_rows(drop={(2, 4)}))
     info, _ = create(session, version, ids, propose(session, version, ids))
     facts = stub_service().design_facts(session, info.experiment_id, version.dataset_version_id)
     assert facts.design_type is DesignType.REPEATED_MEASURES
-    assert facts.independent_units == 6 and facts.variables == 1 and facts.counts == ()
-    assert any("not available yet" in p for p in facts.problems)
+    assert facts.independent_units == 6 and facts.variables == 1 and facts.problems == ()
+    assert [(c.label, c.with_value, c.missing) for c in facts.counts] == [
+        ("A × 0", 3, 0), ("A × 2", 3, 0), ("A × 4", 2, 1), ("A × 10", 3, 0),
+        ("B × 0", 3, 0), ("B × 2", 3, 0), ("B × 4", 3, 0), ("B × 10", 3, 0),
+    ]  # fmt: skip

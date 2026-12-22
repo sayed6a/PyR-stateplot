@@ -16,8 +16,10 @@ from pyr_stateplot.domain.descriptives import (
     combination_labels,
     describe_groups,
     describe_pairs,
+    describe_repeated,
     describe_variables,
     quantile_type7,
+    repeated_labels,
 )
 from pyr_stateplot.infrastructure.statistics.descriptives_schemas import (
     descriptives_response_from_json,
@@ -113,6 +115,49 @@ def test_a_unit_measured_twice_under_a_condition_is_refused():
     assert "under a condition" in issues[0].message and data is None
     issues, _ = describe_pairs(PAIRED, ["m1", "m1"], ["a", "c"], [1, 2])
     assert "unknown_group" in codes(issues)
+
+
+def repeated_config(treatments=("A", "B")):
+    times = ("0", "7")
+    factors = (("day", "c1", times),) + ((("diet", "c2", treatments),) if treatments else ())
+    labels = repeated_labels(times, treatments)
+    return config(
+        tuple((label, SeriesKind.TIME) for label in labels.values()),
+        design_type="repeated_measures", factors=factors,
+    )  # fmt: skip
+
+
+def test_each_unit_counts_once_at_each_time_and_a_missing_time_is_missing():
+    units = ["u1", "u1", "u2", "u3", "u3"]
+    issues, data = describe_repeated(
+        repeated_config(), units, ["0", "7", "0", "0", "7"], [1, 2, 3, 5, 8],
+        ["A", "A", "A", "B", "B"],
+    )  # fmt: skip
+    assert codes(issues) == ["missing_values_stated"] and data.independent_units == 3
+    found = [(s.label, s.unit_ids, s.values) for s in data.series]
+    assert found == [
+        ("A × 0", ("u1", "u2"), (1.0, 3.0)), ("A × 7", ("u1", "u2"), (2.0, None)),
+        ("B × 0", ("u3",), (5.0,)), ("B × 7", ("u3",), (8.0,)),
+    ]  # fmt: skip
+    issues, data = describe_repeated(repeated_config(()), ["u1", "u2"], ["7", "0"], [4, 6])
+    assert [(s.label, s.values) for s in data.series] == [("0", (None, 6.0)), ("7", (4.0, None))]
+
+
+@pytest.mark.parametrize(
+    "units, times, treatments, code",
+    [
+        (["u1", "u1"], ["0", "0"], ["A", "A"], "duplicate_unit_rows"),
+        (["u1", "u1"], ["0", "7"], ["A", "B"], "unknown_group"),  # two treatments
+        (["u1"], ["3"], ["A"], "unknown_group"),  # a time outside the design
+        (["u1"], ["0"], ["C"], "unknown_group"),  # a treatment outside the design
+        ([None], ["0"], ["A"], "missing_unit_id"),
+    ],
+)
+def test_rows_that_do_not_fit_a_repeated_measures_design_are_refused(
+    units, times, treatments, code
+):
+    issues, data = describe_repeated(repeated_config(), units, times, [1] * len(units), treatments)
+    assert code in codes(issues) and data is None
 
 
 def test_combination_labels_never_collide():

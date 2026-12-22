@@ -1,6 +1,6 @@
 # ADR-030 — Repeated measures, summary measures and their graphs (M11)
 
-- **Status:** Slices 1 and 2 accepted and implemented (2026-12-22, on macOS; not yet run by the automatic tests on Windows; not reviewed by the owner). Slices 3 and 4 proposed.
+- **Status:** Slices 1 and 2 and slice 3, part 1 accepted and implemented (2026-12-22, on macOS; not yet run by the automatic tests on Windows; not reviewed by the owner). Slice 3, part 2 and slice 4 proposed.
 - **Date:** 2026-12-22
 - **Related:** `docs/product/RELEASE_2_SCOPE_PROPOSAL.md` §3 and §5 (approved 2026-12-22); ADR-008 (design mapping), ADR-019 (designs and pseudoreplication), ADR-024 (guided rules), ADR-025 (Graph Studio), ADR-029 (typed tables, technical repeats); PRD v1.0 §7.3, §8.1, §9.4
 
@@ -55,6 +55,17 @@ A time course or growth curve measures each unit several times. In Release 1 suc
    - The new dataset proposes a Release 1 design (unit, group, outcome), so a Welch or Kruskal–Wallis comparison follows.
 8. **The measure should be chosen before the results are seen.** The dialog says so. The reason field records why it was chosen.
 
+## Decisions — slice 3, part 1: descriptive statistics at each time
+
+1. **Describe the Data now accepts a repeated-measures design.** It makes one series per time, or per treatment and time (treatment first, then the times in order). Without a treatment, the labels are the times ("0", "7"); with one, they are "A × 0", "A × 7" and so on, made as for two crossed factors. The series have a new kind, `time`.
+2. **Each unit counts once at each time.** A unit with no row or no value at a time is missing there: it is counted in the table and never filled in. The independent units are the units (six chicks, not 23 rows).
+3. **Rows that do not fit are refused:** two rows of a unit at one time; a time or a treatment outside the design; a unit with two treatments; a row without a unit. Design validation refuses them first, and the descriptive step checks them again.
+4. **The same R script** describes the series. It already required one value per unit within a series, not across series, so it needed no change. Only the result schema accepts the new kind.
+5. **The draft methods add** that the same units were measured at every time, so the summaries at different times are not independent of one another. The table's first column is headed by the factors ("diet × day").
+6. **Guidance.** G00 no longer answers when the aim is to describe: G01 recommends descriptive statistics. For other aims, G00 offers them as an alternative ("to describe each time without a test").
+
+These stored summaries are what slice 3, part 2 draws as mean ± SD, SEM or CI over time.
+
 ### Adaptations and evidence gaps in slices 1 and 2
 - **Citation.** The summary-measures approach is catalogued as Matthews, Altman, Campbell and Royston (1990), BMJ 300:230–235, doi:10.1136/bmj.300.6719.230 (`docs/research/open_access_sources.json`, `method_sources_2026_12_22`). Only the abstract and metadata could be read, so the entry is marked abstract only. The rules below are this project's choices and are not confirmed from that source:
   - the trapezoid rule;
@@ -70,7 +81,7 @@ A time course or growth curve measures each unit several times. In Release 1 suc
 
 ## Open points
 
-- Slice 3: descriptive statistics by time and treatment, so that mean ± SD, SEM or CI curves can be drawn from stored results.
+- Slice 3, part 2: the graphs.
 - The full text of Matthews et al. (1990), or another source on summary measures with a readable licence, is needed to confirm the adaptations above.
 
 ## Tests
@@ -107,3 +118,8 @@ A time course or growth curve measures each unit several times. In Release 1 suc
   - `tests/ui/test_measures_dialog.py`: columns preselected by role, refusals until a measure and a missing-time rule are chosen, the dataset made, the inspector rows, and New Design preselecting unit, group and outcome.
 
   Sixteen planted faults in the calculations, the checks, the plan and the dialog were each caught. All tests use synthetic data; this is not real-data validation.
+- Slice 3, part 1:
+  - `tests/integration/test_descriptives_service.py` (real R): each treatment and time described. The means and SDs agree with NumPy (relative 1e-12). The missing time is counted. The draft text and the table heading are checked. A time course without a treatment is described by time.
+  - `tests/unit/test_descriptives_domain.py`: units counted once at each time; five refusals.
+  - `tests/integration/test_repeated_measures_design.py`: the guided rules count units at each time.
+  - `tests/unit/test_guidance_rules.py`: describing is recommended, and other aims are sent to a summary measure.

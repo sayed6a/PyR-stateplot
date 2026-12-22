@@ -272,10 +272,11 @@ def _two_factor(f: DesignFacts) -> bool:
 RULES: tuple[Rule, ...] = (
     Rule(
         "G00",
-        lambda f, a: f.design_type is DesignType.REPEATED_MEASURES,
+        lambda f, a: f.design_type is DesignType.REPEATED_MEASURES and a.aim is not Aim.DESCRIBE,
         "Each unit was measured at several times or conditions, so its measurements are not "
-        "independent. The available tests and descriptions would count each measurement as "
-        "a separate unit and overstate the evidence.",
+        "independent. The available tests would count each measurement as a separate unit "
+        "and overstate the evidence.",
+        alternatives=((Method.DESCRIPTIVES, "to describe each time without a test"),),
         next_step="Reduce each unit's measurements to one value with a summary measure (such as "
         "the area under the curve), make a design from that dataset, and analyse it. Mixed "
         "models for repeated measures are planned for a later version.",

@@ -41,7 +41,7 @@ Checked in this order; the first that applies decides. Version 3 (M11, ADR-030) 
 
 | Rule | When | Recommended | Alternatives |
 |---|---|---|---|
-| `G00` | a repeated-measures design, any aim | none: reduce to a summary measure per unit first | none |
+| `G00` | a repeated-measures design, any aim but describing (which `G01` answers: each time is described) | none: reduce to a summary measure per unit first | descriptive statistics, by time |
 | `G01` | describe, any design | Descriptive statistics | none |
 | `G02` | several measurements per unit, clusters, more than two repeated conditions, or blocks | none: not available | descriptives |
 | `G03` | the outcome is not stated | none: needs an answer | descriptives |

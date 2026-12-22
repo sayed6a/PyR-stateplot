@@ -121,11 +121,18 @@ def test_every_combination_has_an_answer_and_at_most_one_recommendation():
     assert used == {r.rule_id for r in RULES}
 
 
-def test_a_repeated_measures_design_is_always_sent_to_a_summary_measure_first():
+def test_a_repeated_measures_design_is_sent_to_a_summary_measure_before_any_test():
     for aim, outcome in itertools.product(Aim, (None, *OutcomeKind)):
         advice = advise(REPEATED, Answers(aim, outcome))
-        assert advice.rule_id == "G00" and advice.recommended is None
-        assert advice.suggestions == ()  # not even descriptives, which would pool the times
+        if aim is Aim.DESCRIBE:  # described at each time (ADR-030, slice 3)
+            if outcome is OutcomeKind.TIME_TO_EVENT:
+                assert advice.rule_id == "G04"  # survival analysis is not available
+            else:
+                assert advice.rule_id == "G01"
+                assert advice.recommended.method is Method.DESCRIPTIVES
+            continue
+        assert advice.rule_id == "G00" and advice.recommended is None, (aim, outcome)
+        assert [s.method for s in advice.suggestions] in ([Method.DESCRIPTIVES], [])
         assert "summary measure" in advice.next_step
 
 

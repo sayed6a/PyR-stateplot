@@ -224,6 +224,70 @@ def repeated(session, tmp_path):
     return info.experiment_id, version.dataset_version_id
 
 
+@needs_r
+def test_each_time_of_a_repeated_measures_design_is_described(project, tmp_path):
+    """Each chick counts once at each time; a missing time is counted, never filled in."""
+    from tests.integration.test_repeated_measures_design import (
+        create,
+        growth,
+        growth_rows,
+        propose,
+    )
+
+    projects, root = project
+    analyses = services.create_analysis_service()
+    with projects.open_project(root) as session:
+        version, ids = growth(session, tmp_path, growth_rows(drop={(2, 4)}))
+        info, _ = create(session, version, ids, propose(session, version, ids))
+        plan = analyses.plan_descriptives(session, info.experiment_id, version.dataset_version_id)
+        assert plan.ready, codes(plan)
+        assert plan.data.independent_units == 6
+        run = analyses.run(session, plan)
+        assert run.execution.status is ExecutionStatus.COMPLETED, run.execution.message
+        weights = {  # the same formula as growth_rows, written out again
+            (diet, day): [40 + c + day * (3 if diet == "A" else 4) for c in chicks
+                          if (c, day) != (2, 4)]
+            for diet, chicks in (("A", (1, 2, 3)), ("B", (4, 5, 6))) for day in (0, 2, 4, 10)
+        }  # fmt: skip
+        assert [s.label for s in run.result.series] == [f"{d} × {t}" for d, t in weights]
+        for series, values in zip(run.result.series, weights.values(), strict=True):
+            assert series.kind is SeriesKind.TIME and series.n == len(values)
+            assert series.missing == 3 - len(values)
+            assert series.mean == pytest.approx(np.mean(values), rel=1e-12)
+            assert series.sd == pytest.approx(np.std(values, ddof=1), rel=1e-12)
+        text = analyses.manuscript_text(session, run).as_text()
+        assert "Weight is described by day and diet" in text
+        assert "chick (6 in all)" in text
+        assert "summaries at different times are not independent of one another" in text
+        assert "Missing values are stated and were not replaced." in text
+        (table,) = run_view(run)["tables"]
+        assert table["headers"][0] == "diet × day"
+        assert table["rows"][2][:3] == ["A × 4", "2", "1"]
+
+
+def test_a_time_course_without_a_treatment_is_described_by_time(project, tmp_path):
+    from tests.integration.test_repeated_measures_design import (
+        create,
+        growth,
+        growth_rows,
+        propose,
+    )
+
+    projects, root = project
+    with projects.open_project(root) as session:
+        version, ids = growth(session, tmp_path, growth_rows())
+        proposal = propose(session, version, ids, treatment=False)
+        info, _ = create(session, version, ids, proposal, treatment=False)
+        plan = stub_service().plan_descriptives(
+            session, info.experiment_id, version.dataset_version_id
+        )
+        assert plan.ready, codes(plan)
+        assert [(s.label, len(s.present)) for s in plan.data.series] == [
+            ("0", 6), ("2", 6), ("4", 6), ("10", 6),
+        ]  # fmt: skip
+        assert plan.data.independent_units == 6
+
+
 def test_no_offered_method_is_refused_by_its_own_planner(project, tmp_path):
     projects, root = project
     analyses = stub_service()

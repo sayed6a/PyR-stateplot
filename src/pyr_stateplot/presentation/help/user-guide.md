@@ -115,7 +115,7 @@ One dataset can have several designs, for example one by group for each outcome,
 
 **An experimental unit is what was assigned to a condition on its own.** Three readings of one sample are one unit, not three. If ten animals shared two cages, and the cages received the treatment, there are two units. The program counts units and never rows, and stops when a unit appears twice.
 
-A repeated-measures design counts each unit once, however many times it was measured. A missing time is listed and never filled in. The analyses do not yet run on this design directly. Make one value per unit with **Data › Summary Measures** first, then compare the groups. Mixed models are planned.
+A repeated-measures design counts each unit once, however many times it was measured. A missing time is listed and never filled in. **Describe the Data** gives the summaries at each time, or at each treatment and time; the same units recur at every time, so these summaries are not independent of one another. The tests do not run on this design directly. Make one value per unit with **Data › Summary Measures** first, then compare the groups. Mixed models are planned.
 
 Nested samples and blocks are not supported yet. Calculating one value for each unit first, for example its mean, is often a valid way out. Ask a statistician if you are unsure.
 

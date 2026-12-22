@@ -47,6 +47,7 @@ class SeriesKind(StrEnum):
     DIFFERENCE = "difference"
     COMBINATION = "combination"
     VARIABLE = "variable"
+    TIME = "time"  # one time (or condition) of a repeated-measures design, in one treatment
 
 
 class Summary(StrEnum):
@@ -323,6 +324,65 @@ def describe_pairs(
         Series(label, kind, units, values)
         for (label, kind), values in zip(config.series, (one, two, differences), strict=True)
     ]
+    return _finished(series, len(units), issues)
+
+
+def repeated_labels(
+    times: Sequence[str], treatments: Sequence[str] = ()
+) -> dict[tuple[str | None, str], str]:
+    """A distinct label for every time, or every treatment and time, in design order
+    (treatment first, then the times in their order)."""
+    if not treatments:
+        return {(None, t): t for t in times}
+    return dict(combination_labels(treatments, times))  # type: ignore[arg-type]
+
+
+def describe_repeated(
+    config: DescriptivesConfiguration,
+    unit_values: Sequence[object],
+    time_values: Sequence[object],
+    outcome_values: Sequence[object],
+    treatment_values: Sequence[object] | None = None,
+) -> tuple[list[AnalysisIssue], DescriptivesInput | None]:
+    """Each time, or each treatment and time, of a repeated-measures design (ADR-030). Every
+    unit counts once per time; a unit without a row or a value at a time is missing there,
+    never filled in. The series are not independent of one another: the same units recur."""
+    issues = validate_descriptives_configuration(config)
+    rows = _identified(unit_values, issues)
+    times = config.factors[0][2]
+    treatments = config.factors[1][2] if len(config.factors) > 1 else ()
+    found_times = [_text(time_values[i]) for i, _ in rows]
+    stray = sorted({u for (_, u), t in zip(rows, found_times, strict=True) if t not in times})
+    if stray:
+        issues.append(
+            _error("unknown_group", f"Units at times outside the design: {_shown(stray)}")
+        )
+    _duplicates([f"{u} at {t}" for (_, u), t in zip(rows, found_times, strict=True)], issues, "")
+    treatment_of: dict[str, str | None] = {}
+    if treatment_values is not None:
+        conflicting = set()
+        for i, u in rows:
+            level = _text(treatment_values[i])
+            if treatment_of.setdefault(u, level) != level:
+                conflicting.add(u)
+        outside = sorted(u for u, level in treatment_of.items() if level not in treatments)
+        if conflicting or outside:
+            issues.append(
+                _error(
+                    "unknown_group",
+                    "Each unit must keep one of the design's treatments on every row: "
+                    f"{_shown(sorted(conflicting) or outside)}",
+                )
+            )
+    numbers = _numbers([u for _, u in rows], [outcome_values[i] for i, _ in rows], issues)
+    found = {(u, t): n for (_, u), t, n in zip(rows, found_times, numbers, strict=True)}
+    units = tuple(dict.fromkeys(u for _, u in rows))
+    labels = repeated_labels(times, treatments)
+    series = []
+    for (treatment, time), label in labels.items():
+        members = tuple(u for u in units if treatment_of.get(u) == treatment)
+        values = tuple(found.get((u, time)) for u in members)
+        series.append(Series(label, SeriesKind.TIME, members, values))
     return _finished(series, len(units), issues)
 
 

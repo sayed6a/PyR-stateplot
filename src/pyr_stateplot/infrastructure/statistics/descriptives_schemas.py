@@ -21,7 +21,7 @@ from pyr_stateplot.infrastructure.statistics.schemas import (
 
 NonNegative = Annotated[float, Field(ge=0.0, allow_inf_nan=False)]
 Level = Annotated[float, Field(gt=0.0, lt=1.0)]
-Kind = Literal["group", "condition", "difference", "combination", "variable"]
+Kind = Literal["group", "condition", "difference", "combination", "variable", "time"]
 
 
 class DescriptivesSettings(Strict):

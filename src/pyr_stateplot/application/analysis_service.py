@@ -72,7 +72,9 @@ from pyr_stateplot.domain.descriptives import (
     combination_labels,
     describe_groups,
     describe_pairs,
+    describe_repeated,
     describe_variables,
+    repeated_labels,
 )
 from pyr_stateplot.domain.descriptives_reporting import descriptives_manuscript_text
 from pyr_stateplot.domain.errors import (
@@ -772,18 +774,7 @@ class AnalysisService:
         chosen = Summary(summary)
         gathered = self._gather(session, experiment_id, dataset_version_id, outcome_column_id)
         design, mapping, issues = gathered.info.design, gathered.mapping, gathered.issues
-        if design.design_type is DesignType.REPEATED_MEASURES:
-            issues.append(
-                _error(
-                    "repeated_measures_not_described",
-                    "Descriptive statistics of a repeated-measures design, by time and "
-                    "treatment, are not available yet; describing all measurements together "
-                    "would mix the times and count each unit several times",
-                    "Reduce each unit's measurements to one value with a summary measure, "
-                    "then describe that value.",
-                )
-            )
-            return self._plan(gathered, None, None)
+        repeated = design.design_type is DesignType.REPEATED_MEASURES
         measured = design.design_type is DesignType.MEASURED_VARIABLES
         described = mapping.outcome_column_ids if measured else (gathered.outcome_id,)
         variables = tuple((c, gathered.names.get(c, c)) for c in described)
@@ -802,6 +793,12 @@ class AnalysisService:
                 (first, SeriesKind.CONDITION),
                 (second, SeriesKind.CONDITION),
                 (f"{second} − {first}", SeriesKind.DIFFERENCE),
+            )
+        elif repeated:  # each time, or each treatment and time (ADR-030)
+            treatments = factors[1][2] if len(factors) > 1 else ()
+            series = tuple(
+                (label, SeriesKind.TIME)
+                for label in repeated_labels(factors[0][2], treatments).values()
             )
         elif design.design_type is DesignType.TWO_FACTOR:
             combinations = combination_labels(factors[0][2], factors[1][2])
@@ -832,6 +829,9 @@ class AnalysisService:
                 input_issues, data = describe_variables(config, units, rest)
             elif design.design_type is DesignType.PAIRED:
                 input_issues, data = describe_pairs(config, units, *rest)
+            elif repeated:
+                treatment = rest[1] if len(factors) > 1 else None
+                input_issues, data = describe_repeated(config, units, rest[0], rest[-1], treatment)
             else:
                 groups = [tuple(None if v is None else str(v) for v in row)
                           for row in zip(*rest[: len(factors)], strict=True)]  # fmt: skip
